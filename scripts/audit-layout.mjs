@@ -35,6 +35,7 @@ const ATOMS = [
   'kv-cache',
   'train-step',
   'prompt-template',
+  'harness',
 ];
 const LOCALES = ['en', 'zh'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
