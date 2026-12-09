@@ -2,6 +2,7 @@ node_modules
 dist
 .venv-kaggle
 HANDOFF.md
+STITCH.md
 kaggle/
 scripts/kaggle.sh
 .scenv
