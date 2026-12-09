@@ -36,6 +36,7 @@ const ATOMS = [
   'train-step',
   'prompt-template',
   'tool-use',
+  'react',
   'harness',
 ];
 const LOCALES = ['en', 'zh'];
