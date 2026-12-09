@@ -71,6 +71,8 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
   }, []);
 
   const { steps, durationInFrames } = meta;
+  // 进度条按「最后一步的稳定帧」封顶：否则最后一步只到 ~95%，看起来像少一格
+  const lastAt = steps.length ? steps[steps.length - 1].at : durationInFrames - 1;
 
   const activeIndex = useMemo(() => {
     let idx = 0;
@@ -225,8 +227,8 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
             className="progress"
             type="range"
             min={0}
-            max={durationInFrames - 1}
-            value={Math.round(frame)}
+            max={lastAt}
+            value={Math.min(lastAt, Math.round(frame))}
             onChange={(e) => seekToFrame(Number(e.target.value))}
             aria-label={UI.timeline[locale]}
           />
