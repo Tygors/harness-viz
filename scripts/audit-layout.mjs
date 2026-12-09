@@ -35,6 +35,7 @@ const ATOMS = [
   'kv-cache',
   'train-step',
   'prompt-template',
+  'tool-use',
   'harness',
 ];
 const LOCALES = ['en', 'zh'];

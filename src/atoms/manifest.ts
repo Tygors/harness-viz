@@ -18,6 +18,8 @@ import { def as trainStepDef } from './04-train-step/meta';
 import { TrainStepScene } from './04-train-step/Scene';
 import { def as promptTemplateDef } from './09-prompt-template/meta';
 import { PromptTemplateScene } from './09-prompt-template/Scene';
+import { def as toolUseDef } from './11-tool-use/meta';
+import { ToolUseScene } from './11-tool-use/Scene';
 import { def as harnessDef } from './10-harness/meta';
 import { HarnessScene } from './10-harness/Scene';
 import type { Atom } from './types';
@@ -33,6 +35,7 @@ export const atoms: Atom[] = [
   { def: kvCacheDef, Scene: KvCacheScene },
   { def: trainStepDef, Scene: TrainStepScene },
   { def: promptTemplateDef, Scene: PromptTemplateScene },
+  { def: toolUseDef, Scene: ToolUseScene },
   { def: harnessDef, Scene: HarnessScene },
 ];
 
