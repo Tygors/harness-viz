@@ -139,13 +139,13 @@ export function Credits() {
             <>
               站在成熟项目上，
               <br />
-              只做原子化 + 代码走读。
+              只做逐知识点拆解 + 代码走读。
             </>
           ) : (
             <>
               Standing on mature projects,
               <br />
-              adding atomized walkthroughs only.
+              adding lesson-by-lesson walkthroughs only.
             </>
           )}
         </h1>

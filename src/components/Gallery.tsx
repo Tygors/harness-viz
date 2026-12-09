@@ -147,7 +147,7 @@ function FeatureCard({ entry, atom }: { entry: CatalogEntry; atom: Atom }) {
             <i />
             {UI.livePreview[locale]}
           </span>
-          <span className="feature-tag">{meta.tags?.[0] ?? 'atom'}</span>
+          <span className="feature-tag">{meta.tags?.[0] ?? 'lesson'}</span>
         </div>
 
         <div className="feature-overlay">
@@ -221,7 +221,7 @@ function ChapterList({
 
       <div className="list-foot">
         <span>
-          {entries.length} {tr(locale, '个原子', 'atoms')}
+          {entries.length} {tr(locale, '个知识点', 'lessons')}
         </span>
         <Link to={creditsPath(locale)}>{UI.creditsShort[locale]}</Link>
       </div>
@@ -316,8 +316,8 @@ export function Gallery() {
                 <span className="empty-sub">
                   {tr(
                     locale,
-                    `右侧是本章 ${entries.length} 个原子的计划。`,
-                    `${entries.length} planned atoms are listed on the right.`,
+                    `右侧是本章 ${entries.length} 个知识点的计划。`,
+                    `${entries.length} planned lessons are listed on the right.`,
                   )}
                 </span>
               </div>

@@ -4,7 +4,7 @@ export type RoadmapEntry = { num: string; title: Localized<string> };
 
 const t = (zh: string, en: string): Localized<string> => ({ zh, en });
 
-/** 完整路线（与 ROADMAP.md 对齐）；已上线原子的标题以 manifest 为准。 */
+/** 完整路线（与 ROADMAP.md 对齐）；已上线知识点的标题以 manifest 为准。 */
 export const ROADMAP: RoadmapEntry[] = [
   { num: '0.1', title: t('AI / ML / DL 关系', 'AI / ML / DL') },
   { num: '0.2', title: t('预测下一个字', 'Predict the next token') },

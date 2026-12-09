@@ -1,10 +1,10 @@
-# SOURCES · 原子 ↔ 成熟项目映射
+# SOURCES · 知识点 ↔ 成熟项目映射
 
-> 定位：**不重造引擎/图示/教学代码**。成熟项目做“灵感 / 代码锚点 / 延伸外链”，我们只做「原子化 + 左动画右代码逐行走读 + 中英同屏 + 静态可部署」。
+> 定位：**不重造引擎/图示/教学代码**。成熟项目做“灵感 / 代码锚点 / 延伸外链”，我们只做「逐知识点拆解 + 左动画右代码逐行走读 + 中英同屏 + 静态可部署」。
 
 ## 映射表
 
-| 原子 | 参考项目（链接） | 许可 | 复用方式 |
+| 知识点 | 参考项目（链接） | 许可 | 复用方式 |
 |---|---|---|---|
 | 0.2 预测下一个字 | [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) · [llm-viz](https://github.com/bbycroft/llm-viz) | MIT | 灵感 + 外链 |
 | 1.1 分词 Token | [minbpe](https://github.com/karpathy/minbpe) · Transformer Explainer | MIT | 代码锚点 + 外链 |

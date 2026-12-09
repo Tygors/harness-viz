@@ -15,7 +15,7 @@
 
 不是"先看图、再去找代码"，而是每一步动画都锚定到一行代码。读者可以暂停、逐帧、拖时间轴，边看边读。
 
-每个知识点 = 一个"原子" = 一个页面。首页是原子画廊，按主线排序。
+每个知识点 = 一个页面。首页是知识点画廊，按主线排序。
 
 ## 形态
 
@@ -36,10 +36,10 @@
 
 ![首页控制台](docs/screenshot.png)
 
-- **左**：`@remotion/player` 播放该原子的 composition；可播放/暂停/逐帧/拖帧。
+- **左**：`@remotion/player` 播放该知识点的 composition；可播放/暂停/逐帧/拖帧。
 - **右**：语法高亮 + 行号；当前帧 → 对应代码行区间高亮（映射在 `meta.ts` 中声明）。
 - **步骤导航**：`‹ 上一步 / 下一步 ›`（+ 键盘 ← →）按**语义步骤**跳转；每步可以是一行核心代码，也可以是一小段。点上一步时，动画 `seekTo` 回该步骤的画面、右侧高亮该段。
-- **双语路由**：`#/en` 与 `#/zh`，切换语言保留当前 atom 与帧/步骤；每个 Scene 只渲染当前语言引擎的示例。双引擎原子（2.1）仍可切「对照 | EN | 中」，右侧代码同步。
+- **双语路由**：`#/en` 与 `#/zh`，切换语言保留当前知识点与帧/步骤；每个 Scene 只渲染当前语言引擎的示例。双引擎知识点（2.1）仍可切「对照 | EN | 中」，右侧代码同步。
 - **关键区分**：右侧是**"你会写的概念代码"（Python）**，不是本项目的实现代码。动画只是它的可视化对照物。
 
 ## 和同类可视化项目的区别
@@ -52,7 +52,7 @@
 
 > **一段文字 → 一次 agent 任务。**
 
-从"文字怎么变成 token"开始，一路画到"agent 用工具循环完成一件事"。所有原子都挂在这条主线上，整站天然是一套系列内容。详见 [ROADMAP.md](ROADMAP.md)。
+从"文字怎么变成 token"开始，一路画到"agent 用工具循环完成一件事"。所有知识点都挂在这条主线上，整站天然是一套系列内容。详见 [ROADMAP.md](ROADMAP.md)。
 
 ## 技术栈
 
@@ -72,7 +72,7 @@ harness-viz/
     main.tsx                 # 站点入口（HashRouter）
     App.tsx
     atoms/
-      manifest.ts            # 原子顺序
+      manifest.ts            # 知识点顺序
       02-next-token/ ...     # 1.2 预测下一个字
       03-attention/ ...      # 1.4 注意力
       04-train-step/ ...     # 3.5 训练一步 (dense)
@@ -84,7 +84,7 @@ harness-viz/
     components/
       Stage.tsx              # 16:9 分屏：左 Player + 右 CodePanel
       CodePanel.tsx          # 按当前帧高亮代码行
-      Gallery.tsx            # 首页原子画廊
+      Gallery.tsx            # 首页知识点画廊
     remotion/
       Root.tsx  index.ts     # 可选：registerRoot，供 CLI 导出 MP4/GIF
   .github/workflows/deploy.yml
@@ -103,7 +103,7 @@ npm run preview
 
 ```bash
 node scripts/audit-layout.mjs
-# 10 原子 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 10 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
 # 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
 # 结果写到 /tmp/hv-audit/report.json，异常状态附截图
 ```
