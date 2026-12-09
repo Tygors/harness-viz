@@ -38,6 +38,7 @@ const ATOMS = [
   'tool-use',
   'react',
   'harness',
+  'mcp',
 ];
 const LOCALES = ['en', 'zh'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
