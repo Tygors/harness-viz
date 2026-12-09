@@ -41,6 +41,7 @@ const ATOMS = [
   'mcp',
   'workflow-vs-agent',
   'skills',
+  'subagents',
 ];
 const LOCALES = ['en', 'zh'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
