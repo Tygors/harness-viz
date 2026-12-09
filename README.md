@@ -2,6 +2,8 @@
 
 [中文](README.zh.md) · **English**
 
+**From token to harness** — a visual explainer for the whole LLM → Agent path.
+
 > **Animation on the left, code on the right, line by line.** Interactive 16:9 walkthroughs that make the core mechanics of LLMs and agent harnesses something you can play, step through frame by frame, and read as a sequence.
 
 **Live demo →** https://tygors.github.io/harness-viz/ · Static · No backend · No API keys · English & Chinese
@@ -47,14 +49,40 @@ The home page is a dark product console (chapter rail + live preview + ⌘K sear
 ## How it differs from other visualizations
 
 - **Frame ↔ code line**: every step anchors to real Python; pause, step, seek back to a stable frame.
-- **Dual ground-truth engines**: EN is a from-scratch char-level nanoGPT; ZH is MiniMind-768 + the official chat template. Probabilities, sampling, and KV cache numbers are computed, not placeholders.
+- **Real ground-truth numbers**: probabilities, sampling draws, and KV-cache counts come from actual runs, not placeholders. See [Ground-truth engines](#ground-truth-engines).
 - **The throughline reaches the harness**: from token to agent, ending in real open-source harness source visualization—not just Transformer internals.
+
+## Ground-truth engines
+
+The right-panel numbers are computed, not mocked:
+
+- **EN** — a from-scratch, char-level **nanoGPT** trained for this site.
+- **ZH** — **MiniMind-768** running its official chat template.
+
+Both feed the attention weights, next-token probabilities, sampling draws, and KV-cache counts you see. Exact recipes and pinned versions are in [GROUNDTRUTH.md](GROUNDTRUTH.md) and [DEPENDENCIES.md](DEPENDENCIES.md).
 
 ## One throughline
 
 > **A piece of text → one agent task.**
 
 Start from "how text becomes tokens" and draw all the way to "an agent completes a task with a tool loop." Every lesson hangs on this line, so the site is a series by construction. See [ROADMAP.md](ROADMAP.md) (Chinese).
+
+## Why "harness-viz": eight chapters, one question each
+
+`harness-viz` is named after its destination. The **harness** — the loop that assembles context, asks the model for a proposal, gates permissions, executes tools, and records a trace — is where the story ends. Everything before it is the ground a harness stands on. So the site walks the whole path, one chapter answering one question:
+
+| Ch | Question | Core lessons |
+|----|----------|--------------|
+| 0 | What is a model actually doing? | next-token prediction |
+| 1 | How does text become numbers? | tokenization, BPE, embeddings |
+| 2 | How does one token predict the next? | attention, Transformer block, sampling, KV cache |
+| 3 | How is a model trained? | data, loss, backprop, optimizer, one step |
+| 4 | How do we talk to it and deploy it? | prompts & chat templates, context, memory |
+| 5 | How do we make it do work? | tool use → agents → **harness** |
+| 6 | What else can it do? | reasoning, multimodal, diffusion |
+| 7 | How is it evaluated, and where next? | benchmarks, AGI, one summary map |
+
+Lessons are ordered by dependency, so the site doubles as a learning path. ★ lessons split animation and Python; ◇ lessons are single figures. Chapters 0–2 are essentially complete; 3–7 are still being filled in — live lessons are on the site, planned ones in [ROADMAP.md](ROADMAP.md).
 
 ## Tech stack
 
@@ -105,7 +133,7 @@ Layout audit (with preview running):
 
 ```bash
 node scripts/audit-layout.mjs
-# 12 lessons × EN/ZH × 1440/1366/1024/800 × every step
+# 13 lessons × EN/ZH × 1440/1366/1024/800 × every step
 # checks horizontal overflow, desktop page scroll, pane overlap, and text clipping
 # writes /tmp/hv-audit/report.json; failures include screenshots
 ```

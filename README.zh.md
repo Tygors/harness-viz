@@ -2,6 +2,8 @@
 
 **中文** · [English](README.md)
 
+**从 token 到 harness** —— 一条 LLM → Agent 的整条可视化路线。
+
 > **左边动画，右边代码，逐行对齐。** 把 LLM 与 Agent Harness 的核心机制，做成可播放、可逐帧、可按语义步骤走读的 16:9 交互页。
 
 **[在线试玩 →](https://tygors.github.io/harness-viz/)** · 纯静态 · 无后端 · 无 API Key · 中英双语
@@ -47,14 +49,40 @@
 ## 和同类可视化项目的区别
 
 - **帧 ↔ 代码行**：每个动画步骤锚定一段真实 Python 概念代码，可暂停、逐帧、按步骤 seek 回稳定画面。
-- **双真值引擎**：EN 是从零训练的 char-level nanoGPT，ZH 是 MiniMind-768 + 官方 chat template；概率、采样、KV cache 都是真算的，不是占位数字。
+- **真值数字**：概率、采样、KV cache 都是真跑出来的，不是占位数字。详见[真值引擎](#真值引擎)。
 - **主线走到 harness**：从 token 到 agent，终点是真实开源 harness 源码的可视化，而不止于 Transformer 内部。
+
+## 真值引擎
+
+右栏的数字都是算出来的，不是编的：
+
+- **EN** —— 本站从零训练的 char-level **nanoGPT**。
+- **ZH** —— 跑官方 chat template 的 **MiniMind-768**。
+
+注意力权重、下一个 token 的概率、采样结果、KV cache 计数都来自这两次真实运行。配方与锁定版本见 [GROUNDTRUTH.md](GROUNDTRUTH.md) 与 [DEPENDENCIES.md](DEPENDENCIES.md)。
 
 ## 一条主线
 
 > **一段文字 → 一次 agent 任务。**
 
 从"文字怎么变成 token"开始，一路画到"agent 用工具循环完成一件事"。所有知识点都挂在这条主线上，整站天然是一套系列内容。详见 [ROADMAP.md](ROADMAP.md)。
+
+## 为什么叫 harness-viz · 八章路线
+
+`harness-viz` 是按终点命名的。**harness** —— 组装上下文、让模型提案、过权限门、执行工具、记录 trace 的那个循环 —— 是故事的终点；在它之前的一切，都是 harness 站立的地面。所以整站走完整条路，一章回答一个问题：
+
+| 章 | 问题 | 核心内容 |
+|----|------|----------|
+| 0 | 模型到底在干什么？ | 预测下一个字 |
+| 1 | 文字怎么变成模型能算的数？ | 分词、BPE、词嵌入 |
+| 2 | 一个 token 怎么算出下一个？ | 注意力、Transformer Block、采样、KV cache |
+| 3 | 模型怎么被训练出来？ | 数据、损失、反向传播、优化器、训练一步 |
+| 4 | 怎么跟它沟通、落地？ | 提示词与对话模板、上下文、记忆 |
+| 5 | 怎么让它替你干活？ | 工具调用 → Agent → **harness** |
+| 6 | 它还能做什么？ | 推理、多模态、扩散 |
+| 7 | 怎么评价、走向哪？ | 评测、AGI、一张总结图 |
+
+知识点按依赖排序，整站就是一条学习路径。★ 走「左动画 + 右 Python」分屏，◇ 走单屏示意图。Ch0–Ch2 基本齐全，Ch3–Ch7 仍在补——已上线的在站内，计划的见 [ROADMAP.md](ROADMAP.md)。
 
 ## 技术栈
 
@@ -105,7 +133,7 @@ npm run preview
 
 ```bash
 node scripts/audit-layout.mjs
-# 12 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 13 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
 # 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
 # 结果写到 /tmp/hv-audit/report.json，异常状态附截图
 ```
