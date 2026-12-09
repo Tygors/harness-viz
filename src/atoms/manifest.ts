@@ -28,6 +28,8 @@ import { def as mcpDef } from './13-mcp/meta';
 import { McpScene } from './13-mcp/Scene';
 import { def as workflowAgentDef } from './14-workflow-vs-agent/meta';
 import { WorkflowVsAgentScene } from './14-workflow-vs-agent/Scene';
+import { def as skillsDef } from './15-skills/meta';
+import { SkillsScene } from './15-skills/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
@@ -46,6 +48,7 @@ export const atoms: Atom[] = [
   { def: harnessDef, Scene: HarnessScene },
   { def: mcpDef, Scene: McpScene },
   { def: workflowAgentDef, Scene: WorkflowVsAgentScene },
+  { def: skillsDef, Scene: SkillsScene },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));

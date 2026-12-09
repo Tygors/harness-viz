@@ -40,6 +40,7 @@ const ATOMS = [
   'harness',
   'mcp',
   'workflow-vs-agent',
+  'skills',
 ];
 const LOCALES = ['en', 'zh'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
