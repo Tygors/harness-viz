@@ -33,8 +33,8 @@
 |---|---|---|---|
 | 2.1 | 注意力 Attention | ★ | **已有 · 双引擎**（EN nanoGPT / 中 MiniMind） |
 | 2.2 | Transformer Block（多头+残差+LN+FFN） | ★ | **已有** |
-| 2.3 | Logits → Softmax → 采样 | ★ | 待 |
-| 2.4 | 自回归 + 流式 + KV cache | ★ | 待 |
+| 2.3 | Logits → Softmax → 采样 | ★ | **已有** |
+| 2.4 | 自回归 + 流式 + KV cache | ★ | **已有** |
 
 ### Ch3 · 模型怎么被训练出来？（dense）
 | 编号 | 原子 | 形 | 状态 |
@@ -126,7 +126,7 @@
 - [x] M1 脚手架 + 左右分屏 + 步骤走读 + Pages workflow
 - [x] M2 已有 5 原子：0.2 预测下一个字 / 1.1 分词 / 1.2 BPE / 2.1 注意力 / 3.5 训练一步
 - [ ] M3 1.3 词嵌入
-- [ ] M4 Ch2 补齐：2.2 Block **已有**，余 2.3 采样 / 2.4 KV cache
+- [x] M4 Ch2 补齐：2.2 Block、2.3 采样、2.4 KV cache **已有**
 - [ ] M5 Ch3 补齐：3.1–3.4、3.6–3.9
 - [ ] M6 Ch4–Ch5（使用 → agent / harness）
 - [ ] 之后 Ch6–Ch7；Phase G（真实开源 harness 源码可视化，含 DeepSeek Harness）

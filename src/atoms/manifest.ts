@@ -10,6 +10,10 @@ import { meta as attentionMeta } from './03-attention/meta';
 import { AttentionScene } from './03-attention/Scene';
 import { meta as blockMeta } from './06-transformer-block/meta';
 import { TransformerBlockScene } from './06-transformer-block/Scene';
+import { meta as samplingMeta } from './07-logits-sampling/meta';
+import { LogitsSamplingScene } from './07-logits-sampling/Scene';
+import { meta as kvCacheMeta } from './08-kv-cache/meta';
+import { KvCacheScene } from './08-kv-cache/Scene';
 import { meta as trainStepMeta } from './04-train-step/meta';
 import { TrainStepScene } from './04-train-step/Scene';
 import type { Atom } from './types';
@@ -21,12 +25,12 @@ export const atoms: Atom[] = [
   { meta: embeddingMeta, Scene: EmbeddingScene },
   { meta: attentionMeta, Scene: AttentionScene },
   { meta: blockMeta, Scene: TransformerBlockScene },
+  { meta: samplingMeta, Scene: LogitsSamplingScene },
+  { meta: kvCacheMeta, Scene: KvCacheScene },
   { meta: trainStepMeta, Scene: TrainStepScene },
 ];
 
 export const roadmapPreview = [
-  { num: '2.3', title: 'Logits → 采样', phase: '2' },
-  { num: '2.4', title: '自回归 + KV cache', phase: '2' },
   { num: '3.1', title: '训练数据 x → y', phase: '3' },
   { num: '3.2', title: '交叉熵损失', phase: '3' },
   { num: '3.3', title: '反向传播 / 梯度', phase: '3' },
