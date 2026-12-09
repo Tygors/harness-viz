@@ -1,0 +1,140 @@
+# harness-viz
+
+**中文** · [English](README.md)
+
+> **左边动画，右边代码，逐行对齐。** 把 LLM 与 Agent Harness 的核心机制，做成可播放、可逐帧、可按语义步骤走读的 16:9 交互页。
+
+**[在线试玩 →](https://tygors.github.io/harness-viz/)** · 纯静态 · 无后端 · 无 API Key · 中英双语
+
+![左动画 + 右代码，逐行对齐](docs/stage.png)
+
+## 这是什么
+
+一个纯静态、可部署到 GitHub Pages 的教学可视化站点。目标是让你在**同一个屏幕**里同时看到：
+
+- **左半边**：一个机制是怎么"动"起来的（确定性动画）；
+- **右半边**：这个机制对应的**真实 Python 代码**，当前帧会高亮对应的那几行。
+
+不是"先看图、再去找代码"，而是每一步动画都锚定到一行代码。读者可以暂停、逐帧、拖时间轴，边看边读。
+
+每个知识点 = 一个页面。首页是知识点画廊，按主线排序。
+
+## 形态
+
+```
+┌──────────────────────────────────────────────────────────┐
+│  16:9 stage                                              │
+│ ┌───────────────────────────┬──────────────────────────┐ │
+│ │ LEFT · 可视化              │ RIGHT · 代码 (Python)     │ │
+│ │ Remotion <Player>          │  01 def encode(text):     │ │
+│ │                            │  02   tokens = ...        │ │
+│ │   ○───────────────●        │ ▸03   ids = vocab[t] ←    │ │
+│ │   ▶ ⏸ ◀| |▶   3.2s / 8s    │  04 return ids            │ │
+│ └───────────────────────────┴──────────────────────────┘ │
+└──────────────────────────────────────────────────────────┘
+```
+
+首页是深色产品控制台（章节轨 + 实时预览 + ⌘K 搜索）：
+
+![首页控制台](docs/screenshot.png)
+
+- **左**：`@remotion/player` 播放该知识点的 composition；可播放/暂停/逐帧/拖帧。
+- **右**：语法高亮 + 行号；当前帧 → 对应代码行区间高亮（映射在 `meta.ts` 中声明）。
+- **步骤导航**：`‹ 上一步 / 下一步 ›`（+ 键盘 ← →）按**语义步骤**跳转；每步可以是一行核心代码，也可以是一小段。点上一步时，动画 `seekTo` 回该步骤的画面、右侧高亮该段。
+- **双语路由**：`#/en` 与 `#/zh`，切换语言保留当前知识点与帧/步骤；每个 Scene 只渲染当前语言引擎的示例。双引擎知识点（2.1）仍可切「对照 | EN | 中」，右侧代码同步。
+- **关键区分**：右侧是**"你会写的概念代码"（Python）**，不是本项目的实现代码。动画只是它的可视化对照物。
+
+## 和同类可视化项目的区别
+
+- **帧 ↔ 代码行**：每个动画步骤锚定一段真实 Python 概念代码，可暂停、逐帧、按步骤 seek 回稳定画面。
+- **双真值引擎**：EN 是从零训练的 char-level nanoGPT，ZH 是 MiniMind-768 + 官方 chat template；概率、采样、KV cache 都是真算的，不是占位数字。
+- **主线走到 harness**：从 token 到 agent，终点是真实开源 harness 源码的可视化，而不止于 Transformer 内部。
+
+## 一条主线
+
+> **一段文字 → 一次 agent 任务。**
+
+从"文字怎么变成 token"开始，一路画到"agent 用工具循环完成一件事"。所有知识点都挂在这条主线上，整站天然是一套系列内容。详见 [ROADMAP.md](ROADMAP.md)。
+
+## 技术栈
+
+- **React 19 + Vite + TypeScript**
+- **@remotion/player** 渲染左侧动画；**Remotion** 可选导出 MP4/GIF（同一套 composition）
+- **prism-react-renderer 或 Shiki**：Python 高亮、行号、帧同步高亮
+- **纯静态、无后端**：HashRouter + Vite `base`，`GitHub Actions → Pages`
+- 复用 Remotion 相关 skills：`remotion-*`、`motion-art-direction`、`canvas-explainer-video`
+
+## 目录（规划）
+
+```
+harness-viz/
+  README.md  README.zh.md  ROADMAP.md  SOURCES.md
+  package.json  vite.config.ts  index.html
+  src/
+    main.tsx                 # 站点入口（HashRouter）
+    App.tsx
+    atoms/
+      manifest.ts            # 知识点顺序
+      02-next-token/ ...     # 1.2 预测下一个字
+      03-attention/ ...      # 1.4 注意力
+      04-train-step/ ...     # 3.5 训练一步 (dense)
+      05-embedding/ ...      # 1.3 词嵌入
+      01-tokenization/
+        Scene.tsx            # 左侧动画（EN + 中文双栏）
+        meta.ts              # 标题 / Python 代码 / steps→行号映射
+      01b-bpe/ ...
+    components/
+      Stage.tsx              # 16:9 分屏：左 Player + 右 CodePanel
+      CodePanel.tsx          # 按当前帧高亮代码行
+      Gallery.tsx            # 首页知识点画廊
+    remotion/
+      Root.tsx  index.ts     # 可选：registerRoot，供 CLI 导出 MP4/GIF
+  .github/workflows/deploy.yml
+```
+
+## 本地开发
+
+```bash
+npm install
+npm run dev      # http://localhost:5173/harness-viz/
+npm run build    # 产出 dist/
+npm run preview
+```
+
+布局巡检（preview 跑起来后）：
+
+```bash
+node scripts/audit-layout.mjs
+# 10 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
+# 结果写到 /tmp/hv-audit/report.json，异常状态附截图
+```
+
+## 导出视频 / GIF（可选）
+
+左侧动画本身就是 Remotion composition，可直接渲染：
+
+```bash
+npx remotion render Tokenization out/tokenization.mp4
+ffmpeg -i out/tokenization.mp4 -vf "fps=15,scale=960:-1" out/tokenization.gif
+```
+
+## 部署
+
+Push 到 `main`，GitHub Actions 构建并发布 `dist/` 到 Pages。需在仓库 `Settings → Pages` 选择 **GitHub Actions**。
+
+## 视觉约定
+
+**Neo-Swiss 栅格 + 深色产品窗口 + 暖纸底 + 一个电光/Klein 蓝锚点**；大数字、发丝线、少文字。视觉参考见 [SOURCES.md](SOURCES.md)。
+
+## 进度
+
+内容与分期见 [ROADMAP.md](ROADMAP.md)。
+
+## 版本与可复现
+
+站点与真值数据生成环境的实测依赖版本（Node/React/Remotion/Vite、Python/torch/transformers 等）见 [DEPENDENCIES.md](DEPENDENCIES.md)。两套真值数据的字段说明见 [GROUNDTRUTH.md](GROUNDTRUTH.md)。
+
+## 许可与参考
+
+MIT 设计参考（huashu-*）可直接复用；AGPL（guizang-*）仅作视觉参考，不复制代码/资产。灵感、许可与复用说明见 [SOURCES.md](SOURCES.md)。
