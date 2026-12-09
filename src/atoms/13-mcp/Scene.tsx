@@ -4,6 +4,7 @@ import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { Backdrop } from '../../components/Backdrop';
 import { tr } from '../../i18n/ui';
 import type { Locale } from '../../i18n/types';
+import { mcpCapture } from './meta';
 import type { SceneProps } from '../types';
 
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
@@ -25,7 +26,7 @@ const reveal = (frame: number, start: number, dur = 16) => clamp01((frame - star
 
 type Server = { name: string; tools: string[]; color: string };
 const SERVERS: Server[] = [
-  { name: 'filesystem', tools: ['read_file', 'write_file', 'list_dir'], color: ACCENT },
+  { name: 'filesystem', tools: [...mcpCapture.tools], color: ACCENT },
   { name: 'github', tools: ['create_pr', 'list_issues'], color: TEAL },
   { name: 'postgres', tools: ['query', 'describe'], color: WARM },
 ];
@@ -166,14 +167,14 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
     {
       dir: '→',
       label: 'initialize',
-      text: '{protocolVersion, capabilities}',
+      text: `{protocolVersion:"${mcpCapture.protocolVersion}"}`,
       color: ACCENT,
       at: 100,
     },
     {
       dir: '←',
       label: 'result',
-      text: tr(locale, 'capabilities {tools:{}} · serverInfo', 'capabilities {tools:{}} · serverInfo'),
+      text: `capabilities → tools/resources/prompts · ${mcpCapture.serverName}`,
       color: TEAL,
       at: 126,
     },
@@ -181,21 +182,21 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
     {
       dir: '←',
       label: 'result',
-      text: '[read_file, write_file, list_dir]',
+      text: `[${mcpCapture.tools.join(', ')}]`,
       color: TEAL,
       at: 208,
     },
     {
       dir: '→',
       label: 'tools/call',
-      text: 'read_file {path:"auth.py"}',
+      text: `${mcpCapture.call.name} {path:"${mcpCapture.call.path}"}`,
       color: WARM,
       at: 256,
     },
     {
       dir: '←',
       label: 'result',
-      text: 'content: "def parse_token_str(…)"',
+      text: `content: "${mcpCapture.call.content}"`,
       color: TEAL,
       at: 274,
     },
@@ -513,8 +514,8 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
             <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
               {tr(
                 locale,
-                'stdio 双向流 · 或 Streamable HTTP',
-                'stdio two-way stream · or Streamable HTTP',
+                `stdio · JSON-RPC 2.0 · ${mcpCapture.protocolVersion}`,
+                `stdio · JSON-RPC 2.0 · ${mcpCapture.protocolVersion}`,
               )}
             </span>
           </Column>

@@ -1,5 +1,13 @@
 import type { AtomDef } from '../types';
 
+// 真实抓取自 kaggle/atoms/5.5-mcp（stdio JSON-RPC 会话）→ notebook/notebook.json
+export const mcpCapture = {
+  protocolVersion: '2025-06-18',
+  serverName: 'harness-viz-filesystem',
+  tools: ['read_file', 'list_dir', 'run_tests'],
+  call: { name: 'read_file', path: 'auth.py', content: 'def parse_token_str(token):' },
+};
+
 export const def: AtomDef = {
   slug: 'mcp',
   num: '5.5',
@@ -16,7 +24,7 @@ export const def: AtomDef = {
     zh: {
       title: 'MCP：给工具一个统一插座',
       subtitle:
-        'MCP（Model Context Protocol）把「应用 × 工具」的 N×M 适配收敛成「一个 client + 一个协议」：host 用 JSON-RPC 连各个 MCP server，先握手、再发现 tools/resources/prompts，最后 tools/call 调用，结果回到模型上下文。',
+        'MCP（Model Context Protocol）把「应用 × 工具」的 N×M 适配收敛成「一个 client + 一个协议」：host 用 JSON-RPC 连各个 MCP server，先握手、再发现 tools/resources/prompts，最后 tools/call 调用，结果回到模型上下文。（协议帧来自真实 stdio 会话：protocol 2025-06-18，见 notebook.json）',
       tags: ['mcp', 'protocol', 'json-rpc', 'tools', 'agent'],
       refs: [
         {
@@ -56,15 +64,15 @@ async with stdio_client(params) as (read, write):   # transport: stdio（或 Str
       ],
       outputs: [
         'host × tool = N×M 套适配\nMCP: 1 个 client · N + M',
-        '→ initialize {protocolVersion, capabilities}\n← capabilities {tools:{}} · serverInfo',
-        '→ tools/list\n← [read_file, write_file, list_dir]  (JSON schema)',
-        '→ tools/call read_file {path:"auth.py"}\n← content: "def parse_token_str(...)"',
+        `→ initialize {protocolVersion:"${mcpCapture.protocolVersion}"}\n← serverInfo "${mcpCapture.serverName}" · tools/resources/prompts`,
+        `→ tools/list\n← [${mcpCapture.tools.join(', ')}]  (JSON schema)`,
+        `→ tools/call ${mcpCapture.call.name} {path:"${mcpCapture.call.path}"}\n← content: "${mcpCapture.call.content}"`,
       ],
     },
     en: {
       title: 'MCP: one socket for every tool',
       subtitle:
-        'MCP (Model Context Protocol) collapses the N×M "app × tool" matrix into one client + one protocol: the host speaks JSON-RPC to each MCP server — handshake, discover tools/resources/prompts, then tools/call — and the result returns to the model context.',
+        'MCP (Model Context Protocol) collapses the N×M "app × tool" matrix into one client + one protocol: the host speaks JSON-RPC to each MCP server — handshake, discover tools/resources/prompts, then tools/call — and the result returns to the model context. (Frames captured from a real stdio session: protocol 2025-06-18; see notebook.json.)',
       tags: ['mcp', 'protocol', 'json-rpc', 'tools', 'agent'],
       refs: [
         {
@@ -104,9 +112,9 @@ async with stdio_client(params) as (read, write):   # transport: stdio (or Strea
       ],
       outputs: [
         'host × tool = N×M adapters\nMCP: 1 client · N + M',
-        '→ initialize {protocolVersion, capabilities}\n← capabilities {tools:{}} · serverInfo',
-        '→ tools/list\n← [read_file, write_file, list_dir]  (JSON schema)',
-        '→ tools/call read_file {path:"auth.py"}\n← content: "def parse_token_str(...)"',
+        `→ initialize {protocolVersion:"${mcpCapture.protocolVersion}"}\n← serverInfo "${mcpCapture.serverName}" · tools/resources/prompts`,
+        `→ tools/list\n← [${mcpCapture.tools.join(', ')}]  (JSON schema)`,
+        `→ tools/call ${mcpCapture.call.name} {path:"${mcpCapture.call.path}"}\n← content: "${mcpCapture.call.content}"`,
       ],
     },
   },
