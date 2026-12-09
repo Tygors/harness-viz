@@ -78,6 +78,7 @@ function Rail({
               ref={active === ch ? activeRef : undefined}
               className={`rail-ch${active === ch ? ' is-active' : ''}`}
               onClick={() => onSelect(ch)}
+              title={CHAPTERS[ch]}
             >
               <span className="rail-ch-num">Ch{ch}</span>
               <span className="rail-ch-title">{CHAPTERS[ch]}</span>
