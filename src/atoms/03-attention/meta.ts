@@ -6,17 +6,14 @@ export const meta: AtomMeta = {
   num: '2.1',
   title: '注意力 Attention',
   subtitle:
-    '每个 token 先变成 Q、K、V；用 Q·Kᵀ 算它该看向谁，softmax 归一成权重，再按权重加权各 token 的 V。',
+    '两个引擎同题对照：英文走从 0 训练的 nanoGPT（字符级），中文走 MiniMind。用「对照 | EN | 中」切换焦点，看 Q·Kᵀ 打分、softmax 归一、再加权 V。',
   durationInFrames: 300,
   fps: 30,
-  cells: nb.cells,
-  outputs: [
-    'tokens_en = [The, cat, sat, on]\ntokens_zh = [猫, 坐, 在, 垫子]',
-    'X: (4, d)\nQ, K, V = X @ Wq, X @ Wk, X @ Wv',
-    'weights(sat): cat .52, sat .32 …\nweights(坐): 猫 .45, 坐 .30 …\nout = weights @ V',
-  ],
-  tags: ['Transformer', '注意力', '核心'],
+  focus: ['all', 'en', 'zh'],
+  cellsByFocus: nb.cells,
+  tags: ['Transformer', '注意力', '核心', '双引擎'],
   refs: [
+    { label: 'nanoGPT', href: 'https://github.com/karpathy/nanoGPT' },
     { label: 'BertViz', href: 'https://github.com/jessevig/bertviz' },
     { label: 'Transformer Explainer', href: 'https://poloclub.github.io/transformer-explainer/' },
   ],

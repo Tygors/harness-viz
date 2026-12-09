@@ -394,6 +394,52 @@ a {
   text-align: center;
 }
 
+.focus {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 9px;
+  margin-bottom: 1px;
+  border-bottom: 1px solid var(--dline);
+}
+
+.focus-label {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #5a6b86;
+  text-align: center;
+}
+
+.focus-row {
+  display: flex;
+  gap: 4px;
+}
+
+.focus-btn {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 11px;
+  padding: 5px 0;
+  background: transparent;
+  color: #8b96a8;
+  border: 1px solid var(--dline);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.focus-btn:hover {
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.focus-btn.is-active {
+  background: rgba(76, 125, 255, 0.16);
+  border-color: var(--accent);
+  color: #fff;
+}
+
 .rail-dots {
   flex-direction: column;
   align-items: center;
@@ -622,6 +668,23 @@ a {
     width: auto;
     padding: 8px 12px;
     font-size: 13px;
+  }
+
+  .focus {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 8px 0 0;
+    margin: 0;
+    border-bottom: none;
+    border-right: 1px solid var(--dline);
+  }
+
+  .focus-label {
+    display: none;
+  }
+
+  .focus-row {
+    width: 108px;
   }
 
   .rail-dots {

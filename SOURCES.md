@@ -10,7 +10,7 @@
 | 1.1 分词 Token | [minbpe](https://github.com/karpathy/minbpe) · Transformer Explainer | MIT | 代码锚点 + 外链 |
 | 1.2 BPE 合并 | [minbpe](https://github.com/karpathy/minbpe) | MIT | 代码锚点 |
 | 1.3 词嵌入 | [llm-viz](https://github.com/bbycroft/llm-viz) · Transformer Explainer | MIT | 灵感 + 外链 |
-| 2.1 注意力 | [BertViz](https://github.com/jessevig/bertviz) · Transformer Explainer | Apache-2.0 / MIT | 灵感 + 外链 |
+| 2.1 注意力 | [nanoGPT](https://github.com/karpathy/nanoGPT)（EN 引擎）· [BertViz](https://github.com/jessevig/bertviz) · Transformer Explainer | MIT / Apache-2.0 | EN 代码锚点（char-level 从 0 训）+ 灵感/外链；中文走 MiniMind |
 | 3.5 训练一步 | [nanoGPT](https://github.com/karpathy/nanoGPT) · [micrograd](https://github.com/karpathy/micrograd) · [PyTorch 教程](https://pytorch.org/tutorials/) | MIT / BSD | 代码锚点（PyTorch） |
 | 5.4 Harness（计划） | [harnesswalk](https://github.com/vynci/harnesswalk) · [Langfuse](https://github.com/langfuse/langfuse) · LangGraph Studio | Apache-2.0 / Other | 灵感 / 仅外链 |
 

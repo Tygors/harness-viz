@@ -7,7 +7,7 @@
 - 一个原子 = 一个机制 = 一个分屏页（★）或单屏图（◇）= 可选导出 MP4/GIF。
 - **★ 机制**走「左动画 + 右 Python 代码」逐行走读；**◇ 概念/关系**走单屏示意；**◆ 组合**是海报/总览。
 - 每个原子尽量满足：有 input→transform→output、有可画的状态变化、≤15 秒、锚定真实代码。
-- **双语同屏**：EN + 中文两组例子并排展示（不切换）。
+- **双语同屏**：EN + 中文两组例子默认并排；双引擎原子（2.1）可切「对照 | EN | 中」聚焦单侧。
 - 动画确定性：只用 `useCurrentFrame`，无随机，拖帧可复现。
 - 复用轮子：Remotion(+`@remotion/player`)、本机 `remotion-*` skills；训练侧 nanoGPT/micrograd/torch。
 - **编号 = 章.节**，定稿后不再改号。
@@ -31,8 +31,8 @@
 ### Ch2 · 一个 token 怎么算出下一个？
 | 编号 | 原子 | 形 | 状态 |
 |---|---|---|---|
-| 2.1 | 注意力 Attention | ★ | **已有** |
-| 2.2 | Transformer Block（多头+残差+LN+FFN） | ★ | 待 |
+| 2.1 | 注意力 Attention | ★ | **已有 · 双引擎**（EN nanoGPT / 中 MiniMind） |
+| 2.2 | Transformer Block（多头+残差+LN+FFN） | ★ | **已有** |
 | 2.3 | Logits → Softmax → 采样 | ★ | 待 |
 | 2.4 | 自回归 + 流式 + KV cache | ★ | 待 |
 
@@ -126,7 +126,7 @@
 - [x] M1 脚手架 + 左右分屏 + 步骤走读 + Pages workflow
 - [x] M2 已有 5 原子：0.2 预测下一个字 / 1.1 分词 / 1.2 BPE / 2.1 注意力 / 3.5 训练一步
 - [ ] M3 1.3 词嵌入
-- [ ] M4 Ch2 补齐：2.2 Block / 2.3 采样 / 2.4 KV cache
+- [ ] M4 Ch2 补齐：2.2 Block **已有**，余 2.3 采样 / 2.4 KV cache
 - [ ] M5 Ch3 补齐：3.1–3.4、3.6–3.9
 - [ ] M6 Ch4–Ch5（使用 → agent / harness）
 - [ ] 之后 Ch6–Ch7；Phase G（真实开源 harness 源码可视化，含 DeepSeek Harness）

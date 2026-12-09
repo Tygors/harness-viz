@@ -8,6 +8,8 @@ import { meta as embeddingMeta } from './05-embedding/meta';
 import { EmbeddingScene } from './05-embedding/Scene';
 import { meta as attentionMeta } from './03-attention/meta';
 import { AttentionScene } from './03-attention/Scene';
+import { meta as blockMeta } from './06-transformer-block/meta';
+import { TransformerBlockScene } from './06-transformer-block/Scene';
 import { meta as trainStepMeta } from './04-train-step/meta';
 import { TrainStepScene } from './04-train-step/Scene';
 import type { Atom } from './types';
@@ -18,11 +20,11 @@ export const atoms: Atom[] = [
   { meta: bpeMeta, Scene: BpeScene },
   { meta: embeddingMeta, Scene: EmbeddingScene },
   { meta: attentionMeta, Scene: AttentionScene },
+  { meta: blockMeta, Scene: TransformerBlockScene },
   { meta: trainStepMeta, Scene: TrainStepScene },
 ];
 
 export const roadmapPreview = [
-  { num: '2.2', title: 'Transformer Block', phase: '2' },
   { num: '2.3', title: 'Logits → 采样', phase: '2' },
   { num: '2.4', title: '自回归 + KV cache', phase: '2' },
   { num: '3.1', title: '训练数据 x → y', phase: '3' },

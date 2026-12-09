@@ -3,12 +3,17 @@ import {
   useMemo,
   useRef,
   useState,
-  type FC,
   type RefObject,
 } from 'react';
 import { Player, type PlayerRef } from '@remotion/player';
-import type { Atom } from '../atoms/types';
+import type { Atom, FocusMode } from '../atoms/types';
 import { CodePanel } from './CodePanel';
+
+const FOCUS_LABEL: Record<FocusMode, string> = {
+  all: '对照',
+  en: 'EN',
+  zh: '中',
+};
 
 function useSize(ref: RefObject<HTMLDivElement | null>) {
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -30,6 +35,7 @@ export function Stage({ atom }: { atom: Atom }) {
   const playerRef = useRef<PlayerRef>(null);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [focus, setFocus] = useState<FocusMode>('all');
 
   // 让构图比例跟随实际左栏，消掉黑边；高度固定 1000 保持字号相对一致
   const vizRef = useRef<HTMLDivElement>(null);
@@ -111,6 +117,7 @@ export function Stage({ atom }: { atom: Atom }) {
   });
 
   const activeLines = steps[activeIndex]?.lines ?? [];
+  const activeCells = meta.cellsByFocus?.[focus] ?? meta.cells;
 
   return (
     <section className="stage-wrap">
@@ -118,7 +125,8 @@ export function Stage({ atom }: { atom: Atom }) {
         <div className="viz" ref={vizRef}>
           <Player
             ref={playerRef}
-            component={Scene as FC}
+            component={Scene}
+            inputProps={{ focus }}
             durationInFrames={durationInFrames}
             fps={meta.fps}
             compositionWidth={compW}
@@ -131,6 +139,24 @@ export function Stage({ atom }: { atom: Atom }) {
 
         {/* 桌面：最右侧竖排按钮；窄屏：变横排，位于动画与代码之间 */}
         <div className="rail">
+          {meta.focus && (
+            <div className="focus" role="group" aria-label="引擎焦点">
+              <span className="focus-label">焦点</span>
+              <div className="focus-row">
+                {meta.focus.map((m) => (
+                  <button
+                    key={m}
+                    className={`focus-btn${focus === m ? ' is-active' : ''}`}
+                    aria-pressed={focus === m}
+                    onClick={() => setFocus(m)}
+                  >
+                    {FOCUS_LABEL[m]}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           <button
             className="btn"
             onClick={() => seekToStep(activeIndex - 1)}
@@ -175,7 +201,7 @@ export function Stage({ atom }: { atom: Atom }) {
             activeLines={activeLines}
             output={meta.outputs?.[activeIndex]}
             step={activeIndex + 1}
-            cells={meta.cells}
+            cells={activeCells}
             activeIndex={activeIndex}
           />
         </div>

@@ -1,39 +1,134 @@
 {
   "slug": "attention",
-  "engine": "MiniMind pretrain_768 + patched Attention (cross-head mean)",
-  "generatedAt": "2026-12-09T07:31:29.362735+00:00",
+  "generatedAt": "2026-12-09T07:39:37.143535+00:00",
+  "engines": {
+    "en": "nanoGPT char-level, trained from scratch (CPU)",
+    "zh": "MiniMind pretrain_768 + patched Attention (cross-head mean)"
+  },
   "examples": {
     "en": {
+      "engine": "nanoGPT 字符级 · 从 0 训练",
+      "level": "char",
       "text": "The cat sat on the mat",
       "tokens": [
-        "The",
-        " cat",
-        " sat",
-        " on",
-        " the",
-        " mat"
+        "T",
+        "h",
+        "e",
+        " ",
+        "c",
+        "a",
+        "t",
+        " ",
+        "s",
+        "a",
+        "t",
+        " ",
+        "o",
+        "n",
+        " ",
+        "t",
+        "h",
+        "e",
+        " ",
+        "m",
+        "a",
+        "t"
       ],
       "ids": [
-        750,
-        3706,
-        6278,
-        619,
-        309,
-        2366
+        6,
+        14,
+        11,
+        1,
+        9,
+        7,
+        23,
+        1,
+        22,
+        7,
+        23,
+        1,
+        20,
+        19,
+        1,
+        23,
+        14,
+        11,
+        1,
+        18,
+        7,
+        23
       ],
-      "queryIndex": 5,
+      "queryIndex": 21,
+      "queryToken": "t",
+      "queryWord": "mat",
       "weights": [
-        0.0331,
-        0.0788,
-        0.1278,
-        0.2056,
-        0.2643,
-        0.2904
+        0.0002,
+        0,
+        0,
+        0.0002,
+        0.0006,
+        0.0005,
+        0.0002,
+        0.0003,
+        0.0103,
+        0.0067,
+        0.0004,
+        0.0295,
+        0.2384,
+        0.0431,
+        0.074,
+        0.1139,
+        0.231,
+        0.0002,
+        0.0188,
+        0.2068,
+        0.0237,
+        0.0011
       ],
-      "numHeads": 8,
-      "layer": 7
+      "grouped": [
+        {
+          "text": "The",
+          "start": 0,
+          "end": 4,
+          "weight": 0.0004
+        },
+        {
+          "text": "cat",
+          "start": 4,
+          "end": 8,
+          "weight": 0.0016
+        },
+        {
+          "text": "sat",
+          "start": 8,
+          "end": 12,
+          "weight": 0.0469
+        },
+        {
+          "text": "on",
+          "start": 12,
+          "end": 15,
+          "weight": 0.3555
+        },
+        {
+          "text": "the",
+          "start": 15,
+          "end": 19,
+          "weight": 0.3639
+        },
+        {
+          "text": "mat",
+          "start": 19,
+          "end": 22,
+          "weight": 0.2316
+        }
+      ],
+      "numHeads": 4,
+      "nLayer": 2
     },
     "zh": {
+      "engine": "MiniMind pretrain_768 · 8 层 8 头",
+      "level": "token",
       "text": "大语言模型很强大",
       "tokens": [
         "大",
@@ -58,21 +153,63 @@
         0.2167
       ],
       "numHeads": 8,
-      "layer": 7
+      "nLayer": 8
     }
   },
-  "cells": [
-    {
-      "code": "text = \"大语言模型很强大\"\nids = tok.encode(text)",
-      "output": "tokens = ['大', '语言', '模型', '很', '强大']\nids = [565, 1282, 1135, 1574, 6128]"
-    },
-    {
-      "code": "model(ids)  # 前向\nattn = last_attn[:, query].mean(heads)  # 跨头平均",
-      "output": "weights(强大 → 各 token) = 大:0.21  语言:0.20  模型:0.21  很:0.16  强大:0.22"
-    },
-    {
-      "code": "out = weights @ V  # 按权重加权 V",
-      "output": "out[4] → (768,) 向量（真实前向已计算）"
+  "cells": {
+    "all": [
+      {
+        "code": "en_text = \"The cat sat on the mat\"   # nanoGPT · 字符级\nzh_text = \"大语言模型很强大\"          # MiniMind · 词/字级",
+        "output": "EN: 22 个字符 → 6 个词\nZH: 5 个 token"
+      },
+      {
+        "code": "# 最后一层注意力，跨头平均\nen_w = gpt_en.attn(-1).mean(heads)[query]\nzh_w = mm_zh.attn(-1).mean(heads)[query]",
+        "output": "EN 最高词:    the 36% · on 36% · mat 23%\nZH 最高 token: 强大 22% · 模型 21% · 大 21%"
+      },
+      {
+        "code": "en_out = en_w @ V_en   # 字符权重按词看\nzh_out = zh_w @ V_zh",
+        "output": "EN out → (128,) 向量\nZH out → (768,) 向量"
+      }
+    ],
+    "en": [
+      {
+        "code": "text = \"The cat sat on the mat\"\nchars = list(text)   # 字符级 token\nids = [stoi[c] for c in chars]",
+        "output": "chars = T h e ␣ c a t ␣ s a t ␣ o n ␣ t h e ␣ m a t\nids   = [6, 14, 11, 1, 9, 7, 23, 1, 22, 7, 23, 1, 20, 19, 1, 23, 14, 11, 1, 18, 7, 23]"
+      },
+      {
+        "code": "logits, _, attn = gpt(ids, want_attn=True)\nw = attn[-1].mean(heads)[query]   # 最后一层跨头平均",
+        "output": "w('t' → 各字符) = T:0.00  h:0.00  e:0.00  ␣:0.00  c:0.00  a:0.00  t:0.00  ␣:0.00  s:0.01  a:0.01  t:0.00  ␣:0.03  o:0.24  n:0.04  ␣:0.07  t:0.11  h:0.23  e:0.00  ␣:0.02  m:0.21  a:0.02  t:0.00\n按词汇总       = The:0%  cat:0%  sat:5%  on:36%  the:36%  mat:23%"
+      },
+      {
+        "code": "out = w @ V   # 按字符权重加权 V",
+        "output": "out[21] → (128,) 向量\n（query 是「mat」的末字符「t」）"
+      }
+    ],
+    "zh": [
+      {
+        "code": "text = \"大语言模型很强大\"\nids = tok.encode(text)",
+        "output": "tokens = ['大', '语言', '模型', '很', '强大']\nids = [565, 1282, 1135, 1574, 6128]"
+      },
+      {
+        "code": "model(ids)  # 前向\nattn = last_attn[:, query].mean(heads)  # 跨头平均",
+        "output": "weights(强大 → 各 token) = 大:0.21  语言:0.20  模型:0.21  很:0.16  强大:0.22"
+      },
+      {
+        "code": "out = weights @ V  # 按权重加权 V",
+        "output": "out[4] → (768,) 向量（真实前向已计算）"
+      }
+    ]
+  },
+  "training": {
+    "en": {
+      "params": 409115,
+      "vocabSize": 27,
+      "corpusChars": 5261,
+      "layers": 2,
+      "heads": 4,
+      "blockSize": 48,
+      "trainSteps": 1500,
+      "finalLoss": 0.08366600424051285
     }
-  ]
+  }
 }
