@@ -46,6 +46,8 @@ export type AtomDef = {
   fps: number;
   /** 首页缩略图使用的稳定帧；缺省用最后一步的 at */
   posterFrame?: number;
+  /** 分屏（左动画+右代码）或单屏图（◇ 概念/关系，无代码面板）；缺省 split */
+  layout?: 'split' | 'figure';
   /** 出现「对照 | EN | 中」切换；缺省 = 无焦点切换 */
   focus?: FocusMode[];
   /** 每个 locale 默认焦点（例如 2.1 = en / zh） */
@@ -83,6 +85,7 @@ export function buildMeta(def: AtomDef, locale: Locale): AtomMeta {
     durationInFrames: def.durationInFrames,
     fps: def.fps,
     posterFrame: def.posterFrame,
+    layout: def.layout,
     focus: def.focus,
     defaultFocus: def.defaultFocus,
     title: text.title,

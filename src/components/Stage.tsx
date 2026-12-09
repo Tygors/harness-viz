@@ -123,10 +123,11 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
 
   const activeLines = steps[activeIndex]?.lines ?? [];
   const activeCells = meta.cellsByFocus?.[focus] ?? meta.cells;
+  const isFigure = meta.layout === 'figure';
 
   return (
     <section className="stage-wrap">
-      <div className="stage">
+      <div className={`stage${isFigure ? ' is-figure' : ''}`}>
         <div className="viz" ref={vizRef}>
           <Player
             ref={playerRef}
@@ -196,20 +197,22 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
           </div>
         </div>
 
-        <div className="code">
-          <div className="code-head">
-            <span className="code-file">{meta.slug}.py</span>
-            <span className="badge">Python</span>
+        {!isFigure && (
+          <div className="code">
+            <div className="code-head">
+              <span className="code-file">{meta.slug}.py</span>
+              <span className="badge">Python</span>
+            </div>
+            <CodePanel
+              code={meta.code}
+              activeLines={activeLines}
+              output={meta.outputs?.[activeIndex]}
+              step={activeIndex + 1}
+              cells={activeCells}
+              activeIndex={activeIndex}
+            />
           </div>
-          <CodePanel
-            code={meta.code}
-            activeLines={activeLines}
-            output={meta.outputs?.[activeIndex]}
-            step={activeIndex + 1}
-            cells={activeCells}
-            activeIndex={activeIndex}
-          />
-        </div>
+        )}
 
         <div className="foot">
           <div className="note">

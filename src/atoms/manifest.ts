@@ -26,6 +26,8 @@ import { def as harnessDef } from './10-harness/meta';
 import { HarnessScene } from './10-harness/Scene';
 import { def as mcpDef } from './13-mcp/meta';
 import { McpScene } from './13-mcp/Scene';
+import { def as workflowAgentDef } from './14-workflow-vs-agent/meta';
+import { WorkflowVsAgentScene } from './14-workflow-vs-agent/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
@@ -43,6 +45,7 @@ export const atoms: Atom[] = [
   { def: reactDef, Scene: ReactScene },
   { def: harnessDef, Scene: HarnessScene },
   { def: mcpDef, Scene: McpScene },
+  { def: workflowAgentDef, Scene: WorkflowVsAgentScene },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));

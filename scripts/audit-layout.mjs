@@ -39,6 +39,7 @@ const ATOMS = [
   'react',
   'harness',
   'mcp',
+  'workflow-vs-agent',
 ];
 const LOCALES = ['en', 'zh'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

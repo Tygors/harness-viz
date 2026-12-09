@@ -65,7 +65,7 @@
 | 编号 | 知识点 | 形 | 状态 |
 |---|---|---|---|
 | 5.1 | 工具调用 | ★ | **已有** |
-| 5.2 | 工作流 vs Agent | ◇ | 待 |
+| 5.2 | 工作流 vs Agent | ◇ | **已有** |
 | 5.3 | Agent / ReAct | ★ | **已有** |
 | 5.4 | **Harness** | ★★ | **已有 · 主线** |
 | 5.5 | MCP | ★ | **已有** |
@@ -123,7 +123,7 @@
   - `Scene.tsx`：Remotion 组件，全部由 `useCurrentFrame` 驱动；双语两组例子同屏。
 - `src/atoms/manifest.ts` 按章排序 → 生成 Gallery 与路由。
 - `Stage.tsx`：左 `Player` + 右代码 + **最右竖排按钮** + 底部走读条；`ResizeObserver` 让构图跟随面板；窄屏「动画→按钮→走读条→代码」。
-- `layout: 'split' | 'figure'`（待加）：★ 用分屏，◇ 用单屏示意图。
+- `layout: 'split' | 'figure'`：★ 用分屏（左动画 + 右 Python），◇ 用单屏示意图（无代码面板，5.2 已用）。
 - 导出：`npx remotion render` → MP4；`ffmpeg` → GIF（本机 7.1 已装）。
 
 ## 5. 里程碑

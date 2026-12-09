@@ -1153,6 +1153,18 @@ a {
   min-height: 0;
 }
 
+/* ◇ 单屏图：隐藏代码面板，viz 占满内容区 */
+.stage.is-figure {
+  grid-template-columns: minmax(0, 1fr) 112px;
+  grid-template-areas:
+    'viz rail'
+    'foot foot';
+}
+
+.stage.is-figure .viz {
+  border-right: none;
+}
+
 .viz {
   grid-area: viz;
   position: relative;
@@ -1767,6 +1779,10 @@ a {
   .viz {
     aspect-ratio: 4 / 3;
     border-right: none;
+  }
+
+  .stage.is-figure .viz {
+    aspect-ratio: 16 / 10;
   }
 
   .code {
