@@ -6,7 +6,7 @@
 
 **Live demo →** https://tygors.github.io/harness-viz/ · Static · No backend · No API keys · English & Chinese
 
-![Animation on the left, code on the right, line-synced](docs/stage.png)
+![Animation on the left, code on the right, line-synced](docs/stage.en.png)
 
 ## What this is
 
@@ -36,7 +36,7 @@ One lesson = one page. The home console is a gallery of lessons ordered along th
 
 The home page is a dark product console (chapter rail + live preview + ⌘K search):
 
-![home console](docs/screenshot.png)
+![home console](docs/screenshot.en.png)
 
 - **Left**: `@remotion/player` plays the lesson's composition; play/pause/frame-step/scrub.
 - **Right**: syntax highlighting + line numbers; current frame → highlighted line range (declared in `meta.ts`).
@@ -108,6 +108,12 @@ node scripts/audit-layout.mjs
 # 10 lessons × EN/ZH × 1440/1366/1024/800 × every step
 # checks horizontal overflow, desktop page scroll, pane overlap, and text clipping
 # writes /tmp/hv-audit/report.json; failures include screenshots
+```
+
+Refresh the README screenshots (preview running):
+
+```bash
+node scripts/screenshots.mjs   # docs/*.{en,zh}.png
 ```
 
 ## Export video / GIF (optional)

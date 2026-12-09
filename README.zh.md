@@ -6,7 +6,7 @@
 
 **[在线试玩 →](https://tygors.github.io/harness-viz/)** · 纯静态 · 无后端 · 无 API Key · 中英双语
 
-![左动画 + 右代码，逐行对齐](docs/stage.png)
+![左动画 + 右代码，逐行对齐](docs/stage.zh.png)
 
 ## 这是什么
 
@@ -36,7 +36,7 @@
 
 首页是深色产品控制台（章节轨 + 实时预览 + ⌘K 搜索）：
 
-![首页控制台](docs/screenshot.png)
+![首页控制台](docs/screenshot.zh.png)
 
 - **左**：`@remotion/player` 播放该知识点的 composition；可播放/暂停/逐帧/拖帧。
 - **右**：语法高亮 + 行号；当前帧 → 对应代码行区间高亮（映射在 `meta.ts` 中声明）。
@@ -108,6 +108,12 @@ node scripts/audit-layout.mjs
 # 10 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
 # 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
 # 结果写到 /tmp/hv-audit/report.json，异常状态附截图
+```
+
+刷新 README 截图（preview 跑起来后）：
+
+```bash
+node scripts/screenshots.mjs   # docs/*.{en,zh}.png
 ```
 
 ## 导出视频 / GIF（可选）

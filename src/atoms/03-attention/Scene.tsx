@@ -172,9 +172,11 @@ export function AttentionScene({ focus = 'all', locale = 'zh' }: SceneProps) {
           <span style={{ fontSize: 26, fontWeight: 600 }}>
             {tr(locale, '注意力', 'Attention')}
           </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
-            Attention
-          </span>
+          {locale === 'zh' && (
+            <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
+              Attention
+            </span>
+          )}
         </div>
         <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
           Q·Kᵀ → softmax → V
