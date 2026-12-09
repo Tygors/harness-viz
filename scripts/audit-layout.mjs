@@ -42,6 +42,7 @@ const ATOMS = [
   'workflow-vs-agent',
   'skills',
   'subagents',
+  'vibe-coding',
 ];
 const LOCALES = ['en', 'zh'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

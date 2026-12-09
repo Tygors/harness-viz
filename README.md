@@ -78,7 +78,7 @@ Start from "how text becomes tokens" and draw all the way to "an agent completes
 | 2 | How does one token predict the next? | attention, Transformer block, sampling, KV cache |
 | 3 | How is a model trained? | data, loss, backprop, optimizer, one step |
 | 4 | How do we talk to it and deploy it? | prompts & chat templates, context, memory |
-| 5 | How do we make it do work? | tool use → workflows → agents → **harness** → MCP → skills → subagents |
+| 5 | How do we make it do work? | tool use → workflows → agents → **harness** → MCP → skills → subagents → vibe coding |
 | 6 | What else can it do? | reasoning, multimodal, diffusion |
 | 7 | How is it evaluated, and where next? | benchmarks, AGI, one summary map |
 
@@ -133,7 +133,7 @@ Layout audit (with preview running):
 
 ```bash
 node scripts/audit-layout.mjs
-# 17 lessons × EN/ZH × 1440/1366/1024/800 × every step
+# 18 lessons × EN/ZH × 1440/1366/1024/800 × every step
 # checks horizontal overflow, desktop page scroll, pane overlap, and text clipping
 # writes /tmp/hv-audit/report.json; failures include screenshots
 ```

@@ -32,6 +32,8 @@ import { def as skillsDef } from './15-skills/meta';
 import { SkillsScene } from './15-skills/Scene';
 import { def as subagentsDef } from './16-subagents/meta';
 import { SubagentsScene } from './16-subagents/Scene';
+import { def as vibeCodingDef } from './17-vibe-coding/meta';
+import { VibeCodingScene } from './17-vibe-coding/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
@@ -52,6 +54,7 @@ export const atoms: Atom[] = [
   { def: workflowAgentDef, Scene: WorkflowVsAgentScene },
   { def: skillsDef, Scene: SkillsScene },
   { def: subagentsDef, Scene: SubagentsScene },
+  { def: vibeCodingDef, Scene: VibeCodingScene },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));
