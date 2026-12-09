@@ -2,6 +2,10 @@ import type { ReactNode } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import zhData from '../../data/groundtruth/zh.json';
+import { tr } from '../../i18n/ui';
+import type { Locale } from '../../i18n/types';
+import type { SceneProps } from '../types';
 
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const sans =
@@ -30,6 +34,7 @@ function softmax(logits: number[], T: number): number[] {
 }
 
 type ExampleSeed = {
+  key: Locale;
   label: string;
   color: string;
   tint: string;
@@ -43,7 +48,8 @@ type Sample = ExampleSeed & { probs: number[]; chosen: number };
 
 const SEEDS: ExampleSeed[] = [
   {
-    label: 'EN · English',
+    key: 'en',
+    label: 'EN · nanoGPT',
     color: ACCENT,
     tint: 'rgba(76,125,255,0.55)',
     prompt: 'The capital of France is',
@@ -52,13 +58,15 @@ const SEEDS: ExampleSeed[] = [
     logits: [4.2, 2.6, 2.1, 1.8],
   },
   {
-    label: '中 · 中文',
+    key: 'zh',
+    label: '中 · MiniMind',
     color: WARM,
     tint: 'rgba(242,184,75,0.55)',
-    prompt: '中国的首都是',
-    r: 0.88,
-    tokens: ['北京', '上海', '广州', '中国'],
-    logits: [4.5, 2.4, 2.2, 1.6],
+    prompt: zhData.logits.prompt,
+    // top-4 截断后重归一化；r 落在第二候选「最近」的区间
+    r: 0.62,
+    tokens: zhData.logits.top.map((t) => t.display),
+    logits: zhData.logits.top.map((t) => t.logit),
   },
 ];
 
@@ -92,7 +100,7 @@ function StageTitle({ children, right }: { children: ReactNode; right?: ReactNod
   );
 }
 
-function Column({ ex, frame }: { ex: Sample; frame: number }) {
+function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Locale }) {
   const maxP = Math.max(...ex.probs);
   const logitsIn = dim(frame, 0);
   const transIn = dim(frame, 62);
@@ -110,6 +118,7 @@ function Column({ ex, frame }: { ex: Sample; frame: number }) {
     <div
       style={{
         flex: 1,
+        maxWidth: 860,
         minWidth: 0,
         display: 'flex',
         flexDirection: 'column',
@@ -141,7 +150,11 @@ function Column({ ex, frame }: { ex: Sample; frame: number }) {
 
       <div style={{ opacity: logitsIn, marginTop: 14 }}>
         <StageTitle
-          right={<span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>原始分数</span>}
+          right={
+            <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+              {tr(locale, '原始分数', 'raw scores')}
+            </span>
+          }
         >
           logits
         </StageTitle>
@@ -191,7 +204,13 @@ function Column({ ex, frame }: { ex: Sample; frame: number }) {
       </div>
 
       <div style={{ opacity: probsIn }}>
-        <StageTitle right={<span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>和 = 1</span>}>
+        <StageTitle
+          right={
+            <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+              {tr(locale, '和 = 1', 'sum = 1')}
+            </span>
+          }
+        >
           probs
         </StageTitle>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 7 }}>
@@ -269,7 +288,7 @@ function Column({ ex, frame }: { ex: Sample; frame: number }) {
             </span>
           }
         >
-          采样 · 累计概率
+          {tr(locale, '采样 · 累计概率', 'sample · cumulative')}
         </StageTitle>
         <div style={{ position: 'relative', paddingTop: 14 }}>
           <div
@@ -353,18 +372,37 @@ function Column({ ex, frame }: { ex: Sample; frame: number }) {
           </span>
         </div>
         <div style={{ fontSize: 11, color: MUTED, marginTop: 4 }}>
-          r={ex.r.toFixed(2)} 落在「{chosenToken}」区间 ·{' '}
-          {ex.chosen === 0 ? '这次刚好是最大候选' : 'T>0 时不一定是最大'}
+          {ex.chosen === 0
+            ? tr(
+                locale,
+                `r=${ex.r.toFixed(2)} 落在「${chosenToken}」区间 · 这次刚好是最大候选`,
+                `r=${ex.r.toFixed(2)} falls in "${chosenToken}" · this time it is the max candidate`,
+              )
+            : tr(
+                locale,
+                `r=${ex.r.toFixed(2)} 落在「${chosenToken}」区间 · T>0 时不一定是最大`,
+                `r=${ex.r.toFixed(2)} falls in "${chosenToken}" · T>0 does not always pick the max`,
+              )}
         </div>
       </div>
     </div>
   );
 }
 
-function TempMini({ T, logits, frame }: { T: number; logits: number[]; frame: number }) {
+function TempMini({
+  T,
+  logits,
+  frame,
+  locale,
+}: {
+  T: number;
+  logits: number[];
+  frame: number;
+  locale: Locale;
+}) {
   const probs = softmax(logits, T);
   const active = T === 1;
-  const label = T < 1 ? '更尖' : T > 1 ? '更平' : '基准';
+  const label = T < 1 ? tr(locale, '更尖', 'sharper') : T > 1 ? tr(locale, '更平', 'flatter') : tr(locale, '基准', 'baseline');
   const grow = easeOut(clamp01((frame - 128) / 42));
   return (
     <div
@@ -411,7 +449,15 @@ function TempMini({ T, logits, frame }: { T: number; logits: number[]; frame: nu
   );
 }
 
-function TempPanel({ frame }: { frame: number }) {
+function TempPanel({
+  frame,
+  logits,
+  locale,
+}: {
+  frame: number;
+  logits: number[];
+  locale: Locale;
+}) {
   return (
     <div style={{ opacity: dim(frame, 120), borderTop: `1px solid ${LINE}`, paddingTop: 10 }}>
       <div
@@ -422,31 +468,34 @@ function TempPanel({ frame }: { frame: number }) {
           marginBottom: 8,
         }}
       >
-        <span style={{ fontSize: 11, color: MUTED, letterSpacing: 1 }}>温度 T · 一把锐度旋钮</span>
+        <span style={{ fontSize: 11, color: MUTED, letterSpacing: 1 }}>
+          {tr(locale, '温度 T · 一把锐度旋钮', 'Temperature T · a sharpness dial')}
+        </span>
         <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
-          logits ÷ T → exp → 归一化（和仍为 1）
+          {tr(locale, 'logits ÷ T → exp → 归一化（和仍为 1）', 'logits ÷ T → exp → normalize (still sums to 1)')}
         </span>
       </div>
       <div style={{ display: 'flex', gap: 10 }}>
         {[0.5, 1, 2].map((T) => (
-          <TempMini key={T} T={T} logits={SAMPLES[0].logits} frame={frame} />
+          <TempMini key={T} T={T} logits={logits} frame={frame} locale={locale} />
         ))}
       </div>
     </div>
   );
 }
 
-export function LogitsSamplingScene() {
+export function LogitsSamplingScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
+  const sample = SAMPLES.find((s) => s.key === locale) ?? SAMPLES[0];
 
   const caption =
     frame < 65
-      ? 'logits：每个候选 token 一个原始分数，可为负，和不等于 1'
+      ? tr(locale, 'logits：每个候选 token 一个原始分数，可为负，和不等于 1', 'Logits: one raw score per candidate; can be negative; does not sum to 1')
       : frame < 200
-        ? 'softmax(logits / T)：除温度 → 取指数 → 归一化；T 小更尖，T 大更平'
+        ? tr(locale, 'softmax(logits / T)：除温度 → 取指数 → 归一化；T 小更尖，T 大更平', 'softmax(logits / T): divide by T → exp → normalize; small T is sharper, large T is flatter')
         : frame < 260
-          ? '抽一个 r ~ U(0,1)，看它落在哪个累计概率区间——不一定选最大'
-          : 'T→0 退化为 argmax；top-k / top-p 先截断候选再抽样';
+          ? tr(locale, '抽一个 r ~ U(0,1)，看它落在哪个累计概率区间——不一定选最大', 'Draw r ~ U(0,1) and see which cumulative interval it lands in — not necessarily the max')
+          : tr(locale, 'T→0 退化为 argmax；top-k / top-p 先截断候选再抽样', 'T→0 reduces to argmax; top-k / top-p truncate candidates before sampling');
 
   return (
     <AbsoluteFill
@@ -466,7 +515,9 @@ export function LogitsSamplingScene() {
           <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>
             2.3
           </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>采样</span>
+          <span style={{ fontSize: 26, fontWeight: 600 }}>
+            {tr(locale, '采样', 'Sampling')}
+          </span>
           <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
             Logits → Softmax → Sampling
           </span>
@@ -492,13 +543,19 @@ export function LogitsSamplingScene() {
           padding: 20,
         }}
       >
-        <div style={{ display: 'flex', gap: 16, flex: 1, minHeight: 0 }}>
-          {SAMPLES.map((ex) => (
-            <Column key={ex.label} ex={ex} frame={frame} />
-          ))}
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: 16,
+            flex: 1,
+            minHeight: 0,
+          }}
+        >
+          <Column ex={sample} frame={frame} locale={locale} />
         </div>
 
-        <TempPanel frame={frame} />
+        <TempPanel frame={frame} logits={sample.logits} locale={locale} />
 
         <div
           style={{

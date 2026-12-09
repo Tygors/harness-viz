@@ -21,23 +21,23 @@ export const def: AtomDef = {
         { label: 'Transformer Explainer', href: 'https://poloclub.github.io/transformer-explainer/' },
         { label: 'llm-viz (3D)', href: 'https://bbycroft.net/llm' },
       ],
-      code: `prompt = "中国的首都是"
+      code: `prompt = "我最近经常感到头晕，可能是什么原因？"
 
 for step in range(2):
     probs = softmax(model(prompt))   # 每个候选 token 的概率
     nxt = argmax(probs)              # 取最高（T>0 时按概率采样）
     prompt = prompt + nxt            # 接到末尾，再预测下一个`,
       notes: [
-        '给一段上下文（EN / 中文）',
+        '给一段上下文（MiniMind 官方示例）',
         '模型给每个候选打分 → softmax 概率',
         '取概率最高（T>0 时按概率采样）',
         '接到末尾，作为新上下文，循环',
       ],
       outputs: [
-        "prompt = '中国的首都是'",
-        'P: 北京 .88 / 上海 .05 / 广州 .02 / 中国 .01',
-        "argmax → '北京'",
-        "'中国的首都是北京'   ↻ 继续预测",
+        "prompt = '我最近经常感到头晕，可能是什么原因？'",
+        'P: 我 .19 / 最近 .11 / 今天 .08 / 用户 .02',
+        "argmax → '我'",
+        "'我最近经常感到头晕，可能是什么原因？我'   ↻ 继续预测",
       ],
     },
     en: {

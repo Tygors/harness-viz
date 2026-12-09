@@ -30,16 +30,16 @@ export const def: AtomDef = {
         optimizer.step()          # 更新权重
         optimizer.zero_grad()`,
       notes: [
-        '拿一个 batch：x 与右移一位的 y',
+        '拿一个 batch：官方示例的用户轮 x 与右移一位的 y',
         '前向得到 logits，算交叉熵 loss',
         '反向传播，得到每个权重的梯度',
         '优化器更新权重、清零梯度，重复',
       ],
       outputs: [
-        'x=[The,cat,sat] y=[cat,sat,on]\nx=[猫,坐,在] y=[坐,在,垫子]',
-        'loss = 3.90   |   3.80',
+        'x=[你,是,谁] y=[是,谁,？]',
+        'loss = 4.90',
         'grad = ∂loss/∂W（每个权重一个梯度）',
-        'loss: 3.90 → 3.10 → 2.40 → 1.90\n（另一组 3.80 → … → 1.80）',
+        'loss: 4.90 → 4.37 → 4.14 → 3.38',
       ],
     },
     en: {

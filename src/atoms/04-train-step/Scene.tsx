@@ -1,6 +1,10 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import zhData from '../../data/groundtruth/zh.json';
+import { tr } from '../../i18n/ui';
+import type { Locale } from '../../i18n/types';
+import type { SceneProps } from '../types';
 
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const sans =
@@ -16,6 +20,7 @@ const ACCENT = '#4C7DFF';
 const WARM = '#F2B84B';
 
 type Example = {
+  key: Locale;
   label: string;
   color: string;
   x: string[];
@@ -26,26 +31,34 @@ type Example = {
 
 const EXAMPLES: Example[] = [
   {
-    label: 'EN · English',
+    key: 'en',
+    label: 'EN · nanoGPT',
     color: ACCENT,
     x: ['The', 'cat', 'sat'],
     y: ['cat', 'sat', 'on'],
     losses: [3.9, 3.1, 2.4, 1.9],
-    note: 'loss 一路下降：模型把下一个 token 预测得更准',
+    note: 'Loss falls as the model gets better at predicting the next token.',
   },
   {
-    label: '中 · 中文',
+    key: 'zh',
+    label: '中 · MiniMind',
     color: WARM,
-    x: ['猫', '坐', '在'],
-    y: ['坐', '在', '垫子'],
-    losses: [3.8, 3.0, 2.3, 1.8],
+    x: ['你', '是', '谁'],
+    y: ['是', '谁', '？'],
+    losses: [
+      zhData.training.losses[0].loss,
+      zhData.training.losses[1].loss,
+      zhData.training.losses[2].loss,
+      zhData.training.losses[4].loss,
+    ],
     note: 'loss 一路下降：模型把下一个 token 预测得更准',
   },
 ];
 
-export function TrainStepScene() {
+export function TrainStepScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
   const idx = frame < 70 ? 0 : frame < 150 ? 1 : frame < 230 ? 2 : 3;
+  const example = EXAMPLES.find((e) => e.key === locale) ?? EXAMPLES[0];
 
   return (
     <AbsoluteFill
@@ -73,7 +86,9 @@ export function TrainStepScene() {
           >
             3.5
           </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>训练一步</span>
+          <span style={{ fontSize: 26, fontWeight: 600 }}>
+            {tr(locale, '训练一步', 'Training step')}
+          </span>
           <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
             dense training
           </span>
@@ -85,8 +100,16 @@ export function TrainStepScene() {
 
       <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
 
-      <div style={{ display: 'flex', gap: 22, flex: 1, minHeight: 0 }}>
-        {EXAMPLES.map((ex) => {
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: 22,
+          flex: 1,
+          minHeight: 0,
+        }}
+      >
+        {[example].map((ex) => {
           const max = Math.max(...ex.losses);
           const min = Math.min(...ex.losses);
           const W = 360;
@@ -102,9 +125,10 @@ export function TrainStepScene() {
 
           return (
             <div
-              key={ex.label}
+              key={ex.key}
               style={{
                 flex: 1,
+                maxWidth: 860,
                 minWidth: 0,
                 display: 'flex',
                 flexDirection: 'column',
@@ -128,7 +152,7 @@ export function TrainStepScene() {
               </div>
 
               <div style={{ fontSize: 12, color: MUTED, letterSpacing: 1, marginBottom: 8 }}>
-                batch：x 与右移一位的 y
+                {tr(locale, 'batch：x 与右移一位的 y', 'batch: x and y shifted by one')}
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
@@ -192,7 +216,7 @@ export function TrainStepScene() {
                 }}
               >
                 <span style={{ fontSize: 12, color: MUTED, letterSpacing: 1 }}>
-                  交叉熵 loss
+                  {tr(locale, '交叉熵 loss', 'cross-entropy loss')}
                 </span>
                 <span
                   style={{

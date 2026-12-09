@@ -24,14 +24,9 @@ Tested on macOS (Darwin 24.5.0) with Chrome headless (CDP).
 
 Build: `npm run build` (`tsc --noEmit && vite build`), tested green with these versions.
 
-## Kaggle data kernels
+## Ground-truth generation environment
 
-Environment probe kernel: **`tygors/harness-viz-versions`** (GPU, private,
-`enable_internet:false`). It writes `versions.json` and was run on 2026-12-09.
-Reproduce: `scripts/kaggle.sh kernels push -p kaggle/atoms/versions`, then
-`scripts/kaggle.sh kernels output tygors/harness-viz-versions -p /tmp/versions-out`.
-
-Probed Kaggle environment:
+Probed on 2026-12-09 with a private GPU worker:
 
 | Component | Version |
 |---|---|
@@ -47,35 +42,25 @@ Probed Kaggle environment:
 | numpy | 2.1.3 |
 | pandas | 2.3.3 |
 
-Local Kaggle CLI (`.venv-kaggle`, gitignored):
-
-- Python 3.13.1
-- kaggle **2.2.5**
-- kagglesdk 0.1.39
-- requests 2.34.2, certifi 2026.11.20
-
-Existing 2.1 kernels (`tygors/harness-viz-attention`,
-`tygors/harness-viz-attention-nanogpt`, `tygors/harness-viz-tokenization`) were
-run CPU-only on Kaggle. The new bilingual data kernels
-(`en-nanogpt`, `zh-minimind`) target GPU (`enable_gpu: true`, with a CPU
-fallback in code) and should write `versions.json` next to their JSON output.
+CPU fallback: Python 3.13 + torch CPU is sufficient for the 768-dim MiniMind
+forward pass and the 64M/1500-step nanoGPT training run (data kernels fall back
+to CPU when no accelerator is assigned).
 
 ## Model assets
 
 - **MiniMind ZH engine**: HF dataset `Tygors/minimind-archive-2026-11`
-  (`model/`, `out/pretrain_768.pth`; tokenizer from `model/`). Downloaded to
-  `/kaggle/temp/minimind`; never written to `/kaggle/working`.
-- **nanoGPT EN engine**: trained from scratch in-kernel (char-level corpus baked
-  into the kernel): 2 layers, 4 heads, d=128, block 48, batch 24, 1500 steps,
+  (`model/`, `out/pretrain_768.pth`, `out/full_sft_768.pth`; tokenizer from
+  `model/`). Model files live in the worker's temp dir and are never part of the
+  repo output.
+- **nanoGPT EN engine**: trained from scratch on a char-level corpus baked into
+  the generator: 2 layers, 4 heads, d=128, block 48, batch 24, 1500 steps,
   AdamW + OneCycleLR, ~409K params, ~2 min CPU. Final loss ~0.084.
 
 ## Notes
 
-- Kaggle images roll over; the table above is a snapshot, not a pin. The
-  `versions.json` emitted by each data kernel is the authoritative record for
-  that run.
-- If Kaggle's `transformers`/`tokenizers` move to an API that breaks the
-  MiniMind `model/model_minimind.py` / `AutoTokenizer` load, pin versions inside
-  the kernel (internet is available) and update this file.
-- Secrets: HF/Kaggle tokens live in `scenvfiles/.scenv` / local Kaggle config,
-  never in the repo.
+- Remote worker images roll over; the table above is a snapshot, not a pin. The
+  generated JSON records the run timestamp.
+- If `transformers`/`tokenizers` move to an API that breaks the MiniMind
+  `model/model_minimind.py` / `AutoTokenizer` load, pin versions in the
+  generator environment and update this file.
+- Secrets: HF/API tokens live in untracked local config, never in the repo.

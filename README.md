@@ -31,7 +31,7 @@
 - **左**：`@remotion/player` 播放该原子的 composition；可播放/暂停/逐帧/拖帧。
 - **右**：语法高亮 + 行号；当前帧 → 对应代码行区间高亮（映射在 `meta.ts` 中声明）。
 - **步骤导航**：`‹ 上一步 / 下一步 ›`（+ 键盘 ← →）按**语义步骤**跳转；每步可以是一行核心代码，也可以是一小段。点上一步时，动画 `seekTo` 回该步骤的画面、右侧高亮该段。
-- **双语同屏**：每个原子默认在同一屏**并排展示 EN / 中文两组例子**；双引擎原子（2.1）可切「对照 | EN | 中」，只聚焦一侧，右侧代码同步切换。
+- **双语路由**：`#/en` 与 `#/zh`，切换语言保留当前 atom 与帧/步骤；每个 Scene 只渲染当前语言引擎的示例。双引擎原子（2.1）仍可切「对照 | EN | 中」，右侧代码同步。
 - **关键区分**：右侧是**"你会写的概念代码"（Python）**，不是本项目的实现代码。动画只是它的可视化对照物。
 
 ## 一条主线
@@ -85,6 +85,15 @@ npm run build    # 产出 dist/
 npm run preview
 ```
 
+布局巡检（preview 跑起来后）：
+
+```bash
+node scripts/audit-layout.mjs
+# 10 原子 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
+# 结果写到 /tmp/hv-audit/report.json，异常状态附截图
+```
+
 ## 导出视频 / GIF（可选）
 
 左侧动画本身就是 Remotion composition，可直接渲染：
@@ -108,7 +117,7 @@ Push 到 `main`，GitHub Actions 构建并发布 `dist/` 到 Pages。需在仓�
 
 ## 版本与可复现
 
-站点与 Kaggle 数据 kernel 的实测依赖版本（Node/React/Remotion/Vite、Python/torch/transformers 等）见 [DEPENDENCIES.md](DEPENDENCIES.md)。
+站点与真值数据生成环境的实测依赖版本（Node/React/Remotion/Vite、Python/torch/transformers 等）见 [DEPENDENCIES.md](DEPENDENCIES.md)。两套真值数据的字段说明见 [GROUNDTRUTH.md](GROUNDTRUTH.md)。
 
 ## 许可与参考
 

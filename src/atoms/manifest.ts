@@ -16,6 +16,8 @@ import { def as kvCacheDef } from './08-kv-cache/meta';
 import { KvCacheScene } from './08-kv-cache/Scene';
 import { def as trainStepDef } from './04-train-step/meta';
 import { TrainStepScene } from './04-train-step/Scene';
+import { def as promptTemplateDef } from './09-prompt-template/meta';
+import { PromptTemplateScene } from './09-prompt-template/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
@@ -28,6 +30,7 @@ export const atoms: Atom[] = [
   { def: samplingDef, Scene: LogitsSamplingScene },
   { def: kvCacheDef, Scene: KvCacheScene },
   { def: trainStepDef, Scene: TrainStepScene },
+  { def: promptTemplateDef, Scene: PromptTemplateScene },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));

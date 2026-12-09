@@ -1,6 +1,9 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import { tr } from '../../i18n/ui';
+import type { Locale } from '../../i18n/types';
+import type { SceneProps } from '../types';
 
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const sans =
@@ -38,7 +41,7 @@ const EN_ROUNDS: Round[] = [
     ],
     winner: 'a + b',
     vocab: ['a', 'b'],
-    caption: '统计后：a + b 出现 10 次，最高 → 合并成 "ab"',
+    caption: 'After counting: a + b appears 10×, the highest → merge into "ab"',
   },
   {
     words: [
@@ -52,7 +55,7 @@ const EN_ROUNDS: Round[] = [
     ],
     winner: 'ab + ab',
     vocab: ['a', 'b', 'ab'],
-    caption: '合并出 "ab" 后再统计：ab + ab 出现 4 次 → 合并成 "abab"',
+    caption: 'With "ab" merged, count again: ab + ab appears 4× → merge into "abab"',
   },
   {
     words: [
@@ -62,7 +65,7 @@ const EN_ROUNDS: Round[] = [
     ],
     pairs: [{ label: 'b + a', count: 1 }],
     vocab: ['a', 'b', 'ab', 'abab'],
-    caption: '最高频只剩 1 次 < 2 → 停止。词表：{a, b, ab, abab}',
+    caption: 'The top count is 1 < 2 → stop. Vocab: {a, b, ab, abab}',
     stop: true,
   },
 ];
@@ -109,10 +112,10 @@ const ZH_ROUNDS: Round[] = [
   },
 ];
 
-const COLUMNS = [
-  { label: 'EN · English', color: ACCENT, rounds: EN_ROUNDS },
-  { label: '中 · 中文', color: WARM, rounds: ZH_ROUNDS },
-];
+const COLUMNS: Record<Locale, { label: string; color: string; rounds: Round[] }> = {
+  en: { label: 'EN · English', color: ACCENT, rounds: EN_ROUNDS },
+  zh: { label: '中 · 中文', color: WARM, rounds: ZH_ROUNDS },
+};
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
@@ -122,12 +125,14 @@ function BpeColumn({
   rounds,
   idx,
   tableIn,
+  locale,
 }: {
   label: string;
   color: string;
   rounds: Round[];
   idx: number;
   tableIn: number;
+  locale: Locale;
 }) {
   const round = rounds[idx];
   const maxCount = Math.max(...round.pairs.map((p) => p.count), 1);
@@ -137,6 +142,7 @@ function BpeColumn({
     <div
       style={{
         flex: 1,
+        maxWidth: 1100,
         minWidth: 0,
         display: 'flex',
         flexDirection: 'column',
@@ -160,7 +166,7 @@ function BpeColumn({
       </div>
 
       <div style={{ fontSize: 11, color: MUTED, letterSpacing: 1, marginBottom: 8 }}>
-        语料 word × freq
+        {tr(locale, '语料 word × freq', 'corpus · word × freq')}
       </div>
 
       {round.words.map((w, i) => (
@@ -196,7 +202,7 @@ function BpeColumn({
         <div
           style={{ fontSize: 11, color: MUTED, letterSpacing: 1, marginBottom: 8 }}
         >
-          相邻 pair 频次 → 取最高
+          {tr(locale, '相邻 pair 频次 → 取最高', 'adjacent pair counts → pick max')}
         </div>
 
         {round.pairs.map((p) => {
@@ -247,7 +253,7 @@ function BpeColumn({
 
         {round.stop && (
           <div style={{ marginTop: 6, fontSize: 13, color: WARM }}>
-            最高频 &lt; 2 → 停止合并
+            {tr(locale, '最高频 < 2 → 停止合并', 'top count < 2 → stop merging')}
           </div>
         )}
       </div>
@@ -256,7 +262,7 @@ function BpeColumn({
         <div
           style={{ fontSize: 11, color: MUTED, letterSpacing: 1, marginBottom: 8 }}
         >
-          词表 vocab
+          {tr(locale, '词表 vocab', 'vocab')}
         </div>
         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
           {round.vocab.map((v, i) => {
@@ -295,10 +301,11 @@ function BpeColumn({
   );
 }
 
-export function BpeScene() {
+export function BpeScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
   const idx = frame < 70 ? 0 : frame < 170 ? 1 : 2;
   const tableIn = clamp01((frame - 40) / 20);
+  const column = COLUMNS[locale];
 
   return (
     <AbsoluteFill
@@ -326,7 +333,9 @@ export function BpeScene() {
           >
             1.2
           </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>BPE 合并</span>
+          <span style={{ fontSize: 26, fontWeight: 600 }}>
+            {tr(locale, 'BPE 合并', 'BPE merges')}
+          </span>
           <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
             Byte-Pair Encoding
           </span>
@@ -338,17 +347,23 @@ export function BpeScene() {
 
       <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
 
-      <div style={{ display: 'flex', gap: 22, flex: 1, minHeight: 0 }}>
-        {COLUMNS.map((c) => (
-          <BpeColumn
-            key={c.label}
-            label={c.label}
-            color={c.color}
-            rounds={c.rounds}
-            idx={idx}
-            tableIn={tableIn}
-          />
-        ))}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: 22,
+          flex: 1,
+          minHeight: 0,
+        }}
+      >
+        <BpeColumn
+          label={column.label}
+          color={column.color}
+          rounds={column.rounds}
+          idx={idx}
+          tableIn={tableIn}
+          locale={locale}
+        />
       </div>
     </AbsoluteFill>
   );

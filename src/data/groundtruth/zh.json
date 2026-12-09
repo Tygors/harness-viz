@@ -1,0 +1,505 @@
+{
+  "schema": "harness-viz-groundtruth/v1",
+  "locale": "zh",
+  "engine": "MiniMind full_sft_768",
+  "engineShort": "MiniMind 768",
+  "checkpoint": "full_sft_768.pth",
+  "chatTemplate": true,
+  "generatedAt": "2026-12-09T12:52:17.129973+00:00",
+  "config": {
+    "vocabSize": 6400,
+    "params": 63912192,
+    "nEmbd": 768,
+    "nHead": 8,
+    "nLayer": 8,
+    "device": "cpu",
+    "trainSteps": 5,
+    "finalLoss": 3.3787
+  },
+  "tokenization": {
+    "text": "大语言模型很强大",
+    "tokens": [
+      "大",
+      "语言",
+      "模型",
+      "很",
+      "强大"
+    ],
+    "ids": [
+      565,
+      1282,
+      1135,
+      1574,
+      6128
+    ]
+  },
+  "nextToken": {
+    "prompt": "我最近经常感到头晕，可能是什么原因？",
+    "formattedPrompt": "<|im_start|>user\n我最近经常感到头晕，可能是什么原因？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "ids": [
+      1,
+      832,
+      311,
+      234,
+      463,
+      4210,
+      6009,
+      3195,
+      1954,
+      622,
+      279,
+      294,
+      578,
+      3013,
+      3381,
+      776,
+      2,
+      234,
+      1,
+      1388,
+      570,
+      811,
+      234,
+      25,
+      234,
+      234,
+      26,
+      234,
+      234
+    ],
+    "candidates": [
+      {
+        "token": "我",
+        "display": "我",
+        "id": 463,
+        "logit": 7.356,
+        "prob": 0.1913
+      },
+      {
+        "token": "最近",
+        "display": "最近",
+        "id": 4210,
+        "logit": 6.7606,
+        "prob": 0.1055
+      },
+      {
+        "token": "今天",
+        "display": "今天",
+        "id": 5640,
+        "logit": 6.4331,
+        "prob": 0.076
+      },
+      {
+        "token": "用户",
+        "display": "用户",
+        "id": 863,
+        "logit": 5.1248,
+        "prob": 0.0205
+      }
+    ]
+  },
+  "embedding": {
+    "text": "大语言模型很强大",
+    "ids": [
+      565,
+      1282,
+      1135,
+      1574,
+      6128
+    ],
+    "tokens": [
+      "大",
+      "语言",
+      "模型",
+      "很",
+      "强大"
+    ],
+    "dim": 768,
+    "vectors": [
+      {
+        "token": "大",
+        "display": "大",
+        "id": 565,
+        "dim": 768,
+        "norm": 0.5999,
+        "vec": [
+          0.0183,
+          0.0098,
+          0.0146,
+          0.0063,
+          0.0391,
+          -0.0004,
+          -0.0402,
+          0.0019,
+          -0.0018,
+          -0.0061,
+          0.0491,
+          -0.0344,
+          0.0526,
+          -0.0565,
+          0.0177,
+          0.0138
+        ]
+      },
+      {
+        "token": "语言",
+        "display": "语言",
+        "id": 1282,
+        "dim": 768,
+        "norm": 0.5894,
+        "vec": [
+          -0.0042,
+          0.0205,
+          -0.0471,
+          -0.0082,
+          -0.009,
+          0.0112,
+          -0.0029,
+          -0.017,
+          0.0379,
+          -0.042,
+          0.0275,
+          -0.0205,
+          -0.0233,
+          -0.0378,
+          0.0215,
+          0.0157
+        ]
+      },
+      {
+        "token": "模型",
+        "display": "模型",
+        "id": 1135,
+        "dim": 768,
+        "norm": 0.6052,
+        "vec": [
+          -0.0199,
+          -0.0185,
+          0.0152,
+          0.0152,
+          0.0063,
+          0.0125,
+          -0.0177,
+          -0.0152,
+          0.0061,
+          0.0036,
+          0.0399,
+          -0.0059,
+          -0.0051,
+          0.0184,
+          0.005,
+          -0.0066
+        ]
+      },
+      {
+        "token": "很",
+        "display": "很",
+        "id": 1574,
+        "dim": 768,
+        "norm": 0.582,
+        "vec": [
+          -0.0274,
+          0.0201,
+          -0.0084,
+          0.0231,
+          -0.0204,
+          -0.0125,
+          0.006,
+          -0.019,
+          0.006,
+          -0.0315,
+          -0.0247,
+          -0.0238,
+          0.0186,
+          0.0145,
+          0.0146,
+          0.0316
+        ]
+      },
+      {
+        "token": "强大",
+        "display": "强大",
+        "id": 6128,
+        "dim": 768,
+        "norm": 0.5726,
+        "vec": [
+          -0.0067,
+          -0.0368,
+          -0.016,
+          0.0258,
+          0.0029,
+          -0.0158,
+          -0.0203,
+          0.0035,
+          0.0251,
+          0.0264,
+          0.0119,
+          -0.0077,
+          -0.0436,
+          -0.0142,
+          -0.0227,
+          -0.0137
+        ]
+      }
+    ],
+    "similar": [
+      {
+        "a": "语言",
+        "b": "模型",
+        "cos": 0.0952
+      },
+      {
+        "a": "大",
+        "b": "强大",
+        "cos": -0.0808
+      },
+      {
+        "a": "语言",
+        "b": "强大",
+        "cos": -0.0648
+      },
+      {
+        "a": "大",
+        "b": "模型",
+        "cos": -0.052
+      },
+      {
+        "a": "模型",
+        "b": "强大",
+        "cos": -0.0383
+      }
+    ]
+  },
+  "logits": {
+    "prompt": "我最近经常感到头晕，可能是什么原因？",
+    "formattedPrompt": "<|im_start|>user\n我最近经常感到头晕，可能是什么原因？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "top": [
+      {
+        "token": "我",
+        "display": "我",
+        "id": 463,
+        "logit": 7.356,
+        "prob": 0.1913
+      },
+      {
+        "token": "最近",
+        "display": "最近",
+        "id": 4210,
+        "logit": 6.7606,
+        "prob": 0.1055
+      },
+      {
+        "token": "今天",
+        "display": "今天",
+        "id": 5640,
+        "logit": 6.4331,
+        "prob": 0.076
+      },
+      {
+        "token": "用户",
+        "display": "用户",
+        "id": 863,
+        "logit": 5.1248,
+        "prob": 0.0205
+      }
+    ],
+    "temperatures": {
+      "0.5": [
+        0.6642,
+        0.2019,
+        0.1049,
+        0.0077
+      ],
+      "1": [
+        0.1913,
+        0.1055,
+        0.076,
+        0.0205
+      ],
+      "2": [
+        0.009,
+        0.0067,
+        0.0057,
+        0.0029
+      ]
+    },
+    "sample": {
+      "r": 0.7627,
+      "chosen": "最近",
+      "chosenDisplay": "最近",
+      "chosenId": 4210,
+      "chosenProb": 0.1055,
+      "isTop": false
+    }
+  },
+  "shortDemo": {
+    "user": "你是谁？",
+    "formattedPrompt": "<|im_start|>user\n你是谁？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "formattedPromptLen": 22,
+    "promptTokens": [
+      "你",
+      "是",
+      "谁",
+      "？"
+    ],
+    "generatedTokens": [
+      "好的",
+      "，",
+      "用户",
+      "问",
+      "的是"
+    ],
+    "generatedText": "好的，用户问的是",
+    "greedy": true,
+    "cache": {
+      "promptLen": 4,
+      "genLen": 5,
+      "noCacheSteps": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "withCacheSteps": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "noCacheTotal": 30,
+      "withCacheTotal": 9
+    }
+  },
+  "generation": {
+    "prompt": "我最近经常感到头晕，可能是什么原因？",
+    "formattedPrompt": "<|im_start|>user\n我最近经常感到头晕，可能是什么原因？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "promptTokens": [
+      "<|im_start|>",
+      "us",
+      "er",
+      "\n",
+      "我",
+      "最近",
+      "经常",
+      "感到",
+      "头",
+      "�",
+      "�",
+      "，",
+      "可能",
+      "是什么",
+      "原因",
+      "？",
+      "<|im_end|>",
+      "\n",
+      "<|im_start|>",
+      "ass",
+      "ist",
+      "ant",
+      "\n",
+      "<think>",
+      "\n",
+      "\n",
+      "</think>",
+      "\n",
+      "\n"
+    ],
+    "generatedTokens": [
+      "我",
+      "需要",
+      "回",
+      "复",
+      "新",
+      "语",
+      "气",
+      "，",
+      "我",
+      "需要",
+      "回",
+      "复"
+    ],
+    "generatedIds": [
+      463,
+      630,
+      1055,
+      924,
+      640,
+      761,
+      1195,
+      294,
+      463,
+      630,
+      1055,
+      924
+    ],
+    "generatedText": "我需要回复新语气，我需要回复",
+    "greedy": true,
+    "cache": {
+      "promptLen": 29,
+      "genLen": 12,
+      "noCacheSteps": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "withCacheSteps": [
+        29,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "noCacheTotal": 414,
+      "withCacheTotal": 41
+    }
+  },
+  "training": {
+    "batch": {
+      "x": "<|im_start|>user\n你是谁？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n您好，我名叫 MiniMind，是由 Jingyao Gong 开发的人工智能助手。<|im_end|>",
+      "y": "user\n你是谁？<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n您好，我名叫 MiniMind，是由 Jingyao Gong 开发的人工智能助手。<|im_end|>\n"
+    },
+    "losses": [
+      {
+        "step": 0,
+        "loss": 4.8969
+      },
+      {
+        "step": 1,
+        "loss": 4.3679
+      },
+      {
+        "step": 2,
+        "loss": 4.1442
+      },
+      {
+        "step": 3,
+        "loss": 3.596
+      },
+      {
+        "step": 4,
+        "loss": 3.3787
+      }
+    ],
+    "finalLoss": 3.3787
+  }
+}

@@ -1,6 +1,9 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import { tr } from '../../i18n/ui';
+import type { Locale } from '../../i18n/types';
+import type { SceneProps } from '../types';
 
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const sans =
@@ -17,6 +20,7 @@ const WARM = '#F2B84B';
 
 type Pt = { name: string; x: number; y: number; kind: 'a' | 'b' };
 type Example = {
+  key: Locale;
   label: string;
   color: string;
   tokens: string[];
@@ -29,7 +33,8 @@ type Example = {
 
 const EXAMPLES: Example[] = [
   {
-    label: 'EN · English',
+    key: 'en',
+    label: 'EN · nanoGPT (char)',
     color: ACCENT,
     tokens: ['cat', 'dog', 'king', 'queen'],
     pick: 'cat',
@@ -41,10 +46,11 @@ const EXAMPLES: Example[] = [
       { name: 'queen', x: 82, y: 20, kind: 'b' },
     ],
     sim: 'cos(cat, dog) ≈ 0.86',
-    note: '语义相近 → 向量靠近',
+    note: 'nanoGPT embeds characters; words are a readable stand-in for the same geometry.',
   },
   {
-    label: '中 · 中文',
+    key: 'zh',
+    label: '中 · MiniMind',
     color: WARM,
     tokens: ['猫', '狗', '王', '后'],
     pick: '猫',
@@ -62,7 +68,7 @@ const EXAMPLES: Example[] = [
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
-export function EmbeddingScene() {
+export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
   const vecIn = clamp01((frame - 80) / 20);
   const scatterIn = clamp01((frame - 170) / 20);
@@ -93,7 +99,9 @@ export function EmbeddingScene() {
           >
             1.3
           </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>词嵌入</span>
+          <span style={{ fontSize: 26, fontWeight: 600 }}>
+            {tr(locale, '词嵌入', 'Embeddings')}
+          </span>
           <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
             Embedding
           </span>
@@ -105,12 +113,21 @@ export function EmbeddingScene() {
 
       <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
 
-      <div style={{ display: 'flex', gap: 22, flex: 1, minHeight: 0 }}>
-        {EXAMPLES.map((ex) => (
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'center',
+          gap: 22,
+          flex: 1,
+          minHeight: 0,
+        }}
+      >
+        {EXAMPLES.filter((e) => e.key === locale).map((ex) => (
           <div
-            key={ex.label}
+            key={ex.key}
             style={{
               flex: 1,
+              maxWidth: 980,
               minWidth: 0,
               display: 'flex',
               flexDirection: 'column',
@@ -134,7 +151,7 @@ export function EmbeddingScene() {
             </div>
 
             <div style={{ fontSize: 12, color: MUTED, letterSpacing: 1, marginBottom: 8 }}>
-              词表：token → id
+              {tr(locale, '词表：token → id', 'vocab: token → id')}
             </div>
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               {ex.tokens.map((t) => {
@@ -167,7 +184,7 @@ export function EmbeddingScene() {
                 opacity: vecIn,
               }}
             >
-              查表：取出那一行向量
+              {tr(locale, '查表：取出那一行向量', 'lookup: take that row')}
             </div>
             <div
               style={{
@@ -213,7 +230,7 @@ export function EmbeddingScene() {
                 opacity: scatterIn,
               }}
             >
-              语义空间（相近的聚在一起）
+              {tr(locale, '语义空间（相近的聚在一起）', 'embedding space (similar tokens cluster)')}
             </div>
             <div
               style={{

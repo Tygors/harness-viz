@@ -1,6 +1,7 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import zhData from '../../data/groundtruth/zh.json';
 import { tr } from '../../i18n/ui';
 import type { SceneProps } from '../types';
 
@@ -28,6 +29,9 @@ type Example = {
   note: string;
 };
 
+const ZH_NEXT = zhData.nextToken;
+const ZH_TOP = ZH_NEXT.candidates[0];
+
 const EXAMPLES: Example[] = [
   {
     lang: 'en',
@@ -48,16 +52,11 @@ const EXAMPLES: Example[] = [
     lang: 'zh',
     label: '中 · MiniMind',
     color: WARM,
-    prompt: '中国的首都是',
+    prompt: ZH_NEXT.prompt,
     gap: '',
-    append: '北京',
-    cands: [
-      { t: '北京', p: 0.88 },
-      { t: '上海', p: 0.05 },
-      { t: '广州', p: 0.02 },
-      { t: '中国', p: 0.01 },
-    ],
-    note: '↻ 接上「北京」，把新上下文再喂回去，预测下一个',
+    append: ZH_TOP.display,
+    cands: ZH_NEXT.candidates.map((c) => ({ t: c.display, p: c.prob })),
+    note: `↻ 接上「${ZH_TOP.display}」，把新上下文再喂回去，预测下一个`,
   },
 ];
 

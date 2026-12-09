@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import { tr } from '../../i18n/ui';
+import type { SceneProps } from '../types';
 
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const sans =
@@ -146,8 +148,27 @@ function Head({ index, opacity }: { index: number; opacity: number }) {
   );
 }
 
-export function TransformerBlockScene() {
+export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
+
+  const engine =
+    locale === 'en'
+      ? {
+          label: 'EN · nanoGPT',
+          dims: 'd=128 · 4 heads · FFN×4 · 2 layers',
+          heads: 4,
+          headDim: 32,
+          layers: 2,
+          color: ACCENT,
+        }
+      : {
+          label: '中 · MiniMind',
+          dims: 'd=768 · 8 heads · 8 layers',
+          heads: 8,
+          headDim: 96,
+          layers: 8,
+          color: WARM,
+        };
 
   const inputIn = dim(frame, 0);
   const ln1In = dim(frame, 42);
@@ -162,12 +183,16 @@ export function TransformerBlockScene() {
 
   const caption =
     frame < 90
-      ? '输入：每个 token 一个 d 维向量（T 个 token）'
+      ? tr(locale, '输入：每个 token 一个 d 维向量（T 个 token）', 'Input: one d-dim vector per token (T tokens)')
       : frame < 190
-        ? '子层 1：LayerNorm → 多头注意力 → 拼接过 W_O → 残差加回'
+        ? tr(locale, '子层 1：LayerNorm → 多头注意力 → 拼接过 W_O → 残差加回', 'Sublayer 1: LayerNorm → multi-head attention → concat → W_O → add residual')
         : frame < 265
-          ? '子层 2：LayerNorm → FFN 升维再降维 → 第二次残差'
-          : '输入输出同形状 (T, d)：一层层堆起来（nanoGPT 2 层 · MiniMind 8 层）';
+          ? tr(locale, '子层 2：LayerNorm → FFN 升维再降维 → 第二次残差', 'Sublayer 2: LayerNorm → FFN expand then project → second residual')
+          : tr(
+              locale,
+              `输入输出同形状 (T, d)：可以一层层堆起来（本引擎 ${engine.layers} 层）`,
+              `Same (T, d) in and out — stack N blocks (this engine: ${engine.layers} layers)`,
+            );
 
   return (
     <AbsoluteFill
@@ -187,7 +212,9 @@ export function TransformerBlockScene() {
           <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>
             2.2
           </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>结构块</span>
+          <span style={{ fontSize: 26, fontWeight: 600 }}>
+            {tr(locale, '结构块', 'Transformer block')}
+          </span>
           <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>Transformer Block</span>
         </div>
         <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
@@ -212,8 +239,7 @@ export function TransformerBlockScene() {
       >
         <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
-            <DimChip label="EN · nanoGPT" text="d=128 · 4 头 · FFN×4 · 2 层" color={ACCENT} />
-            <DimChip label="中 · MiniMind" text="d=768 · 8 头 · 8 层" color={WARM} />
+            <DimChip label={engine.label} text={engine.dims} color={engine.color} />
             <div
               style={{
                 marginLeft: 'auto',
@@ -227,14 +253,14 @@ export function TransformerBlockScene() {
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 14, height: 7, borderRadius: 2, background: ACCENT }} />
-                主路径
+                {tr(locale, '主路径', 'main path')}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 14, height: 7, borderRadius: 2, background: WARM }} />
-                残差
+                {tr(locale, '残差', 'residual')}
               </span>
               <span style={{ color: LINE }}>|</span>
-              <span>pre-norm · (T, d) 不变</span>
+              <span>{tr(locale, 'pre-norm · (T, d) 不变', 'pre-norm · (T, d) unchanged')}</span>
             </div>
           </div>
 
@@ -249,15 +275,17 @@ export function TransformerBlockScene() {
               gap: 0,
             }}
           >
-            <Node opacity={inputIn} sub="T = 序列长度">
+            <Node opacity={inputIn} sub={tr(locale, 'T = 序列长度', 'T = sequence length')}>
               <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT }}>x</span>
               <span style={{ fontFamily: mono, fontSize: 16 }}>(T, d)</span>
-              <span style={{ fontSize: 14, color: MUTED }}>每个 token 一个向量</span>
+              <span style={{ fontSize: 14, color: MUTED }}>
+                {tr(locale, '每个 token 一个向量', 'one vector per token')}
+              </span>
             </Node>
 
             <Conn opacity={ln1In} />
 
-            <Node opacity={ln1In} sub="先归一化，稳定数值">
+            <Node opacity={ln1In} sub={tr(locale, '先归一化，稳定数值', 'normalize first for stability')}>
               <span style={{ fontSize: 18, fontWeight: 600 }}>LayerNorm₁</span>
             </Node>
 
@@ -265,11 +293,15 @@ export function TransformerBlockScene() {
 
             <div style={{ opacity: mhaIn, display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div style={{ fontSize: 13, color: MUTED, letterSpacing: 0.6, textAlign: 'center' }}>
-                多头注意力（4 头 · 每头 32 维；MiniMind 8 头 · 96 维）
+                {tr(
+                  locale,
+                  `多头注意力（${engine.heads} 头 · 每头 ${engine.headDim} 维）`,
+                  `Multi-head attention (${engine.heads} heads × ${engine.headDim} dims)`,
+                )}
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                <div style={{ display: 'flex', gap: 10 }}>
-                  {[0, 1, 2, 3].map((i) => (
+                <div style={{ display: 'flex', gap: engine.heads > 4 ? 6 : 10 }}>
+                  {Array.from({ length: engine.heads }, (_, i) => (
                     <Head key={i} index={i} opacity={0.2 + 0.8 * reveal(frame, 95 + i * 8)} />
                   ))}
                 </div>
@@ -292,14 +324,16 @@ export function TransformerBlockScene() {
 
             <Conn opacity={res1In} amber />
 
-            <Node opacity={res1In} amber sub="直连，不改形状">
+            <Node opacity={res1In} amber sub={tr(locale, '直连，不改形状', 'identity path, same shape')}>
               <span style={{ fontFamily: mono, fontSize: 19, color: WARM }}>⊕</span>
-              <span style={{ fontSize: 15 }}>残差：＋ 原来的 x</span>
+              <span style={{ fontSize: 15 }}>
+                {tr(locale, '残差：＋ 原来的 x', 'residual: + the original x')}
+              </span>
             </Node>
 
             <Conn opacity={ln2In} />
 
-            <Node opacity={ln2In} sub="再归一化一次">
+            <Node opacity={ln2In} sub={tr(locale, '再归一化一次', 'normalize again')}>
               <span style={{ fontSize: 18, fontWeight: 600 }}>LayerNorm₂</span>
             </Node>
 
@@ -379,9 +413,11 @@ export function TransformerBlockScene() {
 
             <Conn opacity={res2In} amber />
 
-            <Node opacity={res2In} amber sub="第二次残差">
+            <Node opacity={res2In} amber sub={tr(locale, '第二次残差', 'second residual')}>
               <span style={{ fontFamily: mono, fontSize: 19, color: WARM }}>⊕</span>
-              <span style={{ fontSize: 15 }}>残差：＋ 子层 1 的输出</span>
+              <span style={{ fontSize: 15 }}>
+                {tr(locale, '残差：＋ 子层 1 的输出', 'residual: + sublayer 1 output')}
+              </span>
             </Node>
 
             <Conn opacity={outIn} />
@@ -407,10 +443,12 @@ export function TransformerBlockScene() {
                   opacity: stackIn * 0.7,
                 }}
               />
-              <Node opacity={outIn} sub="= 下一层的输入">
+              <Node opacity={outIn} sub={tr(locale, '= 下一层的输入', '= input of the next block')}>
                 <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT }}>x′</span>
                 <span style={{ fontFamily: mono, fontSize: 16 }}>(T, d)</span>
-                <span style={{ fontSize: 14, color: MUTED }}>形状不变</span>
+                <span style={{ fontSize: 14, color: MUTED }}>
+                  {tr(locale, '形状不变', 'shape unchanged')}
+                </span>
                 <span
                   style={{
                     fontFamily: mono,

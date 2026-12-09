@@ -1,9 +1,9 @@
 import type { AtomDef } from '../types';
 
-const enTokens = ['T', 'h', 'e', ' ', 'c', 'a', 't', ' ', 's', 'a', 't', ' ', 'o', 'n', ' ', 't', 'h', 'e', ' ', 'm', 'a', 't'];
-const enIds = [6, 14, 11, 1, 9, 7, 23, 1, 22, 7, 23, 1, 20, 19, 1, 23, 14, 11, 1, 18, 7, 23];
-const zhTokens = ['大', '语言', '模型', '很', '强大'];
-const zhIds = [565, 1282, 1135, 1574, 6128];
+export const enTokens = ['T', 'h', 'e', ' ', 'c', 'a', 't', ' ', 's', 'a', 't', ' ', 'o', 'n', ' ', 't', 'h', 'e', ' ', 'm', 'a', 't'];
+export const enIds = [6, 14, 11, 1, 9, 7, 23, 1, 22, 7, 23, 1, 20, 19, 1, 23, 14, 11, 1, 18, 7, 23];
+export const zhTokens = ['大', '语言', '模型', '很', '强大'];
+export const zhIds = [565, 1282, 1135, 1574, 6128];
 
 export const def: AtomDef = {
   slug: 'tokenization',

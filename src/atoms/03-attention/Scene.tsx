@@ -1,6 +1,8 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import { tr } from '../../i18n/ui';
+import type { Locale } from '../../i18n/types';
 import type { SceneProps } from '../types';
 import nb from './notebook/notebook.json';
 
@@ -74,13 +76,21 @@ const enGroups: Group[] =
 
 const isInGroup = (g: Group, q: number) => g.start <= q && q < g.end;
 
-const EXAMPLES: Example[] = [
+const buildExamples = (locale: Locale): Example[] => [
   {
     key: 'en',
     label: 'EN · English',
-    engine: en.engine ?? 'nanoGPT 字符级',
-    levelNote: `字符级 · ${en.tokens.length} 个字符 → 按词聚合成 ${enGroups.length} 个词`,
-    barTitle: '注意力权重：query 看向每个词（字符权重已按词汇总）',
+    engine: tr(locale, 'nanoGPT 字符级 · 从 0 训练', 'nanoGPT char-level · trained from scratch'),
+    levelNote: tr(
+      locale,
+      `字符级 · ${en.tokens.length} 个字符 → 按词聚合成 ${enGroups.length} 个词`,
+      `char-level · ${en.tokens.length} chars → grouped into ${enGroups.length} words`,
+    ),
+    barTitle: tr(
+      locale,
+      '注意力权重：query 看向每个词（字符权重已按词汇总）',
+      'Attention weights: how the query looks at each word (char weights summed per word)',
+    ),
     color: ACCENT,
     chips: enGroups.map((g) => g.text),
     rows: enGroups.map((g) => ({
@@ -89,14 +99,26 @@ const EXAMPLES: Example[] = [
       isQuery: isInGroup(g, en.queryIndex),
     })),
     chars: en.tokens.map(prettyChar),
-    note: `「${en.queryToken ?? en.tokens[en.queryIndex]}」的注意力（${en.nLayer ?? 2} 层 · ${en.numHeads} 头 · 最后一层跨头平均）：从 0 训练的真实 nanoGPT。`,
+    note: tr(
+      locale,
+      `「${en.queryToken ?? en.tokens[en.queryIndex]}」的注意力（${en.nLayer ?? 2} 层 · ${en.numHeads} 头 · 最后一层跨头平均）：从 0 训练的真实 nanoGPT。`,
+      `Attention for "${en.queryToken ?? en.tokens[en.queryIndex]}" (${en.nLayer ?? 2} layers · ${en.numHeads} heads · last-layer head average): a real nanoGPT trained from scratch.`,
+    ),
   },
   {
     key: 'zh',
     label: '中 · 中文',
-    engine: zh.engine ?? 'MiniMind pretrain_768',
-    levelNote: `词/字级 · ${zh.tokens.length} 个 token`,
-    barTitle: '注意力权重：query 看向每个 token',
+    engine: tr(locale, 'MiniMind pretrain_768 · 8 层 8 头', 'MiniMind pretrain_768 · 8 layers · 8 heads'),
+    levelNote: tr(
+      locale,
+      `词/字级 · ${zh.tokens.length} 个 token`,
+      `token-level · ${zh.tokens.length} tokens`,
+    ),
+    barTitle: tr(
+      locale,
+      '注意力权重：query 看向每个 token',
+      'Attention weights: how the query looks at each token',
+    ),
     color: WARM,
     chips: zh.tokens.map(strip),
     rows: zh.tokens.map((t, i) => ({
@@ -104,17 +126,22 @@ const EXAMPLES: Example[] = [
       weight: zh.weights[i],
       isQuery: i === zh.queryIndex,
     })),
-    note: `「${strip(zh.tokens[zh.queryIndex])}」的注意力（${zh.numHeads} 头 · 最后一层跨头平均）：新表示 = 按权重加权各 token 的 V。`,
+    note: tr(
+      locale,
+      `「${strip(zh.tokens[zh.queryIndex])}」的注意力（${zh.numHeads} 头 · 最后一层跨头平均）：新表示 = 按权重加权各 token 的 V。`,
+      `Attention for "${strip(zh.tokens[zh.queryIndex])}" (${zh.numHeads} heads · last-layer head average): the new representation is a weighted sum of each token's V.`,
+    ),
   },
 ];
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
-export function AttentionScene({ focus = 'all' }: SceneProps) {
+export function AttentionScene({ focus = 'all', locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
   const barsIn = clamp01((frame - 150) / 20);
   const outIn = clamp01((frame - 232) / 24);
-  const shown = focus === 'all' ? EXAMPLES : EXAMPLES.filter((ex) => ex.key === focus);
+  const examples = buildExamples(locale);
+  const shown = focus === 'all' ? examples : examples.filter((ex) => ex.key === focus);
 
   return (
     <AbsoluteFill
@@ -142,7 +169,9 @@ export function AttentionScene({ focus = 'all' }: SceneProps) {
           >
             2.1
           </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>注意力</span>
+          <span style={{ fontSize: 26, fontWeight: 600 }}>
+            {tr(locale, '注意力', 'Attention')}
+          </span>
           <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
             Attention
           </span>
@@ -201,7 +230,7 @@ export function AttentionScene({ focus = 'all' }: SceneProps) {
               </div>
 
               <div style={{ fontSize: 12, color: MUTED, letterSpacing: 1, marginBottom: 10 }}>
-                tokens（加粗框 = 这个 query）
+                {tr(locale, 'tokens（加粗框 = 这个 query）', 'tokens (bold box = this query)')}
               </div>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -237,7 +266,7 @@ export function AttentionScene({ focus = 'all' }: SceneProps) {
                       marginBottom: 8,
                     }}
                   >
-                    字符级 token（␣ = 空格）
+                    {tr(locale, '字符级 token（␣ = 空格）', 'character tokens (␣ = space)')}
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
                     {ex.chars.map((c, i) => {

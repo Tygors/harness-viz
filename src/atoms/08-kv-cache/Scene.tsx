@@ -1,6 +1,10 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import zhData from '../../data/groundtruth/zh.json';
+import { tr } from '../../i18n/ui';
+import type { Locale } from '../../i18n/types';
+import type { SceneProps } from '../types';
 
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const sans =
@@ -20,22 +24,38 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const reveal = (frame: number, start: number, dur = 14) => clamp01((frame - start) / dur);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 
-const PROMPT = ['The', 'capital', 'of', 'France', 'is'];
-const GEN = ['Paris', '.', 'It', 'is', 'the'];
+type Sequence = {
+  prompt: string[];
+  gen: string[];
+  joiner: string;
+};
+
+const SEQUENCES: Record<Locale, Sequence> = {
+  en: {
+    prompt: ['The', 'capital', 'of', 'France', 'is'],
+    gen: ['Paris', '.', 'It', 'is', 'the'],
+    joiner: ' ',
+  },
+  zh: {
+    prompt: zhData.shortDemo.promptTokens,
+    gen: zhData.shortDemo.generatedTokens,
+    joiner: '',
+  },
+};
+
 /** 第 i 个生成 token 被采样出来的帧 */
 const SAMPLE_AT = [62, 112, 148, 185, 225];
-/** 第 i 个生成 token 作为输入被喂回去的帧（位置 = 5 + i） */
+/** 第 i 个生成 token 作为输入被喂回去的帧（位置 = prompt 长度 + i） */
 const FEED_AT = [70, 120, 155, 195, 232];
 /** 第 i 个生成 token 的 K/V 写入 cache 的帧 */
 const CACHE_AT = [88, 132, 170, 207, 242];
-/** prompt 五个位置的 K/V 写入 cache 的帧（prefill 并行，错开显示） */
+/** prompt 各位置的 K/V 写入 cache 的帧（prefill 并行，错开显示） */
 const PROMPT_CACHE_AT = [26, 32, 38, 44, 50];
-const TOTAL = PROMPT.length + GEN.length;
-const POSITIONS = Array.from({ length: TOTAL }, (_, i) => i);
 
-const cacheStartAt = (i: number) =>
-  i < PROMPT.length ? PROMPT_CACHE_AT[i] : CACHE_AT[i - PROMPT.length];
-const cacheFilled = (i: number, frame: number) => frame >= cacheStartAt(i);
+const cacheStartAt = (i: number, promptLen: number) =>
+  i < promptLen ? PROMPT_CACHE_AT[i] : CACHE_AT[i - promptLen];
+const cacheFilled = (i: number, frame: number, promptLen: number) =>
+  frame >= cacheStartAt(i, promptLen);
 
 function Stat({
   label,
@@ -154,15 +174,24 @@ function CostRow({
   );
 }
 
-const LOG_ROWS = [
-  { at: 62, kind: 'prefill', input: 'prompt ×5', output: 'Paris' },
-  { at: 112, kind: 'decode', input: 'Paris', output: '.' },
-  { at: 148, kind: 'decode', input: '.', output: 'It' },
-  { at: 185, kind: 'decode', input: 'It', output: 'is' },
-  { at: 225, kind: 'decode', input: 'is', output: 'the' },
-];
+const buildLogRows = (gen: string[], promptLen: number) =>
+  gen.map((token, i) => ({
+    at: SAMPLE_AT[i],
+    kind: i === 0 ? 'prefill' : 'decode',
+    input: i === 0 ? `prompt ×${promptLen}` : gen[i - 1],
+    output: token,
+  }));
 
-function LoopLog({ frame }: { frame: number }) {
+function LoopLog({
+  frame,
+  gen,
+  promptLen,
+}: {
+  frame: number;
+  gen: string[];
+  promptLen: number;
+}) {
+  const rows = buildLogRows(gen, promptLen);
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 4, width: '100%' }}>
       <span
@@ -177,9 +206,9 @@ function LoopLog({ frame }: { frame: number }) {
       >
         forward → sample
       </span>
-      {LOG_ROWS.map((r, i) => {
+      {rows.map((r, i) => {
         const on = frame >= r.at;
-        const next = i + 1 < LOG_ROWS.length ? LOG_ROWS[i + 1].at : Infinity;
+        const next = i + 1 < rows.length ? rows[i + 1].at : Infinity;
         const current = on && frame < next;
         const tone = r.kind === 'prefill' ? ACCENT : WARM;
         return (
@@ -211,8 +240,23 @@ function LoopLog({ frame }: { frame: number }) {
   );
 }
 
-function StreamBar({ frame, genCount }: { frame: number; genCount: number }) {
+function StreamBar({
+  frame,
+  genCount,
+  prompt,
+  gen,
+  joiner,
+  locale,
+}: {
+  frame: number;
+  genCount: number;
+  prompt: string[];
+  gen: string[];
+  joiner: string;
+  locale: Locale;
+}) {
   const caretOn = frame % 30 < 15;
+  const promptText = prompt.join(joiner) + (joiner ? ' ' : '');
   return (
     <div
       style={{
@@ -226,7 +270,7 @@ function StreamBar({ frame, genCount }: { frame: number; genCount: number }) {
       }}
     >
       <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT, letterSpacing: 1, flex: 'none' }}>
-        流式输出
+        {tr(locale, '流式输出', 'stream')}
       </span>
       <div
         style={{
@@ -238,10 +282,10 @@ function StreamBar({ frame, genCount }: { frame: number; genCount: number }) {
           minWidth: 0,
         }}
       >
-        <span style={{ color: MUTED }}>{PROMPT.join(' ')} </span>
-        {GEN.slice(0, genCount).map((t, i) => (
+        <span style={{ color: MUTED }}>{promptText}</span>
+        {gen.slice(0, genCount).map((t, i) => (
           <span key={`${t}-${i}`} style={{ color: WARM }}>
-            {/^[.,!?]/.test(t) ? '' : ' '}
+            {joiner && !/^[.,!?]/.test(t) ? ' ' : ''}
             {t}
           </span>
         ))}
@@ -254,32 +298,64 @@ function StreamBar({ frame, genCount }: { frame: number; genCount: number }) {
   );
 }
 
-export function KvCacheScene() {
+export function KvCacheScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
 
+  const seq = SEQUENCES[locale];
+  const { prompt, gen, joiner } = seq;
+  const promptLen = prompt.length;
+  const total = promptLen + gen.length;
+  const positions = Array.from({ length: total }, (_, i) => i);
+
   const genCount = SAMPLE_AT.filter((t) => frame >= t).length;
-  const cacheCount = POSITIONS.reduce((n, i) => n + (cacheFilled(i, frame) ? 1 : 0), 0);
+  const cacheCount = positions.reduce(
+    (n, i) => n + (cacheFilled(i, frame, promptLen) ? 1 : 0),
+    0,
+  );
 
   let feedIndex = -1;
   for (let i = 0; i < FEED_AT.length; i++) if (frame >= FEED_AT[i]) feedIndex = i;
   const decoding = feedIndex >= 0;
-  const fedPositions = decoding ? [PROMPT.length + feedIndex] : PROMPT.map((_, i) => i);
+  const fedPositions = decoding ? [promptLen + feedIndex] : prompt.map((_, i) => i);
 
-  const forwardCount = decoding ? 1 : PROMPT.length;
-  const attnShape = decoding ? `1×${cacheCount}` : `${PROMPT.length}×${PROMPT.length}`;
-  const fedLabel = decoding ? `decode · 只喂「${GEN[feedIndex]}」` : `prefill · 并行 ${PROMPT.length} 个`;
+  const forwardCount = decoding ? 1 : promptLen;
+  const attnShape = decoding ? `1×${cacheCount}` : `${promptLen}×${promptLen}`;
+  const fedLabel = decoding
+    ? tr(locale, `decode · 只喂「${gen[feedIndex]}」`, `decode · only feed "${gen[feedIndex]}"`)
+    : tr(locale, `prefill · 并行 ${promptLen} 个`, `prefill · ${promptLen} in parallel`);
   const liveColor = decoding ? WARM : ACCENT;
+
+  const noCacheSteps = Array.from({ length: gen.length }, (_, k) => promptLen + k);
+  const noCacheTotal = noCacheSteps.reduce((a, b) => a + b, 0);
+  const cacheSteps = [promptLen, ...Array.from({ length: gen.length }, () => 1)];
+  const cacheTotal = cacheSteps.reduce((a, b) => a + b, 0);
 
   const overlayIn = reveal(frame, 248, 15);
 
   const caption =
     frame < 70
-      ? 'prefill：prompt 一次并行过模型，5 个位置的 K/V 存入 cache，吐出第 1 个 token'
+      ? tr(
+          locale,
+          `prefill：prompt 一次并行过模型，${promptLen} 个位置的 K/V 存入 cache，吐出第 1 个 token`,
+          `Prefill: the prompt runs once in parallel, ${promptLen} positions enter the cache, and the first token is emitted`,
+        )
       : frame < 170
-        ? 'decode：只把新 token 喂进去；Q 只算 1 个，K/V 读 cache，attention 分数是 1×T'
+        ? tr(
+            locale,
+            'decode：只把新 token 喂进去；Q 只算 1 个，K/V 读 cache，attention 分数是 1×T',
+            'Decode: feed only the new token; Q is 1, K/V come from cache, attention scores are 1×T',
+          )
         : frame < 250
-          ? '循环：每步采样 1 个 → 立刻流式返回 → 接回输入；cache 每步 +1'
-          : '无 cache 每步重算整个前缀；有 cache 每步只前向 1 个新 token';
+          ? tr(
+              locale,
+              '循环：每步采样 1 个 → 立刻流式返回 → 接回输入；cache 每步 +1',
+              'Loop: sample one → stream it immediately → append; the cache grows by one each step',
+            )
+          : tr(
+              locale,
+              '无 cache 每步重算整个前缀；有 cache 每步只前向 1 个新 token',
+              'No cache recomputes the whole prefix each step; with cache, each step forwards one new token',
+            );
 
   return (
     <AbsoluteFill
@@ -299,7 +375,9 @@ export function KvCacheScene() {
           <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>
             2.4
           </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>自回归</span>
+          <span style={{ fontSize: 26, fontWeight: 600 }}>
+            {tr(locale, '自回归', 'Autoregressive')}
+          </span>
           <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
             Streaming + KV cache
           </span>
@@ -330,12 +408,12 @@ export function KvCacheScene() {
           <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
             <span style={{ fontSize: 15, fontWeight: 600 }}>context + KV cache</span>
             <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
-              每层一份 K/V，长度 = 已处理的 token 数
+              {tr(locale, '每层一份 K/V，长度 = 已处理的 token 数', 'one K/V per layer; length = tokens processed')}
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
-              cache {cacheCount}/{TOTAL}
+              cache {cacheCount}/{total}
             </span>
             <span
               style={{
@@ -368,14 +446,14 @@ export function KvCacheScene() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: `34px repeat(${TOTAL}, auto)`,
+                  gridTemplateColumns: `34px repeat(${total}, auto)`,
                   columnGap: 8,
                   rowGap: 10,
                   alignItems: 'center',
                 }}
               >
                 <span />
-                {POSITIONS.map((i) => (
+                {positions.map((i) => (
                   <span
                     key={`n-${i}`}
                     style={{
@@ -392,14 +470,14 @@ export function KvCacheScene() {
                 <span style={{ fontSize: 10, color: MUTED, textAlign: 'right', paddingRight: 6 }}>
                   token
                 </span>
-                {POSITIONS.map((i) => {
-                  const isPrompt = i < PROMPT.length;
+                {positions.map((i) => {
+                  const isPrompt = i < promptLen;
                   const token = isPrompt
-                    ? PROMPT[i]
-                    : i - PROMPT.length < genCount
-                      ? GEN[i - PROMPT.length]
+                    ? prompt[i]
+                    : i - promptLen < genCount
+                      ? gen[i - promptLen]
                       : null;
-                  const bornAt = isPrompt ? i * 4 : SAMPLE_AT[i - PROMPT.length];
+                  const bornAt = isPrompt ? i * 4 : SAMPLE_AT[i - promptLen];
                   const appear = easeOut(clamp01((frame - bornAt) / 10));
                   const fed = fedPositions.includes(i);
                   const pulse = 0.5 + 0.5 * Math.sin(frame / 7);
@@ -461,9 +539,9 @@ export function KvCacheScene() {
                 >
                   K
                 </span>
-                {POSITIONS.map((i) => {
-                  const filled = cacheFilled(i, frame);
-                  const fill = easeOut(clamp01((frame - cacheStartAt(i)) / 8));
+                {positions.map((i) => {
+                  const filled = cacheFilled(i, frame, promptLen);
+                  const fill = easeOut(clamp01((frame - cacheStartAt(i, promptLen)) / 8));
                   return (
                     <div
                       key={`k-${i}`}
@@ -494,9 +572,9 @@ export function KvCacheScene() {
                 >
                   V
                 </span>
-                {POSITIONS.map((i) => {
-                  const filled = cacheFilled(i, frame);
-                  const fill = easeOut(clamp01((frame - cacheStartAt(i)) / 8));
+                {positions.map((i) => {
+                  const filled = cacheFilled(i, frame, promptLen);
+                  const fill = easeOut(clamp01((frame - cacheStartAt(i, promptLen)) / 8));
                   return (
                     <div
                       key={`v-${i}`}
@@ -517,9 +595,9 @@ export function KvCacheScene() {
                 })}
 
                 <span style={{ fontSize: 10, color: MUTED, textAlign: 'right', paddingRight: 6 }}>
-                  forward
+                  {tr(locale, '前向', 'fwd')}
                 </span>
-                {POSITIONS.map((i) => {
+                {positions.map((i) => {
                   const active = fedPositions.includes(i);
                   return (
                     <div
@@ -555,7 +633,7 @@ export function KvCacheScene() {
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 10, height: 10, borderRadius: 3, background: WARM }} />
-                生成 token
+                {tr(locale, '生成 token', 'generated token')}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span
@@ -581,7 +659,7 @@ export function KvCacheScene() {
               </span>
             </div>
 
-            <LoopLog frame={frame} />
+            <LoopLog frame={frame} gen={gen} promptLen={promptLen} />
           </div>
 
           <div
@@ -601,31 +679,31 @@ export function KvCacheScene() {
               }}
             >
               <Stat
-                label="本步前向"
+                label={tr(locale, '本步前向', 'forward this step')}
                 value={forwardCount}
                 unit="token"
-                sub={decoding ? 'Q 只算新 token' : 'prompt 一次并行'}
+                sub={decoding ? tr(locale, 'Q 只算新 token', 'Q is only the new token') : tr(locale, 'prompt 一次并行', 'prompt runs in parallel')}
                 color={liveColor}
               />
               <Stat
-                label="cache 长度"
+                label={tr(locale, 'cache 长度', 'cache length')}
                 value={cacheCount}
-                unit={`/ ${TOTAL}`}
-                sub="每层一份 K/V"
+                unit={`/ ${total}`}
+                sub={tr(locale, '每层一份 K/V', 'one K/V per layer')}
                 color={ACCENT}
               />
               <Stat
-                label="Q·Kᵀ 形状"
+                label={tr(locale, 'Q·Kᵀ 形状', 'Q·Kᵀ shape')}
                 value={attnShape}
                 unit=""
-                sub="query × 全部 key"
+                sub={tr(locale, 'query × 全部 key', 'query × all keys')}
                 color={TEAL}
               />
               <Stat
-                label="已生成"
+                label={tr(locale, '已生成', 'generated')}
                 value={genCount}
                 unit="token"
-                sub="边算边流式返回"
+                sub={tr(locale, '边算边流式返回', 'streamed as computed')}
                 color={WARM}
               />
             </div>
@@ -640,12 +718,23 @@ export function KvCacheScene() {
                 color: MUTED,
               }}
             >
-              attention 仍要读全部历史 K/V；cache 省掉的是前缀的重复投影 / FFN 重算。
+              {tr(
+                locale,
+                'attention 仍要读全部历史 K/V；cache 省掉的是前缀的重复投影 / FFN 重算。',
+                'Attention still reads all past K/V; the cache saves repeated prefix projections / FFN work.',
+              )}
             </div>
           </div>
         </div>
 
-        <StreamBar frame={frame} genCount={genCount} />
+        <StreamBar
+          frame={frame}
+          genCount={genCount}
+          prompt={prompt}
+          gen={gen}
+          joiner={joiner}
+          locale={locale}
+        />
 
         <div
           style={{
@@ -686,40 +775,44 @@ export function KvCacheScene() {
           >
             <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between' }}>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                <span style={{ fontSize: 22, fontWeight: 600 }}>成本对比 · 生成 5 个 token</span>
+                <span style={{ fontSize: 22, fontWeight: 600 }}>
+                  {tr(locale, `成本对比 · 生成 ${gen.length} 个 token`, `Cost · generating ${gen.length} tokens`)}
+                </span>
                 <span style={{ fontSize: 12, color: MUTED }}>
-                  同样的输出，少做重复前缀计算
+                  {tr(locale, '同样的输出，少做重复前缀计算', 'Same output, less repeated prefix work')}
                 </span>
               </div>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, fontFamily: mono }}>
-                <span style={{ fontSize: 42, color: MUTED }}>35</span>
+                <span style={{ fontSize: 42, color: MUTED }}>{noCacheTotal}</span>
                 <span style={{ fontSize: 18, color: MUTED }}>→</span>
-                <span style={{ fontSize: 42, color: ACCENT }}>10</span>
-                <span style={{ fontSize: 13, color: MUTED }}>次 token 前向</span>
+                <span style={{ fontSize: 42, color: ACCENT }}>{cacheTotal}</span>
+                <span style={{ fontSize: 13, color: MUTED }}>
+                  {tr(locale, '次 token 前向', 'token forwards')}
+                </span>
               </div>
             </div>
 
             <div style={{ fontFamily: mono, fontSize: 11, color: MUTED, letterSpacing: 1 }}>
-              每步前向的 token 数
+              {tr(locale, '每步前向的 token 数', 'tokens per forward')}
             </div>
 
             <CostRow
-              label="无 KV cache"
+              label={tr(locale, '无 KV cache', 'no KV cache')}
               labelColor={MUTED}
-              groups={[5, 6, 7, 8, 9]}
-              colors={['#5A6577', '#5A6577', '#5A6577', '#5A6577', '#5A6577']}
-              groupLabels={['5', '6', '7', '8', '9']}
-              total="35 次"
+              groups={noCacheSteps}
+              colors={noCacheSteps.map(() => '#5A6577')}
+              groupLabels={noCacheSteps.map(String)}
+              total={tr(locale, `${noCacheTotal} 次`, `${noCacheTotal}`)}
               frame={frame}
               start={256}
             />
             <CostRow
-              label="有 KV cache"
+              label={tr(locale, '有 KV cache', 'with KV cache')}
               labelColor={ACCENT}
-              groups={[5, 1, 1, 1, 1, 1]}
-              colors={[ACCENT, WARM, WARM, WARM, WARM, WARM]}
-              groupLabels={['prefill', '+1', '+1', '+1', '+1', '+1']}
-              total="10 次"
+              groups={cacheSteps}
+              colors={[ACCENT, ...cacheSteps.slice(1).map(() => WARM)]}
+              groupLabels={['prefill', ...cacheSteps.slice(1).map(() => '+1')]}
+              total={tr(locale, `${cacheTotal} 次`, `${cacheTotal}`)}
               frame={frame}
               start={268}
             />
@@ -736,15 +829,15 @@ export function KvCacheScene() {
             >
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 10, height: 10, borderRadius: 3, background: ACCENT }} />
-                prefill · 5 个并行
+                {tr(locale, `prefill · ${promptLen} 个并行`, `prefill · ${promptLen} in parallel`)}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 10, height: 10, borderRadius: 3, background: WARM }} />
-                decode · 每步 1 个
+                {tr(locale, 'decode · 每步 1 个', 'decode · 1 per step')}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <span style={{ width: 10, height: 10, borderRadius: 3, background: '#5A6577' }} />
-                无 cache · 每步重算全前缀
+                {tr(locale, '无 cache · 每步重算全前缀', 'no cache · recompute the prefix')}
               </span>
             </div>
 
@@ -760,11 +853,26 @@ export function KvCacheScene() {
                 lineHeight: 1.6,
               }}
             >
-              <span>无 cache：每步把整个前缀重新前向（5 + 6 + 7 + 8 + 9 = 35 次 token 前向）。</span>
-              <span>有 cache：prefill 5 次 + 5 个 decode 步各 1 次 = 10。</span>
+              <span>
+                {tr(
+                  locale,
+                  `无 cache：每步把整个前缀重新前向（${noCacheSteps.join(' + ')} = ${noCacheTotal} 次 token 前向）。`,
+                  `No cache: re-forward the whole prefix each step (${noCacheSteps.join(' + ')} = ${noCacheTotal} token forwards).`,
+                )}
+              </span>
+              <span>
+                {tr(
+                  locale,
+                  `有 cache：prefill ${promptLen} 次 + ${gen.length} 个 decode 步各 1 次 = ${cacheTotal}。`,
+                  `With cache: prefill ${promptLen} + ${gen.length} decode steps × 1 = ${cacheTotal}.`,
+                )}
+              </span>
               <span style={{ color: '#C9D2E0' }}>
-                注意：attention 仍随历史长度线性增长（Q=1，K/V=T）；省掉的是前缀的重复投影 / FFN
-                与显存带宽。
+                {tr(
+                  locale,
+                  '注意：attention 仍随历史长度线性增长（Q=1，K/V=T）；省掉的是前缀的重复投影 / FFN 与显存带宽。',
+                  'Note: attention still grows linearly with history (Q=1, K/V=T); the cache saves repeated prefix projections / FFN and memory bandwidth.',
+                )}
               </span>
             </div>
           </div>
