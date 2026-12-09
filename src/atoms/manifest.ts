@@ -29,11 +29,3 @@ export const atoms: Atom[] = [
   { meta: kvCacheMeta, Scene: KvCacheScene },
   { meta: trainStepMeta, Scene: TrainStepScene },
 ];
-
-export const roadmapPreview = [
-  { num: '3.1', title: '训练数据 x → y', phase: '3' },
-  { num: '3.2', title: '交叉熵损失', phase: '3' },
-  { num: '3.3', title: '反向传播 / 梯度', phase: '3' },
-  { num: '3.4', title: '优化器 SGD → Adam', phase: '3' },
-  { num: '3.6', title: '预训练 vs SFT', phase: '3' },
-];

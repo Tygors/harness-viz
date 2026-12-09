@@ -27,6 +27,8 @@ export type AtomMeta = {
   subtitle: string;
   durationInFrames: number;
   fps: number;
+  /** 首页缩略图使用的稳定帧；缺省用最后一步的 at */
+  posterFrame?: number;
   /** 右栏展示的 Python 概念代码（同段代码覆盖中英两组例子） */
   code: string;
   steps: Step[];

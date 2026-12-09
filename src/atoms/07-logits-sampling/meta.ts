@@ -8,6 +8,7 @@ export const meta: AtomMeta = {
     '模型最后给每个候选 token 一个原始分数（logits）；softmax 把它变成概率，温度 T 控制锐利程度；最后从概率里抽出一个 token。',
   durationInFrames: 300,
   fps: 30,
+  posterFrame: 250,
   tags: ['softmax', '温度', '采样', '解码'],
   refs: [
     { label: 'HF · How to generate text', href: 'https://huggingface.co/blog/how-to-generate' },

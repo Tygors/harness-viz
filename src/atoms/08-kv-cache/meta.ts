@@ -8,6 +8,7 @@ export const meta: AtomMeta = {
     '生成是一个循环：用已有上下文预测下一个 token，接回去再算。prefill 一次并行处理 prompt 并填满 KV cache；之后每步只喂新 token、复用历史 K/V，token 一边生成一边流式返回。',
   durationInFrames: 300,
   fps: 30,
+  posterFrame: 246,
   tags: ['自回归', 'KV cache', '流式', '推理'],
   refs: [
     {
