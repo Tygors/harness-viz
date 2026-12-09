@@ -1,13 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { CATALOG, type CatalogEntry } from '../atoms/catalog';
+import { getCatalog, type CatalogEntry } from '../atoms/catalog';
+import { useLocale } from '../i18n/LocaleContext';
+import { atomPath } from '../i18n/links';
+import { UI } from '../i18n/ui';
 
-const filterCatalog = (query: string): CatalogEntry[] => {
+const filterCatalog = (catalog: CatalogEntry[], query: string): CatalogEntry[] => {
   const s = query.trim().toLowerCase();
-  return CATALOG.filter(
-    (e) => !s || `${e.num} ${e.title} Ch${e.chapter}`.toLowerCase().includes(s),
-  ).slice(0, 50);
+  return catalog
+    .filter((e) => !s || `${e.num} ${e.title} Ch${e.chapter}`.toLowerCase().includes(s))
+    .slice(0, 50);
 };
 
 const firstDone = (list: CatalogEntry[]) => {
@@ -20,20 +23,22 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const [idx, setIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
+  const locale = useLocale();
+  const catalog = getCatalog(locale);
 
-  const results = useMemo(() => filterCatalog(q), [q]);
+  const results = useMemo(() => filterCatalog(catalog, q), [catalog, q]);
 
   useEffect(() => {
     if (!open) return;
     setQ('');
-    setIdx(firstDone(filterCatalog('')));
+    setIdx(firstDone(filterCatalog(catalog, '')));
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     requestAnimationFrame(() => inputRef.current?.focus());
     return () => {
       document.body.style.overflow = prev;
     };
-  }, [open]);
+  }, [open, catalog]);
 
   const move = (dir: 1 | -1) => {
     let i = idx;
@@ -52,7 +57,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     const e = results[i];
     if (e?.slug) {
       onClose();
-      navigate(`/a/${e.slug}`);
+      navigate(atomPath(locale, e.slug));
     }
   };
 
@@ -62,7 +67,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         className="cmdk"
         role="dialog"
         aria-modal="true"
-        aria-label="搜索原子"
+        aria-label={UI.paletteAria[locale]}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="cmdk-input-row">
@@ -71,10 +76,10 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             ref={inputRef}
             className="cmdk-input"
             value={q}
-            placeholder="搜索原子编号或标题…"
+            placeholder={UI.palettePlaceholder[locale]}
             onChange={(e) => {
               setQ(e.target.value);
-              setIdx(firstDone(filterCatalog(e.target.value)));
+              setIdx(firstDone(filterCatalog(catalog, e.target.value)));
             }}
             onKeyDown={(e) => {
               if (e.key === 'Escape') onClose();
@@ -94,7 +99,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         </div>
 
         <div className="cmdk-list">
-          {results.length === 0 && <div className="cmdk-empty">没有匹配的原子</div>}
+          {results.length === 0 && <div className="cmdk-empty">{UI.paletteEmpty[locale]}</div>}
           {results.map((e, i) => (
             <button
               key={e.num}
@@ -106,14 +111,18 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
               <span className="cmdk-num">{e.num}</span>
               <span className="cmdk-title">{e.title}</span>
               <span className="cmdk-ch">Ch{e.chapter}</span>
-              <span className="cmdk-status">{e.done ? '打开' : e.next ? '下一步' : '待'}</span>
+              <span className="cmdk-status">
+                {e.done ? UI.open[locale].replace(' →', '') : e.next ? UI.next[locale] : UI.todoShort[locale]}
+              </span>
             </button>
           ))}
         </div>
 
         <div className="cmdk-foot">
-          <span>↑↓ 选择 · ↵ 打开 · esc 关闭</span>
-          <span>{CATALOG.filter((e) => e.done).length} / {CATALOG.length} 已上线</span>
+          <span>{UI.paletteHint[locale]}</span>
+          <span>
+            {catalog.filter((e) => e.done).length} / {catalog.length} {UI.online[locale]}
+          </span>
         </div>
       </div>
     </div>

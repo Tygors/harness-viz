@@ -1,5 +1,7 @@
 import type { FC } from 'react';
 
+import type { Locale, Localized } from '../i18n/types';
+
 export type AtomRef = { label: string; href: string };
 
 /** 双引擎同屏：对照 / 只看英文 / 只看中文 */
@@ -7,7 +9,7 @@ export type FocusMode = 'all' | 'en' | 'zh';
 
 export type CodeCell = { code: string; output: string };
 
-export type SceneProps = { focus?: FocusMode };
+export type SceneProps = { focus?: FocusMode; locale?: Locale };
 
 export type Step = {
   /** 该步骤动画/高亮开始生效的帧（用于推导当前步骤） */
@@ -20,32 +22,85 @@ export type Step = {
   note: string;
 };
 
-export type AtomMeta = {
-  slug: string;
-  num: string;
+/** 语言中立：帧、行号、尺寸，不随 locale 改变 */
+export type AtomFrame = Omit<Step, 'note'>;
+
+/** 每个 locale 的全部文案（代码、Output、cell 也跟着语言走） */
+export type AtomText = {
   title: string;
   subtitle: string;
+  tags?: string[];
+  refs?: AtomRef[];
+  code: string;
+  /** notes[i] 对应 frames[i] */
+  notes: string[];
+  outputs?: string[];
+  cells?: CodeCell[];
+  cellsByFocus?: Partial<Record<FocusMode, CodeCell[]>>;
+};
+
+export type AtomDef = {
+  slug: string;
+  num: string;
   durationInFrames: number;
   fps: number;
   /** 首页缩略图使用的稳定帧；缺省用最后一步的 at */
   posterFrame?: number;
-  /** 右栏展示的 Python 概念代码（同段代码覆盖中英两组例子） */
-  code: string;
-  steps: Step[];
-  /** 与 steps 对齐的预写输出（Jupyter Out 区） */
-  outputs?: string[];
-  /** 多 cell notebook（优先于单 cell；来自真实 notebook.json） */
-  cells?: CodeCell[];
-  /** 按焦点切换的 cell 组（来自 notebook.json 的 cells.all / cells.en / cells.zh） */
-  cellsByFocus?: Partial<Record<FocusMode, CodeCell[]>>;
   /** 出现「对照 | EN | 中」切换；缺省 = 无焦点切换 */
   focus?: FocusMode[];
-  tags?: string[];
-  /** 延伸阅读 / 成熟项目外链 */
-  refs?: AtomRef[];
+  /** 每个 locale 默认焦点（例如 2.1 = en / zh） */
+  defaultFocus?: Partial<Record<Locale, FocusMode>>;
+  frames: AtomFrame[];
+  text: Localized<AtomText>;
 };
 
+export type AtomMeta = Omit<AtomDef, 'text' | 'frames'> &
+  AtomText & {
+    steps: Step[];
+  };
+
 export type Atom = {
-  meta: AtomMeta;
+  def: AtomDef;
   Scene: FC<SceneProps>;
 };
+
+const DEV = (import.meta as { env?: { DEV?: boolean } }).env?.DEV;
+
+export function buildMeta(def: AtomDef, locale: Locale): AtomMeta {
+  const text = def.text[locale];
+  if (DEV && def.frames.length !== text.notes.length) {
+    console.warn(
+      `[${def.slug}] frames=${def.frames.length} notes=${text.notes.length} (${locale})`,
+    );
+  }
+  const steps: Step[] = def.frames.map((frame, i) => ({
+    ...frame,
+    note: text.notes[i] ?? '',
+  }));
+  return {
+    slug: def.slug,
+    num: def.num,
+    durationInFrames: def.durationInFrames,
+    fps: def.fps,
+    posterFrame: def.posterFrame,
+    focus: def.focus,
+    defaultFocus: def.defaultFocus,
+    title: text.title,
+    subtitle: text.subtitle,
+    tags: text.tags,
+    refs: text.refs,
+    code: text.code,
+    notes: text.notes,
+    outputs: text.outputs,
+    cells: text.cells,
+    cellsByFocus: text.cellsByFocus,
+    steps,
+  };
+}
+
+export function defaultFocusFor(meta: AtomMeta, locale: Locale): FocusMode {
+  return (
+    meta.defaultFocus?.[locale] ??
+    (meta.focus?.includes(locale) ? locale : 'all')
+  );
+}

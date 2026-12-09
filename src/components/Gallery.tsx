@@ -2,19 +2,37 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Player, type PlayerRef } from '@remotion/player';
 
-import { ATOM_BY_NUM, CATALOG, DONE_ENTRIES, type CatalogEntry } from '../atoms/catalog';
-import { CHAPTERS } from '../atoms/chapters';
-import type { Atom } from '../atoms/types';
+import {
+  ATOM_BY_NUM,
+  getCatalog,
+  getDoneEntries,
+  type CatalogEntry,
+} from '../atoms/catalog';
+import { CHAPTERS, chapterOf } from '../atoms/chapters';
+import { ROADMAP } from '../atoms/roadmap';
+import { buildMeta, defaultFocusFor, type Atom, type AtomMeta } from '../atoms/types';
+import { useLocale } from '../i18n/LocaleContext';
+import { atomPath, creditsPath } from '../i18n/links';
+import { UI, tr } from '../i18n/ui';
 import { CommandPalette } from './CommandPalette';
+import { LangSwitch } from './LangSwitch';
 
-const CHAPTERS_IN_USE = [...new Set(CATALOG.map((e) => e.chapter))].sort(
+const CHAPTERS_IN_USE = [...new Set(ROADMAP.map((r) => chapterOf(r.num)))].sort(
   (a, b) => Number(a) - Number(b),
 );
 
-function MiniPreview({ atom, playing }: { atom: Atom; playing: boolean }) {
+function MiniPreview({
+  atom,
+  meta,
+  playing,
+}: {
+  atom: Atom;
+  meta: AtomMeta;
+  playing: boolean;
+}) {
+  const locale = useLocale();
   const ref = useRef<PlayerRef>(null);
-  const lastFrame =
-    atom.meta.posterFrame ?? atom.meta.steps[atom.meta.steps.length - 1]?.at ?? 0;
+  const lastFrame = meta.posterFrame ?? meta.steps[meta.steps.length - 1]?.at ?? 0;
 
   useEffect(() => {
     const p = ref.current;
@@ -32,11 +50,12 @@ function MiniPreview({ atom, playing }: { atom: Atom; playing: boolean }) {
     <Player
       ref={ref}
       component={atom.Scene}
-      durationInFrames={atom.meta.durationInFrames}
-      fps={atom.meta.fps}
+      durationInFrames={meta.durationInFrames}
+      fps={meta.fps}
       compositionWidth={1400}
       compositionHeight={1000}
       initialFrame={lastFrame}
+      inputProps={{ locale, focus: defaultFocusFor(meta, locale) }}
       style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
       controls={false}
       loop
@@ -55,6 +74,9 @@ function Rail({
   active: string;
   onSelect: (chapter: string) => void;
 }) {
+  const locale = useLocale();
+  const catalog = getCatalog(locale);
+  const doneEntries = getDoneEntries(locale);
   const activeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -68,9 +90,9 @@ function Rail({
         <span className="rail-tag">LLM → AGENT</span>
       </div>
 
-      <nav className="rail-chapters" aria-label="章节">
+      <nav className="rail-chapters" aria-label={UI.chaptersAria[locale]}>
         {CHAPTERS_IN_USE.map((ch) => {
-          const list = CATALOG.filter((e) => e.chapter === ch);
+          const list = catalog.filter((e) => e.chapter === ch);
           const done = list.filter((e) => e.done).length;
           return (
             <button
@@ -78,10 +100,10 @@ function Rail({
               ref={active === ch ? activeRef : undefined}
               className={`rail-ch${active === ch ? ' is-active' : ''}`}
               onClick={() => onSelect(ch)}
-              title={CHAPTERS[ch]}
+              title={CHAPTERS[locale][ch]}
             >
               <span className="rail-ch-num">Ch{ch}</span>
-              <span className="rail-ch-title">{CHAPTERS[ch]}</span>
+              <span className="rail-ch-title">{CHAPTERS[locale][ch]}</span>
               <span className="rail-ch-count">
                 {done}/{list.length}
               </span>
@@ -95,46 +117,48 @@ function Rail({
 
       <div className="rail-foot">
         <span>
-          {DONE_ENTRIES.length} / {CATALOG.length} 原子已上线
+          {doneEntries.length} / {catalog.length} {UI.atomsOnline[locale]}
         </span>
-        <Link to="/credits">Credits · 参考与许可 →</Link>
+        <Link to={creditsPath(locale)}>{UI.credits[locale]}</Link>
       </div>
     </aside>
   );
 }
 
 function FeatureCard({ entry, atom }: { entry: CatalogEntry; atom: Atom }) {
+  const locale = useLocale();
+  const meta = buildMeta(atom.def, locale);
   const [hover, setHover] = useState(false);
 
   return (
     <Link
-      to={`/a/${entry.slug}`}
+      to={atomPath(locale, entry.slug!)}
       className="feature"
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
       <div className="feature-stage">
         <div className="feature-canvas">
-          <MiniPreview atom={atom} playing={hover} />
+          <MiniPreview atom={atom} meta={meta} playing={hover} />
         </div>
 
         <div className="feature-badges">
           <span className="feature-live">
             <i />
-            live preview
+            {UI.livePreview[locale]}
           </span>
-          <span className="feature-tag">{atom.meta.tags?.[0] ?? 'atom'}</span>
+          <span className="feature-tag">{meta.tags?.[0] ?? 'atom'}</span>
         </div>
 
         <div className="feature-overlay">
           <div className="feature-copy">
             <div className="feature-num">
-              {entry.num} · {entry.steps} 步 · {entry.seconds}s
+              {entry.num} · {entry.steps} {tr(locale, '步', 'steps')} · {entry.seconds}s
             </div>
             <div className="feature-title">{entry.title}</div>
             <div className="feature-sub">{entry.subtitle}</div>
           </div>
-          <span className="feature-open">打开 →</span>
+          <span className="feature-open">{UI.open[locale]}</span>
         </div>
       </div>
     </Link>
@@ -150,10 +174,11 @@ function ChapterList({
   selected?: string;
   onSelect: (num: string) => void;
 }) {
+  const locale = useLocale();
   return (
     <aside className="console-list">
       <div className="list-head">
-        <span>本章原子</span>
+        <span>{UI.chapterAtoms[locale]}</span>
         <span>
           {entries.filter((e) => e.done).length} / {entries.length}
         </span>
@@ -174,7 +199,7 @@ function ChapterList({
                 <span className="row-text">
                   <span className="row-title">{e.title}</span>
                   <span className="row-meta">
-                    {e.steps} 步 · {e.seconds}s
+                    {e.steps} {tr(locale, '步', 'steps')} · {e.seconds}s
                   </span>
                 </span>
                 <span className="row-go">{current ? '●' : '↗'}</span>
@@ -186,7 +211,7 @@ function ChapterList({
               <span className="row-num">{e.num}</span>
               <span className="row-text">
                 <span className="row-title">{e.title}</span>
-                <span className="row-meta">{e.next ? '下一步' : '计划中'}</span>
+                <span className="row-meta">{e.next ? UI.next[locale] : UI.planned[locale]}</span>
               </span>
               <span className="row-go">{e.next ? '→' : '·'}</span>
             </div>
@@ -195,16 +220,26 @@ function ChapterList({
       </div>
 
       <div className="list-foot">
-        <span>{entries.length} 个原子</span>
-        <Link to="/credits">Credits →</Link>
+        <span>
+          {entries.length} {tr(locale, '个原子', 'atoms')}
+        </span>
+        <Link to={creditsPath(locale)}>{UI.creditsShort[locale]}</Link>
       </div>
     </aside>
   );
 }
 
 export function Gallery() {
+  const locale = useLocale();
+  const catalog = getCatalog(locale);
+  const doneEntries = getDoneEntries(locale);
+
+  useEffect(() => {
+    document.title = tr(locale, 'harness-viz · 左动画 · 右代码', 'harness-viz · animation + code');
+  }, [locale]);
+
   const defaultChapter = CHAPTERS_IN_USE.reduce((best, ch) => {
-    const count = (c: string) => DONE_ENTRIES.filter((e) => e.chapter === c).length;
+    const count = (c: string) => doneEntries.filter((e) => e.chapter === c).length;
     return count(ch) > count(best) ? ch : best;
   }, CHAPTERS_IN_USE[0] ?? '0');
 
@@ -227,11 +262,11 @@ export function Gallery() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  const entries = CATALOG.filter((e) => e.chapter === active);
+  const entries = catalog.filter((e) => e.chapter === active);
   const done = entries.filter((e) => e.done);
   const selectedEntry = done.find((e) => e.num === selected) ?? done[done.length - 1];
   const selectedAtom = selectedEntry ? ATOM_BY_NUM.get(selectedEntry.num) : undefined;
-  const next = CATALOG.find((e) => e.next);
+  const next = catalog.find((e) => e.next);
 
   const pickChapter = (ch: string) => {
     setActive(ch);
@@ -246,22 +281,24 @@ export function Gallery() {
         <header className="console-top">
           <div className="console-heading">
             <div className="console-kicker">
-              Chapter {active} <span>/ 08</span>
+              {tr(locale, `第 ${active} 章`, `Chapter ${active}`)} <span>/ 08</span>
             </div>
-            <h1>{CHAPTERS[active]}</h1>
+            <h1>{CHAPTERS[locale][active]}</h1>
             <div className="console-sub">
-              {done.length} 个已上线 · {entries.length - done.length} 个待补
+              {done.length} {tr(locale, '个已上线', 'live')} ·{' '}
+              {entries.length - done.length} {tr(locale, '个待补', 'planned')}
             </div>
           </div>
 
           <div className="console-actions">
             {next && (
               <span className="console-next" title={next.title}>
-                下一步 <b>{next.num}</b>
+                {UI.next[locale]} <b>{next.num}</b>
               </span>
             )}
+            <LangSwitch />
             <button className="console-search" onClick={() => setPaletteOpen(true)}>
-              搜索 <kbd>⌘K</kbd>
+              {UI.search[locale]} <kbd>⌘K</kbd>
             </button>
           </div>
         </header>
@@ -273,8 +310,16 @@ export function Gallery() {
             ) : (
               <div className="console-empty">
                 <span className="empty-num">Ch{active}</span>
-                <span className="empty-title">本章还在规划中</span>
-                <span className="empty-sub">右侧是本章 {entries.length} 个原子的计划。</span>
+                <span className="empty-title">
+                  {tr(locale, '本章还在规划中', 'This chapter is still planned')}
+                </span>
+                <span className="empty-sub">
+                  {tr(
+                    locale,
+                    `右侧是本章 ${entries.length} 个原子的计划。`,
+                    `${entries.length} planned atoms are listed on the right.`,
+                  )}
+                </span>
               </div>
             )}
           </div>

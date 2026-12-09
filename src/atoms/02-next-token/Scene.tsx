@@ -1,6 +1,8 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import { tr } from '../../i18n/ui';
+import type { SceneProps } from '../types';
 
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const sans =
@@ -16,6 +18,7 @@ const WARM = '#F2B84B';
 
 type Cand = { t: string; p: number };
 type Example = {
+  lang: 'en' | 'zh';
   label: string;
   color: string;
   prompt: string;
@@ -27,7 +30,8 @@ type Example = {
 
 const EXAMPLES: Example[] = [
   {
-    label: 'EN · English',
+    lang: 'en',
+    label: 'EN · nanoGPT',
     color: ACCENT,
     prompt: 'The capital of France is',
     gap: ' ',
@@ -38,10 +42,11 @@ const EXAMPLES: Example[] = [
       { t: 'Lyon', p: 0.03 },
       { t: 'a', p: 0.02 },
     ],
-    note: '↻ 接上「Paris」，把新上下文再喂回去，预测下一个',
+    note: '↻ Append "Paris", feed the new context back, predict again.',
   },
   {
-    label: '中 · 中文',
+    lang: 'zh',
+    label: '中 · MiniMind',
     color: WARM,
     prompt: '中国的首都是',
     gap: '',
@@ -58,8 +63,9 @@ const EXAMPLES: Example[] = [
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
-export function NextTokenScene() {
+export function NextTokenScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
+  const examples = EXAMPLES.filter((e) => e.lang === locale);
   const barsIn = clamp01((frame - 55) / 20);
   const appendIn = clamp01((frame - 165) / 20);
   const loopIn = clamp01((frame - 230) / 20);
@@ -90,7 +96,9 @@ export function NextTokenScene() {
           >
             0.2
           </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>预测下一个字</span>
+          <span style={{ fontSize: 26, fontWeight: 600 }}>
+            {tr(locale, '预测下一个字', 'Predict the next token')}
+          </span>
           <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
             Next-token
           </span>
@@ -103,7 +111,7 @@ export function NextTokenScene() {
       <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
 
       <div style={{ display: 'flex', gap: 22, flex: 1, minHeight: 0 }}>
-        {EXAMPLES.map((ex) => {
+        {examples.map((ex) => {
           const maxP = ex.cands[0].p;
           return (
             <div
@@ -133,7 +141,7 @@ export function NextTokenScene() {
               </div>
 
               <div style={{ fontSize: 12, color: MUTED, letterSpacing: 1, marginBottom: 8 }}>
-                上下文
+                {tr(locale, '上下文', 'Context')}
               </div>
               <div style={{ fontFamily: mono, fontSize: 24, lineHeight: 1.4 }}>
                 {ex.prompt}
@@ -156,7 +164,7 @@ export function NextTokenScene() {
                   opacity: barsIn,
                 }}
               >
-                下一个 token 的概率
+                {tr(locale, '下一个 token 的概率', 'Next-token probabilities')}
               </div>
 
               <div style={{ opacity: barsIn }}>

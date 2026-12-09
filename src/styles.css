@@ -302,6 +302,19 @@ a {
   border-color: #4c7dff;
 }
 
+.console-actions .lang-switch {
+  border-color: #26313f;
+}
+
+.console-actions .lang-switch a {
+  color: #8b96a8;
+}
+
+.console-actions .lang-switch a.is-active {
+  background: #4c7dff;
+  color: #fff;
+}
+
 .console-search kbd,
 .cmdk kbd {
   font-family: var(--font-mono);
@@ -789,6 +802,29 @@ a {
 
 .back:hover {
   color: var(--accent);
+}
+
+.lang-switch {
+  display: inline-flex;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.lang-switch a {
+  padding: 4px 9px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.lang-switch a:hover {
+  color: var(--ink);
+}
+
+.lang-switch a.is-active {
+  background: var(--ink);
+  color: var(--paper2);
 }
 
 .atom-title {

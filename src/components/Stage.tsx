@@ -3,17 +3,18 @@ import {
   useMemo,
   useRef,
   useState,
+  type FC,
   type RefObject,
 } from 'react';
 import { Player, type PlayerRef } from '@remotion/player';
-import type { Atom, FocusMode } from '../atoms/types';
+import { defaultFocusFor, type AtomMeta, type FocusMode, type SceneProps } from '../atoms/types';
+import { useLocale } from '../i18n/LocaleContext';
+import { UI, tr } from '../i18n/ui';
+import type { Locale } from '../i18n/types';
 import { CodePanel } from './CodePanel';
 
-const FOCUS_LABEL: Record<FocusMode, string> = {
-  all: '对照',
-  en: 'EN',
-  zh: '中',
-};
+const focusText = (mode: FocusMode, locale: Locale) =>
+  mode === 'all' ? tr(locale, '对照', 'Compare') : mode === 'en' ? 'EN' : tr(locale, '中', 'ZH');
 
 function useSize(ref: RefObject<HTMLDivElement | null>) {
   const [size, setSize] = useState({ w: 0, h: 0 });
@@ -30,12 +31,16 @@ function useSize(ref: RefObject<HTMLDivElement | null>) {
   return size;
 }
 
-export function Stage({ atom }: { atom: Atom }) {
-  const { meta, Scene } = atom;
+export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }) {
+  const locale = useLocale();
   const playerRef = useRef<PlayerRef>(null);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const [focus, setFocus] = useState<FocusMode>('all');
+  const [focus, setFocus] = useState<FocusMode>(() => defaultFocusFor(meta, locale));
+
+  useEffect(() => {
+    setFocus(defaultFocusFor(meta, locale));
+  }, [meta, locale]);
 
   // 让构图比例跟随实际左栏，消掉黑边；高度固定 1000 保持字号相对一致
   const vizRef = useRef<HTMLDivElement>(null);
@@ -126,7 +131,7 @@ export function Stage({ atom }: { atom: Atom }) {
           <Player
             ref={playerRef}
             component={Scene}
-            inputProps={{ focus }}
+            inputProps={{ focus, locale }}
             durationInFrames={durationInFrames}
             fps={meta.fps}
             compositionWidth={compW}
@@ -140,8 +145,8 @@ export function Stage({ atom }: { atom: Atom }) {
         {/* 桌面：最右侧竖排按钮；窄屏：变横排，位于动画与代码之间 */}
         <div className="rail">
           {meta.focus && (
-            <div className="focus" role="group" aria-label="引擎焦点">
-              <span className="focus-label">焦点</span>
+            <div className="focus" role="group" aria-label={UI.focusAria[locale]}>
+              <span className="focus-label">{UI.focus[locale]}</span>
               <div className="focus-row">
                 {meta.focus.map((m) => (
                   <button
@@ -150,7 +155,7 @@ export function Stage({ atom }: { atom: Atom }) {
                     aria-pressed={focus === m}
                     onClick={() => setFocus(m)}
                   >
-                    {FOCUS_LABEL[m]}
+                    {focusText(m, locale)}
                   </button>
                 ))}
               </div>
@@ -162,12 +167,12 @@ export function Stage({ atom }: { atom: Atom }) {
             onClick={() => seekToStep(activeIndex - 1)}
             disabled={activeIndex === 0}
           >
-            ‹ 上一步
+            {UI.prev[locale]}
           </button>
           <button
             className="btn btn-play"
             onClick={togglePlay}
-            aria-label={playing ? '暂停' : '播放'}
+            aria-label={playing ? UI.pause[locale] : UI.play[locale]}
           >
             {playing ? '⏸' : '▶'}
           </button>
@@ -176,7 +181,7 @@ export function Stage({ atom }: { atom: Atom }) {
             onClick={() => seekToStep(activeIndex + 1)}
             disabled={activeIndex === steps.length - 1}
           >
-            下一步 ›
+            {UI.nextStep[locale]}
           </button>
 
           <div className="dots rail-dots">
@@ -185,7 +190,7 @@ export function Stage({ atom }: { atom: Atom }) {
                 key={i}
                 className={`dot${i === activeIndex ? ' is-active' : ''}`}
                 onClick={() => seekToStep(i)}
-                aria-label={`第 ${i + 1} 步：${s.note}`}
+                aria-label={tr(locale, `第 ${i + 1} 步：${s.note}`, `Step ${i + 1}: ${s.note}`)}
               />
             ))}
           </div>
@@ -220,7 +225,7 @@ export function Stage({ atom }: { atom: Atom }) {
             max={durationInFrames - 1}
             value={Math.round(frame)}
             onChange={(e) => seekToFrame(Number(e.target.value))}
-            aria-label="时间轴"
+            aria-label={UI.timeline[locale]}
           />
         </div>
       </div>

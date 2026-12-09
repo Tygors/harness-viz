@@ -1,5 +1,6 @@
+import type { Locale } from '../i18n/types';
 import { chapterOf } from './chapters';
-import { atoms } from './manifest';
+import { atoms, ATOM_BY_NUM } from './manifest';
 import { NEXT_NUM, ROADMAP } from './roadmap';
 
 export type CatalogEntry = {
@@ -14,23 +15,35 @@ export type CatalogEntry = {
   next: boolean;
 };
 
-const atomByNum = new Map(atoms.map((a) => [a.meta.num, a]));
+export { ATOM_BY_NUM };
 
-export const ATOM_BY_NUM = atomByNum;
+const cache = new Map<Locale, CatalogEntry[]>();
 
-export const CATALOG: CatalogEntry[] = ROADMAP.map((r) => {
-  const atom = atomByNum.get(r.num);
-  return {
-    num: r.num,
-    title: atom?.meta.title ?? r.title,
-    slug: atom?.meta.slug,
-    subtitle: atom?.meta.subtitle,
-    steps: atom?.meta.steps.length,
-    seconds: atom ? Math.round(atom.meta.durationInFrames / atom.meta.fps) : undefined,
-    chapter: chapterOf(r.num),
-    done: !!atom,
-    next: r.num === NEXT_NUM,
-  };
-});
+export function getCatalog(locale: Locale): CatalogEntry[] {
+  const hit = cache.get(locale);
+  if (hit) return hit;
 
-export const DONE_ENTRIES = CATALOG.filter((e) => e.done);
+  const list: CatalogEntry[] = ROADMAP.map((r) => {
+    const atom = ATOM_BY_NUM.get(r.num);
+    const text = atom?.def.text[locale];
+    return {
+      num: r.num,
+      title: text?.title ?? r.title[locale],
+      slug: atom?.def.slug,
+      subtitle: text?.subtitle,
+      steps: atom?.def.frames.length,
+      seconds: atom ? Math.round(atom.def.durationInFrames / atom.def.fps) : undefined,
+      chapter: chapterOf(r.num),
+      done: !!atom,
+      next: r.num === NEXT_NUM,
+    };
+  });
+
+  cache.set(locale, list);
+  return list;
+}
+
+export const getDoneEntries = (locale: Locale) => getCatalog(locale).filter((e) => e.done);
+
+export { NEXT_NUM };
+export const DONE_COUNT = atoms.length;

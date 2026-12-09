@@ -1,8 +1,11 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 
-import { CATALOG } from '../atoms/catalog';
+import { getCatalog } from '../atoms/catalog';
 import { CHAPTERS } from '../atoms/chapters';
+import { useLocale } from '../i18n/LocaleContext';
+import { atomPath, homePath } from '../i18n/links';
+import { UI } from '../i18n/ui';
 
 export function Directory({
   open,
@@ -13,6 +16,8 @@ export function Directory({
   currentSlug: string;
   onClose: () => void;
 }) {
+  const locale = useLocale();
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -29,8 +34,9 @@ export function Directory({
 
   if (!open) return null;
 
-  const groups: Record<string, typeof CATALOG> = {};
-  for (const e of CATALOG) {
+  const catalog = getCatalog(locale);
+  const groups: Record<string, typeof catalog> = {};
+  for (const e of catalog) {
     if (!groups[e.chapter]) groups[e.chapter] = [];
     groups[e.chapter].push(e);
   }
@@ -42,12 +48,17 @@ export function Directory({
         className="dir"
         role="dialog"
         aria-modal="true"
-        aria-label="原子目录"
+        aria-label={UI.catalogAria[locale]}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="dir-head">
-          <span>目录 · Catalog</span>
-          <button className="dir-close" onClick={onClose} aria-label="关闭目录" autoFocus>
+          <span>{UI.catalogTitle[locale]}</span>
+          <button
+            className="dir-close"
+            onClick={onClose}
+            aria-label={UI.catalogClose[locale]}
+            autoFocus
+          >
             ×
           </button>
         </div>
@@ -60,7 +71,7 @@ export function Directory({
               <section key={ch} className="dir-ch">
                 <h2>
                   <span>Ch{ch}</span>
-                  {CHAPTERS[ch] ?? ''}
+                  {CHAPTERS[locale][ch] ?? ''}
                   <em>
                     {done}/{list.length}
                   </em>
@@ -69,21 +80,23 @@ export function Directory({
                   e.done && e.slug ? (
                     <Link
                       key={e.num}
-                      to={`/a/${e.slug}`}
+                      to={atomPath(locale, e.slug)}
                       className={`dir-item${e.slug === currentSlug ? ' is-active' : ''}`}
                       aria-current={e.slug === currentSlug ? 'page' : undefined}
                       onClick={onClose}
                     >
                       <span className="dir-num">{e.num}</span>
                       <span className="dir-title">{e.title}</span>
-                      {e.slug === currentSlug && <span className="dir-here">当前</span>}
+                      {e.slug === currentSlug && (
+                        <span className="dir-here">{UI.current[locale]}</span>
+                      )}
                     </Link>
                   ) : (
                     <div key={e.num} className={`dir-item is-todo${e.next ? ' is-next' : ''}`}>
                       <span className="dir-num">{e.num}</span>
                       <span className="dir-title">{e.title}</span>
                       <span className={e.next ? 'dir-next' : 'dir-todo'}>
-                        {e.next ? '下一步' : '待'}
+                        {e.next ? UI.next[locale] : UI.todo[locale]}
                       </span>
                     </div>
                   ),
@@ -94,8 +107,8 @@ export function Directory({
         </nav>
 
         <div className="dir-foot">
-          <Link to="/" onClick={onClose}>
-            查看全部原子 →
+          <Link to={homePath(locale)} onClick={onClose}>
+            {UI.catalogAll[locale]}
           </Link>
         </div>
       </aside>

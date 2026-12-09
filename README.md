@@ -106,6 +106,10 @@ Push 到 `main`，GitHub Actions 构建并发布 `dist/` 到 Pages。需在仓�
 
 跨会话交接见 [HANDOFF.md](HANDOFF.md)；内容与分期见 [ROADMAP.md](ROADMAP.md)。
 
+## 版本与可复现
+
+站点与 Kaggle 数据 kernel 的实测依赖版本（Node/React/Remotion/Vite、Python/torch/transformers 等）见 [DEPENDENCIES.md](DEPENDENCIES.md)。
+
 ## 许可与参考
 
 MIT 设计参考（huashu-*）可直接复用；AGPL（guizang-*）仅作视觉参考，不复制代码/资产。详见 [SOURCES.md](SOURCES.md)。
