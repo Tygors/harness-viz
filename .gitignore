@@ -1,0 +1,14 @@
+node_modules
+dist
+.venv-kaggle
+HANDOFF.md
+kaggle/
+scripts/kaggle.sh
+.scenv
+*.scenv
+*.kaggle-partial
+**/notebook/*.ipynb
+.DS_Store
+out
+*.mp4
+*.gif

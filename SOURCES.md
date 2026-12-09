@@ -1,0 +1,25 @@
+# SOURCES · 原子 ↔ 成熟项目映射
+
+> 定位：**不重造引擎/图示/教学代码**。成熟项目做“灵感 / 代码锚点 / 延伸外链”，我们只做「原子化 + 左动画右代码逐行走读 + 中英同屏 + 静态可部署」。
+
+## 映射表
+
+| 原子 | 参考项目（链接） | 许可 | 复用方式 |
+|---|---|---|---|
+| 0.2 预测下一个字 | [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) · [llm-viz](https://github.com/bbycroft/llm-viz) | MIT | 灵感 + 外链 |
+| 1.1 分词 Token | [minbpe](https://github.com/karpathy/minbpe) · Transformer Explainer | MIT | 代码锚点 + 外链 |
+| 1.2 BPE 合并 | [minbpe](https://github.com/karpathy/minbpe) | MIT | 代码锚点 |
+| 1.3 词嵌入 | [llm-viz](https://github.com/bbycroft/llm-viz) · Transformer Explainer | MIT | 灵感 + 外链 |
+| 2.1 注意力 | [BertViz](https://github.com/jessevig/bertviz) · Transformer Explainer | Apache-2.0 / MIT | 灵感 + 外链 |
+| 3.5 训练一步 | [nanoGPT](https://github.com/karpathy/nanoGPT) · [micrograd](https://github.com/karpathy/micrograd) · [PyTorch 教程](https://pytorch.org/tutorials/) | MIT / BSD | 代码锚点（PyTorch） |
+| 5.4 Harness（计划） | [harnesswalk](https://github.com/vynci/harnesswalk) · [Langfuse](https://github.com/langfuse/langfuse) · LangGraph Studio | Apache-2.0 / Other | 灵感 / 仅外链 |
+
+> 框架：**主线 PyTorch**（nanoGPT / micrograd / transformers / TRL / PEFT）。TensorFlow Playground 仅作“训练可视化长什么样”的范式参考，**不引入 TensorFlow、也不教 TF 代码**。
+
+## 许可规则
+
+- **MIT / Apache-2.0**：可复用代码与视觉，保留版权与许可声明（Apache 另需 NOTICE）。
+- **AGPL**：仅视觉参考，不复制进本项目。
+- **Other / NO-LICENSE**（如 Langfuse、两个 awesome list）：**只外链，不拷代码/素材**。
+
+完整清单与说明见站内 `#/credits`。

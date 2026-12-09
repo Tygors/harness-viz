@@ -1,0 +1,60 @@
+{
+  "slug": "tokenization",
+  "engine": "MiniMind tokenizer",
+  "vocabSize": 6400,
+  "generatedAt": "2026-12-09T07:10:21.474086+00:00",
+  "examples": {
+    "en": {
+      "text": "tokenization is powerful",
+      "tokens": [
+        "to",
+        "k",
+        "en",
+        "ization",
+        " is",
+        " power",
+        "ful"
+      ],
+      "ids": [
+        2263,
+        110,
+        327,
+        4070,
+        395,
+        3277,
+        1930
+      ]
+    },
+    "zh": {
+      "text": "大语言模型很强大",
+      "tokens": [
+        "大",
+        "语言",
+        "模型",
+        "很",
+        "强大"
+      ],
+      "ids": [
+        565,
+        1282,
+        1135,
+        1574,
+        6128
+      ]
+    }
+  },
+  "cells": [
+    {
+      "code": "text_en = \"tokenization is powerful\"\ntext_zh = \"大语言模型很强大\"",
+      "output": "'tokenization is powerful'  |  '大语言模型很强大'"
+    },
+    {
+      "code": "tokens_en = tok.convert_ids_to_tokens(tok.encode(text_en))\ntokens_zh = tok.convert_ids_to_tokens(tok.encode(text_zh))",
+      "output": "['to', 'k', 'en', 'ization', ' is', ' power', 'ful']  |  ['大', '语言', '模型', '很', '强大']"
+    },
+    {
+      "code": "ids_en = tok.encode(text_en)\nids_zh = tok.encode(text_zh)",
+      "output": "[2263, 110, 327, 4070, 395, 3277, 1930]  |  [565, 1282, 1135, 1574, 6128]"
+    }
+  ]
+}

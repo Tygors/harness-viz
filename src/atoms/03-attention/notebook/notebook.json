@@ -1,0 +1,78 @@
+{
+  "slug": "attention",
+  "engine": "MiniMind pretrain_768 + patched Attention (cross-head mean)",
+  "generatedAt": "2026-12-09T07:31:29.362735+00:00",
+  "examples": {
+    "en": {
+      "text": "The cat sat on the mat",
+      "tokens": [
+        "The",
+        " cat",
+        " sat",
+        " on",
+        " the",
+        " mat"
+      ],
+      "ids": [
+        750,
+        3706,
+        6278,
+        619,
+        309,
+        2366
+      ],
+      "queryIndex": 5,
+      "weights": [
+        0.0331,
+        0.0788,
+        0.1278,
+        0.2056,
+        0.2643,
+        0.2904
+      ],
+      "numHeads": 8,
+      "layer": 7
+    },
+    "zh": {
+      "text": "大语言模型很强大",
+      "tokens": [
+        "大",
+        "语言",
+        "模型",
+        "很",
+        "强大"
+      ],
+      "ids": [
+        565,
+        1282,
+        1135,
+        1574,
+        6128
+      ],
+      "queryIndex": 4,
+      "weights": [
+        0.2056,
+        0.2018,
+        0.2133,
+        0.1626,
+        0.2167
+      ],
+      "numHeads": 8,
+      "layer": 7
+    }
+  },
+  "cells": [
+    {
+      "code": "text = \"大语言模型很强大\"\nids = tok.encode(text)",
+      "output": "tokens = ['大', '语言', '模型', '很', '强大']\nids = [565, 1282, 1135, 1574, 6128]"
+    },
+    {
+      "code": "model(ids)  # 前向\nattn = last_attn[:, query].mean(heads)  # 跨头平均",
+      "output": "weights(强大 → 各 token) = 大:0.21  语言:0.20  模型:0.21  很:0.16  强大:0.22"
+    },
+    {
+      "code": "out = weights @ V  # 按权重加权 V",
+      "output": "out[4] → (768,) 向量（真实前向已计算）"
+    }
+  ]
+}
