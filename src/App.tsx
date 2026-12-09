@@ -1,12 +1,21 @@
+import { useRef, useState } from 'react';
 import { HashRouter, Link, Route, Routes, useParams } from 'react-router-dom';
 import { Gallery } from './components/Gallery';
 import { Stage } from './components/Stage';
 import { Credits } from './components/Credits';
+import { Directory } from './components/Directory';
 import { atoms } from './atoms/manifest';
 
 function AtomPage() {
   const { slug } = useParams();
+  const [dirOpen, setDirOpen] = useState(false);
+  const dirBtnRef = useRef<HTMLButtonElement>(null);
   const atom = atoms.find((a) => a.meta.slug === slug);
+
+  const closeDir = () => {
+    setDirOpen(false);
+    requestAnimationFrame(() => dirBtnRef.current?.focus());
+  };
 
   if (!atom) {
     return (
@@ -19,7 +28,7 @@ function AtomPage() {
   }
 
   return (
-    <main className="page">
+    <main className="page atom-page">
       <header className="page-head">
         <Link to="/" className="back">
           ← 全部原子
@@ -29,6 +38,15 @@ function AtomPage() {
           <h1>{atom.meta.title}</h1>
         </div>
         <p className="sub">{atom.meta.subtitle}</p>
+        <button
+          ref={dirBtnRef}
+          className="dir-btn"
+          onClick={() => setDirOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={dirOpen}
+        >
+          ☰ 目录
+        </button>
         {atom.meta.refs && atom.meta.refs.length > 0 && (
           <div className="refs">
             <span className="refs-label">延伸</span>
@@ -46,7 +64,10 @@ function AtomPage() {
           </div>
         )}
       </header>
-      <Stage key={atom.meta.slug} atom={atom} />
+      <div className="stage-shell">
+        <Stage key={atom.meta.slug} atom={atom} />
+      </div>
+      <Directory open={dirOpen} currentSlug={atom.meta.slug} onClose={closeDir} />
     </main>
   );
 }
