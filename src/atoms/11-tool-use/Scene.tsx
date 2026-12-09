@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import { AGENT_RUN } from '../../data/agentRun';
 import { tr } from '../../i18n/ui';
 import type { Locale } from '../../i18n/types';
 import type { SceneProps } from '../types';
@@ -127,7 +128,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
   const chips = [
     { key: 'user', label: 'user', value: tr(locale, '修好失败的测试', 'fix the failing test'), color: MUTED, show: 1 },
     { key: 'model', label: 'model', value: 'tool_use · run_tests', color: ACCENT, show: msg2In },
-    { key: 'tool', label: 'tool', value: '1 failed · test_login_redirect', color: WARM, show: resultIn },
+    { key: 'tool', label: 'tool', value: AGENT_RUN.importError, color: WARM, show: resultIn },
     { key: 'next', label: 'model', value: tr(locale, '下一轮', 'next turn'), color: TEAL, show: msg4In },
   ];
 
@@ -454,7 +455,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                   minWidth: 0,
                 }}
               >
-                <div style={{ color: WARM }}>1 failed</div>
+                <div style={{ color: WARM }}>{AGENT_RUN.importError.split(': ')[0]}</div>
                 <div
                   style={{
                     color: INK,
@@ -463,7 +464,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                     textOverflow: 'ellipsis',
                   }}
                 >
-                  test_login_redirect
+                  {AGENT_RUN.importError.split(': ').slice(1).join(': ')}
                 </div>
               </div>
             </div>

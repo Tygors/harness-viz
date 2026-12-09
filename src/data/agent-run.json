@@ -1,0 +1,101 @@
+{
+  "slug": "agent-run",
+  "generatedAt": "2026-12-09T16:16:14.895344+00:00",
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read a UTF-8 text file from inside the repo.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "run_tests",
+      "description": "Import the test module and run every test_* function.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "edit_file",
+      "description": "Overwrite a repo file with new contents.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    }
+  ],
+  "repo": {
+    "auth_before": "def parse_token(token):\n    return token.split(\":\")[0]\n",
+    "auth_after": "def parse_token_str(token):\n    kind, _, value = token.partition(\":\")\n    return kind, value\n",
+    "tests": "from auth import parse_token_str\n\n\ndef test_bearer():\n    assert parse_token_str(\"bearer:abc\") == (\"bearer\", \"abc\")\n\n\ndef test_basic():\n    assert parse_token_str(\"basic:xyz\") == (\"basic\", \"xyz\")\n\n\ndef test_empty_value():\n    assert parse_token_str(\"token:\") == (\"token\", \"\")\n\n\ndef test_no_sep():\n    assert parse_token_str(\"plain\") == (\"plain\", \"\")\n\n\ndef test_colon_in_value():\n    assert parse_token_str(\"a:b:c\") == (\"a\", \"b:c\")\n"
+  },
+  "steps": [
+    {
+      "n": 1,
+      "tool": "run_tests",
+      "input": {
+        "path": "tests/test_auth.py"
+      },
+      "ok": false,
+      "observation": "ImportError: cannot import name 'parse_token_str' from 'auth' (/tmp/agent-repo-r0t7bjn1/auth.py)"
+    },
+    {
+      "n": 2,
+      "tool": "read_file",
+      "input": {
+        "path": "auth.py"
+      },
+      "ok": true,
+      "observation": "def parse_token(token):\n    return token.split(\":\")[0]\n"
+    },
+    {
+      "n": 3,
+      "tool": "edit_file",
+      "input": {
+        "path": "auth.py",
+        "content": "def parse_token_str(token):\n    kind, _, value = token.partition(\":\")\n    return kind, value\n"
+      },
+      "ok": true,
+      "observation": "auth.py updated (93 bytes)"
+    },
+    {
+      "n": 4,
+      "tool": "run_tests",
+      "input": {
+        "path": "tests/test_auth.py"
+      },
+      "ok": true,
+      "observation": "5 passed"
+    }
+  ],
+  "final": "Fixed: renamed parse_token -> parse_token_str and returned a tuple -> 5 passed",
+  "note": "Real tool execution (filesystem reads/writes, the test module is imported and run for real). The step sequence is scripted to stay deterministic and offline; observations are not mocked."
+}

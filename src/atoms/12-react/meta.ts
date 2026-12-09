@@ -1,3 +1,4 @@
+import { AGENT_RUN } from '../../data/agentRun';
 import type { AtomDef } from '../types';
 
 export const def: AtomDef = {
@@ -54,11 +55,11 @@ def agent(task, tools, max_steps=8):
 transcript = [REACT, "Task: fix the failing test…"]`,
         `Thought: Run the tests first to see the failure.
 Action: run_tests(path="tests/test_auth.py")`,
-        `Observation: ImportError: cannot import 'parse_token'
+        `Observation: ${AGENT_RUN.importError}
 Thought: The name is wrong; check auth.py.
 Action: read_file(path="auth.py")`,
-        `Observation: def parse_token_str(...)
-Final Answer: rename the import → 5 passed`,
+        `Observation: ${AGENT_RUN.buggyLine}
+Final Answer: ${AGENT_RUN.final}`,
       ],
     },
     en: {
@@ -102,11 +103,11 @@ def agent(task, tools, max_steps=8):
 transcript = [REACT, "Task: fix the failing test…"]`,
         `Thought: Run the tests first to see the failure.
 Action: run_tests(path="tests/test_auth.py")`,
-        `Observation: ImportError: cannot import 'parse_token'
+        `Observation: ${AGENT_RUN.importError}
 Thought: The name is wrong; check auth.py.
 Action: read_file(path="auth.py")`,
-        `Observation: def parse_token_str(...)
-Final Answer: rename the import → 5 passed`,
+        `Observation: ${AGENT_RUN.buggyLine}
+Final Answer: ${AGENT_RUN.final}`,
       ],
     },
   },

@@ -1,3 +1,4 @@
+import { AGENT_RUN } from '../../data/agentRun';
 import type { AtomDef } from '../types';
 
 export const def: AtomDef = {
@@ -58,7 +59,7 @@ return resp.text`,
       outputs: [
         'tools = 3 · task = "Fix the failing test in tests/test_auth.py"\nrequest = messages + tools schema',
         'stop_reason = "tool_use"\ncall = {"name":"run_tests","input":{"path":"tests/test_auth.py"}}',
-        'validate = schema ✓ · allowed\nexecute → "1 failed · test_login_redirect"',
+        `validate = schema ✓ · allowed\nexecute → "${AGENT_RUN.importError}"`,
         'role="tool" appended\nmodel → next turn or final text',
       ],
     },
@@ -107,7 +108,7 @@ return resp.text`,
       outputs: [
         'tools = 3 · task = "Fix the failing test in tests/test_auth.py"\nrequest = messages + tools schema',
         'stop_reason = "tool_use"\ncall = {"name":"run_tests","input":{"path":"tests/test_auth.py"}}',
-        'validate = schema ✓ · allowed\nexecute → "1 failed · test_login_redirect"',
+        `validate = schema ✓ · allowed\nexecute → "${AGENT_RUN.importError}"`,
         'role="tool" appended\nmodel → next turn or final text',
       ],
     },

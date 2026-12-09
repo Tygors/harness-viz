@@ -1,6 +1,7 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
+import { AGENT_RUN } from '../../data/agentRun';
 import { tr } from '../../i18n/ui';
 import type { Locale } from '../../i18n/types';
 import type { SceneProps } from '../types';
@@ -100,7 +101,7 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
     {
       kind: 'observation',
       label: 'Observation',
-      text: "ImportError: cannot import 'parse_token'",
+      text: AGENT_RUN.importError,
       color: TEAL,
       at: 182,
     },
@@ -115,7 +116,7 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
     {
       kind: 'observation',
       label: 'Observation',
-      text: 'def parse_token_str(...)',
+      text: AGENT_RUN.buggyLine,
       color: TEAL,
       at: 236,
     },
@@ -124,8 +125,8 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
       label: 'Final Answer',
       text: tr(
         locale,
-        '把导入改成 parse_token_str → 5 passed',
-        'Rename the import to parse_token_str → 5 passed',
+        '改成 parse_token_str 并返回元组 → 5 passed',
+        AGENT_RUN.final,
       ),
       color: INK,
       at: 268,
