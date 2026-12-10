@@ -332,7 +332,7 @@ function DistillPanel({ active, p, locale }: { active: boolean; p: number; local
   return (
     <Panel active={active} accent={TEAL}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
-        <Chip text="DISTILL" color={TEAL} filled />
+        <Chip text="DISTILL · digits" color={TEAL} filled />
         <span style={{ fontFamily: mono, fontSize: 10.5, color: INK }}>teacher → soft targets</span>
         <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
           {K.teacher.params.toLocaleString()} params · {PCT(K.teacher.val_acc)}
@@ -379,7 +379,7 @@ function StudentPanel({ active, p, locale }: { active: boolean; p: number; local
   return (
     <Panel active={active} accent={ACCENT}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
-        <Chip text="KD" color={ACCENT} filled />
+        <Chip text="KD · MLP" color={ACCENT} filled />
         <span style={{ fontFamily: mono, fontSize: 10.5, color: INK }}>student · hard vs soft</span>
         <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
           {K.student_soft.params.toLocaleString()} params · 400 labels
@@ -536,13 +536,13 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
         : stage === 3
           ? tr(
               locale,
-              '量化是另一条路：35.95B 参数从 bf16 71.9 GB 压到 int4 18.0 GB；分组 scale 是精度与开销的旋钮。',
-              'Quantization is the other route: 35.95B params drop from 71.9 GB bf16 to 18.0 GB int4; group scales trade overhead for accuracy.',
+              '量化是另一条路：35.95B 参数按字节折算 bf16 71.9 GB → int4 18.0 GB；分组 scale 是精度与开销的旋钮。',
+              'Quantization is the other route: over all 35.95B params, bf16 71.9 GB → int4 18.0 GB by byte arithmetic; group scales trade overhead for accuracy.',
             )
           : tr(
               locale,
-              '误差不是均匀的：expert 权重 int4 分组 64 只有 0.94%，但 router 的 int4 每张量只剩 47% top-8 重合。',
-              'Error is uneven: expert weights at int4 g64 are 0.94%, but the router at int4 per-tensor keeps only 47% top-8 overlap.',
+              '误差不是均匀的：第 0 层 expert 权重 int4 分组 64 只有 0.94%，但 router 的 int4 每张量只剩 47% top-8 重合。',
+              'Error is uneven: layer-0 expert weights at int4 g64 are 0.94%, but its router at int4 per-tensor keeps only 47% top-8 overlap.',
             );
 
   const router = Q.schemes.router_gate;
@@ -572,7 +572,7 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
           </span>
         </div>
         <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          digits KD + Qwen3.5-35B-A3B weights
+          scope: digits MLP KD + layer-0 expert/router
         </span>
       </div>
 
@@ -644,7 +644,7 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
             title="ERRORS"
             big={ERR(Q.schemes.expert_down_proj.find((r) => r.name === 'int4 group 64')!.rel_mse)}
             unit="int4 g64"
-            sub={tr(locale, '真实 expert 权重 · rel MSE', 'real expert weight · rel MSE')}
+            sub={tr(locale, '第 0 层 expert · rel MSE · 非整模型', 'layer-0 expert · rel MSE · not full model')}
           />
           <ErrorRows p={p4} locale={locale} />
           <div style={{ width: 262, flex: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
@@ -700,8 +700,8 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
         <div style={{ flex: 'none', fontFamily: mono, fontSize: 8, color: MUTED, opacity: 0.85 }}>
           {tr(
             locale,
-            'code: PyTorch KD + group-wise int4 · 真值：digits 蒸馏曲线 + Qwen3.5-35B-A3B 权重（safetensors）',
-            'code: PyTorch KD + group-wise int4 · truth: digits distillation + Qwen3.5-35B-A3B weights (safetensors)',
+            'code: PyTorch KD + group-wise int4 · 真值：digits MLP 蒸馏 + 第 0 层 1 expert/router 权重 · 非整模型量化评测',
+            'code: PyTorch KD + group-wise int4 · truth: digits MLP KD + one layer-0 expert/router · not a full-model quant eval',
           )}
         </div>
       </div>
