@@ -118,6 +118,7 @@ harness-viz/
       06-transformer-block/  # 2.2 transformer block
       07-logits-sampling/    # 2.3 logits → sampling
       08-kv-cache/           # 2.4 autoregressive + KV cache
+      20-train-data/         # 3.1 training data x → y
       04-train-step/         # 3.5 one training step (dense)
       18-base-instruct/      # 3.6 pretrain → SFT → align
       09-prompt-template/    # 4.3 prompt & chat template
@@ -143,7 +144,7 @@ Layout audit (with preview running):
 
 ```bash
 node scripts/audit-layout.mjs
-# 20 lessons × EN/ZH × 1440/1366/1024/800 × every step
+# 21 lessons × EN/ZH × 1440/1366/1024/800 × every step
 # checks horizontal overflow, desktop page scroll, pane overlap, and text clipping
 # writes /tmp/hv-audit/report.json; failures include screenshots
 ```

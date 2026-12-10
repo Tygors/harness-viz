@@ -118,6 +118,7 @@ harness-viz/
       06-transformer-block/  # 2.2 Transformer Block
       07-logits-sampling/    # 2.3 Logits → 采样
       08-kv-cache/           # 2.4 自回归 + KV cache
+      20-train-data/         # 3.1 训练数据 x → y
       04-train-step/         # 3.5 训练一步 (dense)
       18-base-instruct/      # 3.6 预训练 → 微调 → 对齐
       09-prompt-template/    # 4.3 提示词与对话模板
@@ -145,7 +146,7 @@ npm run preview
 
 ```bash
 node scripts/audit-layout.mjs
-# 20 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 21 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
 # 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
 # 结果写到 /tmp/hv-audit/report.json，异常状态附截图
 ```

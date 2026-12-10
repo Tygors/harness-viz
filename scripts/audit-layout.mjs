@@ -33,6 +33,7 @@ const ATOMS = [
   'transformer-block',
   'logits-sampling',
   'kv-cache',
+  'train-data',
   'train-step',
   'prompt-template',
   'tool-use',
