@@ -38,6 +38,8 @@ const ATOMS = [
   'backprop',
   'optimizers',
   'scale',
+  'dense-moe',
+  'distill-quant',
   'train-step',
   'prompt-template',
   'tool-use',

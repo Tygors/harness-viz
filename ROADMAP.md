@@ -50,8 +50,8 @@
 | 3.5 | 训练一步（循环） | ★ | **已有** |
 | 3.6 | Base vs Instruct / Chat 模型 | ★ | **已有 · 真跑** |
 | 3.7 | 规模与算力（params×tokens×FLOPs） | ★ | **已有** |
-| 3.8 | dense vs MoE | ★ | 待 |
-| 3.9 | 蒸馏 / 量化 | ★ | 待 |
+| 3.8 | dense vs MoE | ★ | **已有** |
+| 3.9 | 蒸馏 / 量化 | ★ | **已有** |
 
 **3.1 已落地**：x = `ids[:-1]`、y = `ids[1:]`；nanoGPT 的 `get_batch` 真代码；EN 字符级 / 中文词-子词 token 双语切换。
 
@@ -60,6 +60,10 @@
 **3.3 已落地**：micrograd（commit `7bc720e`）`Value` / `__mul__` / `__add__` / `backward` 真代码逐行走读；计算图 `L=(a·b+c)·f` 前向 → 局部导数 → 反向链式累加 → 中心差分校验 + SGD 一步。真值：`a,b,c,f` grad `6,−4,−2,4`，差分一致，`L −8 → −11.6`。
 
 **3.4 已落地**：`torch.optim` 真代码 + 手写 SGD / momentum / Adam 更新逐行走读；左栏同一初始化（two-moons MLP 2-64-64-2）三条真实 eval loss 曲线 + 参数 `layers.0.weight[0,0]` 的真实状态。真值：SGD (`lr .1`) 90% @95、momentum (`μ .9, lr .05`) @50、Adam (`lr .01`) @45；Adam t=1 偏差修正后 `Δp≈−lr`。实践衔接 Unsloth 默认 `adamw_8bit`（4B/参数）。
+
+**3.9 已落地**：真实 digits 蒸馏 + 真实 Qwen3.5-35B-A3B 权重量化。teacher 26,122 参数（98.0%）→ student 1,210 参数、仅 400 标签、同初始化：hard-label 94.2%，T=4/α=0.3 软目标 96.9%（+2.7pp）；示例样本 teacher 在 6/1 上 80/20，hard 学生 98% 押错，KD 学生保留 60% 给 6。量化：35.95B 参数 bf16 71.9 → int8 36.0 → int4 18.0 GB（group64 + scales 19.1）；真实 expert 权重 int8 per-tensor rel_mse 0.04%、int4 g64 0.94%；router top-8 重合 int8 96.0% / int4 g128 80.3% / int4 pt 47.3%。真值 `src/data/distill-quant.json`（kernel `tygors/harness-viz-distill-quant`）。
+
+**3.8 已落地**：同家族真实对照 **Qwen3.5-9B（dense）↔ Qwen3.5-35B-A3B / 122B-A10B / 397B-A17B（MoE）**。逐模块读 `config.json` + safetensors 头：35B-A3B 存 256 专家/层共 32.21B（全模型 89.6%），router 每 token 选 top-8（3.125%）+ shared expert，text token 只激活 3.46B（9.6%）；122B 激活 9.77B、397B 激活 17.35B，与官方 A10B/A17B 吻合。左侧 dense FFN vs MoE router/expert 网格；中间存储≠计算（71.9 GB vs 每 token 20.7 GFLOP，dense 9B 为 19.3 GB / 53.7 GFLOP）；底部 5 模型激活比例阶梯。
 
 **3.7 已落地（◇→★）**：用真实 **Qwen3.5-9B** `config.json` + HF safetensors 总参数 `9,653,104,368` 逐行计算：参数拆解（embedding 1.02B / MLP 4.83B / full-attn 8 层 0.34B / 线性层+视觉 3.47B）、训练算力 `6ND = 5.79e22` FLOPs（1T tokens，H100 40% MFU ≈ 4.07 万 GPU·小时）、显存（4bit 4.8GB / bf16 19.3GB / AdamW 154GB）、KV cache（8 层 full-attn → 32 KiB/token，256K = 8 GiB；全 32 层则 32 GiB）。
 
@@ -165,7 +169,7 @@
 - [x] M2 已有 5 个知识点：0.2 预测下一个字 / 1.1 分词 / 1.2 BPE / 2.1 注意力 / 3.5 训练一步
 - [x] M3 1.3 词嵌入
 - [x] M4 Ch2 补齐：2.2 Block、2.3 采样、2.4 KV cache **已有**
-- [ ] M5 Ch3 补齐：3.1–3.7 已完成；3.8–3.9 待
+- [x] M5 Ch3 补齐：3.1–3.9 全部完成
 - [ ] M6 Ch4–Ch5（**Ch5 已完成** 5.1–5.8；Ch4 仅 4.3）
 - [ ] M7 4.4 上下文窗口边界（harness 的入口）
 - [ ] M8 Ch5 分层标签 + 5.4 显式命名 verify / feedback loop
