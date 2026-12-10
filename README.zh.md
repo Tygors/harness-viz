@@ -122,6 +122,7 @@ harness-viz/
       21-cross-entropy/      # 3.2 交叉熵损失
       22-backprop/           # 3.3 反向传播（micrograd）
       23-optimizers/         # 3.4 SGD → 动量 → Adam
+      24-scale/              # 3.7 params × tokens × FLOPs
       04-train-step/         # 3.5 训练一步 (dense)
       18-base-instruct/      # 3.6 预训练 → 微调 → 对齐
       09-prompt-template/    # 4.3 提示词与对话模板
@@ -149,7 +150,7 @@ npm run preview
 
 ```bash
 node scripts/audit-layout.mjs
-# 24 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 25 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
 # 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
 # 结果写到 /tmp/hv-audit/report.json，异常状态附截图
 ```

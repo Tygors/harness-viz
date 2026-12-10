@@ -1,0 +1,61 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "source": {
+    "config": "https://huggingface.co/Qwen/Qwen3.5-9B/raw/main/config.json",
+    "metadata": "https://huggingface.co/api/models/Qwen/Qwen3.5-9B",
+    "fetched": "2026-12-11"
+  },
+  "arch": {
+    "hidden_size": 4096,
+    "intermediate_size": 12288,
+    "num_hidden_layers": 32,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 4,
+    "head_dim": 256,
+    "vocab_size": 248320,
+    "full_attention_layers": 8,
+    "linear_attention_layers": 24,
+    "max_position_embeddings": 262144,
+    "dtype": "bfloat16"
+  },
+  "params": {
+    "total": 9653104368,
+    "embedding": 1017118720,
+    "mlp": 4831838208,
+    "full_attention": 335544320,
+    "residual": 3468603120
+  },
+  "compute": {
+    "flops_per_token_train": 57918626208,
+    "train_tokens": 1000000000000.0,
+    "train_flops": 5.7918626208e+22,
+    "h100_peak_tflops": 989.0,
+    "mfu": 0.4,
+    "h100_hours": 40668.62305358948,
+    "gpus_512_hours": 79.43090440154195,
+    "chinchilla_tokens": 193062087360,
+    "chinchilla_flops": 11181890872740081530880
+  },
+  "memory": {
+    "infer_bf16_gb": 19.306208736,
+    "infer_4bit_gb": 4.826552184,
+    "train_adamw_gb": 154.449669888,
+    "bytes_per_param": {
+      "infer_bf16": 2,
+      "grad_bf16": 2,
+      "master_fp32": 4,
+      "adam_m": 4,
+      "adam_v": 4
+    }
+  },
+  "kv": {
+    "bytes_per_token": 32768,
+    "kib_per_token": 32.0,
+    "context": 262144,
+    "ctx_gib": 8.0,
+    "ctx_4k_gib": 0.125,
+    "ctx_32k_gib": 1.0,
+    "all_full_layers_bytes_per_token": 131072,
+    "all_full_layers_ctx_gib": 32.0
+  }
+}

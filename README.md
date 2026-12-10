@@ -122,6 +122,7 @@ harness-viz/
       21-cross-entropy/      # 3.2 cross-entropy loss
       22-backprop/           # 3.3 backpropagation (micrograd)
       23-optimizers/         # 3.4 SGD → momentum → Adam
+      24-scale/              # 3.7 params × tokens × FLOPs
       04-train-step/         # 3.5 one training step (dense)
       18-base-instruct/      # 3.6 pretrain → SFT → align
       09-prompt-template/    # 4.3 prompt & chat template
@@ -147,7 +148,7 @@ Layout audit (with preview running):
 
 ```bash
 node scripts/audit-layout.mjs
-# 24 lessons × EN/ZH × 1440/1366/1024/800 × every step
+# 25 lessons × EN/ZH × 1440/1366/1024/800 × every step
 # checks horizontal overflow, desktop page scroll, pane overlap, and text clipping
 # writes /tmp/hv-audit/report.json; failures include screenshots
 ```
