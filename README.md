@@ -49,7 +49,7 @@ The home page is a dark product console (chapter rail + live preview + ⌘K sear
 - **Left**: `@remotion/player` plays the lesson's composition; play/pause/frame-step/scrub.
 - **Right**: syntax highlighting + line numbers; current frame → highlighted line range (declared in `meta.ts`).
 - **Step navigation**: `‹ Prev / Next ›` (and ← → keys) jumps by semantic steps. Each step can be one core line or a short block. Going back `seekTo`s the stable frame and highlights that block.
-- **Bilingual routes**: `#/en` and `#/zh`; switching language keeps the current lesson and frame/step. Each Scene renders only the current language engine. The dual-engine lessons (2.1 and 3.6) switch Compare | EN | ZH from the top-right rail, and the code panel follows.
+- **Bilingual routes**: `#/en` and `#/zh`; switching language keeps the current lesson and frame/step. Each Scene renders only the current language engine. The dual-engine lessons (2.1, 3.1, 3.2 and 3.6) switch Compare | EN | ZH from the top-right rail, and the code panel follows.
 - **Key distinction**: the right side is the conceptual Python you would write, not this project's implementation. The animation is its visual counterpart.
 
 ## How it differs from other visualizations
@@ -119,6 +119,7 @@ harness-viz/
       07-logits-sampling/    # 2.3 logits → sampling
       08-kv-cache/           # 2.4 autoregressive + KV cache
       20-train-data/         # 3.1 training data x → y
+      21-cross-entropy/      # 3.2 cross-entropy loss
       04-train-step/         # 3.5 one training step (dense)
       18-base-instruct/      # 3.6 pretrain → SFT → align
       09-prompt-template/    # 4.3 prompt & chat template
@@ -144,7 +145,7 @@ Layout audit (with preview running):
 
 ```bash
 node scripts/audit-layout.mjs
-# 21 lessons × EN/ZH × 1440/1366/1024/800 × every step
+# 22 lessons × EN/ZH × 1440/1366/1024/800 × every step
 # checks horizontal overflow, desktop page scroll, pane overlap, and text clipping
 # writes /tmp/hv-audit/report.json; failures include screenshots
 ```

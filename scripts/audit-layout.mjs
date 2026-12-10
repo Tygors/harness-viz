@@ -34,6 +34,7 @@ const ATOMS = [
   'logits-sampling',
   'kv-cache',
   'train-data',
+  'cross-entropy',
   'train-step',
   'prompt-template',
   'tool-use',

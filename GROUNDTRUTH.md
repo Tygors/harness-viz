@@ -112,4 +112,5 @@ src/data/groundtruth/
 - **EN 1.3**：`similar` cos 值很小（字符级几何），替换 UI 时应保留“字符级、非词义”的说明。
 - **ZH**：用 `full_sft_768.pth` + 官方 chat template（`<|im_start|>user ... <|im_start|>assistant`，含空 `<think>`）。官方示例 `我最近经常感到头晕，可能是什么原因？` → `我` 19.13% / `最近` 10.55%；固定种子 `r=0.7627` 落在第二候选，抽中 `最近`（演示非 argmax）。贪心生成 12 token 仍会循环（`我需要回复新语气，我需要回复`），5 步微调 loss 4.90 → 3.38。
 - **ZH 抽样种子**：r 由 kernel 计算，保证落在第二候选区间；EN 固定 `r=0.78`。
+- **3.2 交叉熵**直接消费同一份 JSON：`nextToken.candidates[0].prob` 算 `-ln p`（EN 0.0002 / ZH 1.6539），`config.vocabSize` 算均匀基线 `ln V`（3.296 / 8.764），`training.losses` 画真实 batch loss 曲线（3.4258→0.0837 / 4.8969→3.3787）；数字均可由文件复算，不另跑 kernel。
 - 2.4 的 K/V 网格按序列长度渲染；EN 真值 prompt 是 19 个字符、ZH chat prompt 29 token，直接接入会需要分组/滚动，教学页暂用 5 token 示例。
