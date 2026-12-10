@@ -46,7 +46,7 @@
 | 3.1 | 训练数据：x 与右移一位的 y | ★ | **已有** |
 | 3.2 | 交叉熵损失 | ★ | **已有** |
 | 3.3 | 反向传播 / 梯度（micrograd） | ★ | **已有 · 真跑** |
-| 3.4 | 优化器 SGD → Adam | ★ | 待 |
+| 3.4 | 优化器 SGD → Adam | ★ | **已有 · 真跑** |
 | 3.5 | 训练一步（循环） | ★ | **已有** |
 | 3.6 | Base vs Instruct / Chat 模型 | ★ | **已有 · 真跑** |
 | 3.7 | 规模与算力（params×tokens×FLOPs） | ◇ | 待 |
@@ -58,6 +58,8 @@
 **3.2 已落地**：`F.cross_entropy` 真代码 + 手写 softmax/gather/−log 对照；EN/ZH 双引擎真值（nanoGPT `m` p=0.9998 / CE 0.0002；MiniMind `我` p=0.1913 / CE 1.6539），均匀基线 ln V、perplexity，以及真实 batch loss 曲线（3.43→0.08 / 4.90→3.38）。
 
 **3.3 已落地**：micrograd（commit `7bc720e`）`Value` / `__mul__` / `__add__` / `backward` 真代码逐行走读；计算图 `L=(a·b+c)·f` 前向 → 局部导数 → 反向链式累加 → 中心差分校验 + SGD 一步。真值：`a,b,c,f` grad `6,−4,−2,4`，差分一致，`L −8 → −11.6`。
+
+**3.4 已落地**：`torch.optim` 真代码 + 手写 SGD / momentum / Adam 更新逐行走读；左栏同一初始化（two-moons MLP 2-64-64-2）三条真实 eval loss 曲线 + 参数 `layers.0.weight[0,0]` 的真实状态。真值：SGD (`lr .1`) 90% @95、momentum (`μ .9, lr .05`) @50、Adam (`lr .01`) @45；Adam t=1 偏差修正后 `Δp≈−lr`。实践衔接 Unsloth 默认 `adamw_8bit`（4B/参数）。
 
 **3.6 已落地**：行为层用真实 Qwen3.5-9B-Base / Qwen3.5-9B（4bit）同一题对跑；base 强制写满 48 token 不停，chat 走模板答完停在 EOS。机制层用 Unsloth（Qwen 官方推荐的训练框架）的真实 SFT / DPO / 继续预训练代码逐行走读；4 步分屏。Qwen 原始 pretrain/trainer 未公开，预训练段明确标为 base + 继续预训练。
 
@@ -161,7 +163,7 @@
 - [x] M2 已有 5 个知识点：0.2 预测下一个字 / 1.1 分词 / 1.2 BPE / 2.1 注意力 / 3.5 训练一步
 - [x] M3 1.3 词嵌入
 - [x] M4 Ch2 补齐：2.2 Block、2.3 采样、2.4 KV cache **已有**
-- [ ] M5 Ch3 补齐：3.1 / 3.2 / 3.3 / 3.5 / 3.6 已完成；3.4、3.7–3.9 待
+- [ ] M5 Ch3 补齐：3.1–3.6 已完成；3.7–3.9 待
 - [ ] M6 Ch4–Ch5（**Ch5 已完成** 5.1–5.8；Ch4 仅 4.3）
 - [ ] M7 4.4 上下文窗口边界（harness 的入口）
 - [ ] M8 Ch5 分层标签 + 5.4 显式命名 verify / feedback loop

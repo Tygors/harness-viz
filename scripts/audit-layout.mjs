@@ -36,6 +36,7 @@ const ATOMS = [
   'train-data',
   'cross-entropy',
   'backprop',
+  'optimizers',
   'train-step',
   'prompt-template',
   'tool-use',

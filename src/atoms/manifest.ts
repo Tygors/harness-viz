@@ -20,6 +20,8 @@ import { def as crossEntropyDef } from './21-cross-entropy/meta';
 import { CrossEntropyScene } from './21-cross-entropy/Scene';
 import { def as backpropDef } from './22-backprop/meta';
 import { BackpropScene } from './22-backprop/Scene';
+import { def as optimizersDef } from './23-optimizers/meta';
+import { OptimizersScene } from './23-optimizers/Scene';
 import { def as trainStepDef } from './04-train-step/meta';
 import { TrainStepScene } from './04-train-step/Scene';
 import { def as promptTemplateDef } from './09-prompt-template/meta';
@@ -58,6 +60,7 @@ export const atoms: Atom[] = [
   { def: trainDataDef, Scene: TrainDataScene },
   { def: crossEntropyDef, Scene: CrossEntropyScene },
   { def: backpropDef, Scene: BackpropScene },
+  { def: optimizersDef, Scene: OptimizersScene },
   { def: trainStepDef, Scene: TrainStepScene },
   { def: promptTemplateDef, Scene: PromptTemplateScene },
   { def: toolUseDef, Scene: ToolUseScene },
