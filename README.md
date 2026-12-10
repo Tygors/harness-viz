@@ -49,7 +49,7 @@ The home page is a dark product console (chapter rail + live preview + ⌘K sear
 - **Left**: `@remotion/player` plays the lesson's composition; play/pause/frame-step/scrub.
 - **Right**: syntax highlighting + line numbers; current frame → highlighted line range (declared in `meta.ts`).
 - **Step navigation**: `‹ Prev / Next ›` (and ← → keys) jumps by semantic steps. Each step can be one core line or a short block. Going back `seekTo`s the stable frame and highlights that block.
-- **Bilingual routes**: `#/en` and `#/zh`; switching language keeps the current lesson and frame/step. Each Scene renders only the current language engine. The dual-engine lesson (2.1) can switch Compare | EN | ZH, and the code panel follows.
+- **Bilingual routes**: `#/en` and `#/zh`; switching language keeps the current lesson and frame/step. Each Scene renders only the current language engine. The dual-engine lessons (2.1 and 3.6) switch Compare | EN | ZH from the top-right rail, and the code panel follows.
 - **Key distinction**: the right side is the conceptual Python you would write, not this project's implementation. The animation is its visual counterpart.
 
 ## How it differs from other visualizations
@@ -64,6 +64,7 @@ The right-panel numbers are computed, not mocked:
 
 - **EN** — a from-scratch, char-level **nanoGPT** trained for this site.
 - **ZH** — **MiniMind-768** running its official chat template.
+- **3.6 base vs instruct** — behavior from a real **Qwen3.5-9B-Base / Qwen3.5-9B** pair (4bit); the code panel uses **Unsloth**, Qwen's officially recommended fine-tuning framework. Qwen's own pretraining/trainer code is not public, so the pretrain step is continued pretraining on the base checkpoint.
 
 Both feed the attention weights, next-token probabilities, sampling draws, and KV-cache counts you see. Exact recipes and pinned versions are in [GROUNDTRUTH.md](GROUNDTRUTH.md) and [DEPENDENCIES.md](DEPENDENCIES.md).
 

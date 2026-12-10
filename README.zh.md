@@ -49,7 +49,7 @@ npm run dev      # http://localhost:5173/harness-viz/
 - **左**：`@remotion/player` 播放该知识点的 composition；可播放/暂停/逐帧/拖帧。
 - **右**：语法高亮 + 行号；当前帧 → 对应代码行区间高亮（映射在 `meta.ts` 中声明）。
 - **步骤导航**：`‹ 上一步 / 下一步 ›`（+ 键盘 ← →）按**语义步骤**跳转；每步可以是一行核心代码，也可以是一小段。点上一步时，动画 `seekTo` 回该步骤的画面、右侧高亮该段。
-- **双语路由**：`#/en` 与 `#/zh`，切换语言保留当前知识点与帧/步骤；每个 Scene 只渲染当前语言引擎的示例。双引擎知识点（2.1）仍可切「对照 | EN | 中」，右侧代码同步。
+- **双语路由**：`#/en` 与 `#/zh`，切换语言保留当前知识点与帧/步骤；每个 Scene 只渲染当前语言引擎的示例。双引擎知识点（2.1 / 3.6）可从右上角切「对照 | EN | 中」，右侧代码同步。
 - **关键区分**：右侧是**"你会写的概念代码"（Python）**，不是本项目的实现代码。动画只是它的可视化对照物。
 
 ## 和同类可视化项目的区别
@@ -64,6 +64,7 @@ npm run dev      # http://localhost:5173/harness-viz/
 
 - **EN** —— 本站从零训练的 char-level **nanoGPT**。
 - **ZH** —— 跑官方 chat template 的 **MiniMind-768**。
+- **3.6 Base vs Instruct** —— 行为对比用 **Qwen3.5-9B-Base / Qwen3.5-9B（4bit）** 真跑；右栏代码用 **Unsloth**（Qwen 官方推荐的训练框架）。Qwen 原始 pretrain/trainer 未公开，预训练段是 base 上的继续预训练。
 
 注意力权重、下一个 token 的概率、采样结果、KV cache 计数都来自这两次真实运行。配方与锁定版本见 [GROUNDTRUTH.md](GROUNDTRUTH.md) 与 [DEPENDENCIES.md](DEPENDENCIES.md)。
 
