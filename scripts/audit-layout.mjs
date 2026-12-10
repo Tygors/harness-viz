@@ -35,6 +35,7 @@ const ATOMS = [
   'kv-cache',
   'train-data',
   'cross-entropy',
+  'backprop',
   'train-step',
   'prompt-template',
   'tool-use',

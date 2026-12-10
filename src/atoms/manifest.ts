@@ -18,6 +18,8 @@ import { def as trainDataDef } from './20-train-data/meta';
 import { TrainDataScene } from './20-train-data/Scene';
 import { def as crossEntropyDef } from './21-cross-entropy/meta';
 import { CrossEntropyScene } from './21-cross-entropy/Scene';
+import { def as backpropDef } from './22-backprop/meta';
+import { BackpropScene } from './22-backprop/Scene';
 import { def as trainStepDef } from './04-train-step/meta';
 import { TrainStepScene } from './04-train-step/Scene';
 import { def as promptTemplateDef } from './09-prompt-template/meta';
@@ -55,6 +57,7 @@ export const atoms: Atom[] = [
   { def: kvCacheDef, Scene: KvCacheScene },
   { def: trainDataDef, Scene: TrainDataScene },
   { def: crossEntropyDef, Scene: CrossEntropyScene },
+  { def: backpropDef, Scene: BackpropScene },
   { def: trainStepDef, Scene: TrainStepScene },
   { def: promptTemplateDef, Scene: PromptTemplateScene },
   { def: toolUseDef, Scene: ToolUseScene },
