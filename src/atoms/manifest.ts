@@ -36,6 +36,8 @@ import { def as vibeCodingDef } from './17-vibe-coding/meta';
 import { VibeCodingScene } from './17-vibe-coding/Scene';
 import { def as baseInstructDef } from './18-base-instruct/meta';
 import { BaseInstructScene } from './18-base-instruct/Scene';
+import { def as reasoningDef } from './19-reasoning/meta';
+import { ReasoningScene } from './19-reasoning/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
@@ -58,6 +60,7 @@ export const atoms: Atom[] = [
   { def: subagentsDef, Scene: SubagentsScene },
   { def: vibeCodingDef, Scene: VibeCodingScene },
   { def: baseInstructDef, Scene: BaseInstructScene },
+  { def: reasoningDef, Scene: ReasoningScene },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));

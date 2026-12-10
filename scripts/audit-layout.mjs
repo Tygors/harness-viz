@@ -44,6 +44,7 @@ const ATOMS = [
   'subagents',
   'vibe-coding',
   'base-instruct',
+  'reasoning',
 ];
 const LOCALES = ['en', 'zh'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

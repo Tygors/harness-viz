@@ -1,0 +1,114 @@
+{
+  "slug": "reasoning",
+  "generatedAt": "2026-12-10T05:30:20.336663+00:00",
+  "device": "cuda",
+  "note": "Real Qwen3.5-9B (4bit) runs: thinking off vs on, same prompt, greedy decode. Budgets are real max_new_tokens caps; a budget cut mid-<think> yields no answer.",
+  "model": "Qwen/Qwen3.5-9B",
+  "params": 5494551040,
+  "cases": [
+    {
+      "id": "math-en",
+      "lang": "en",
+      "question": "Compute 6384 × 27 + 4968 ÷ 8. Reply with just the number.",
+      "gold": "172989",
+      "direct": {
+        "answer": "17544",
+        "tokens": 8,
+        "answer_tokens": 5,
+        "seconds": 3.08,
+        "correct": false
+      },
+      "thinking": {
+        "think": "Thinking for this problem:\n1.  **Analyze the expression:** $6384 \\times 27 + 4968 \\div 8$\n2.  **Order of operations:** Multiplication and division are performed before addition.\n    *   First, calculate $6384 \\times 27$.\n    *   Second, calculate $4968 \\div 8$.\n    *   Finally, add the two results.\n\n3.  **Step 1: Calculate $6384 \\times 27$**\n    *   $6384 \\times 20 = 127680$\n    *   $6384 \\times 7 = 44688$\n    *   $127680 + 44688 = 172368$\n    *   Alternatively:\n        *   $6384 \\times 27$\n        *   $6384 \\times 3 = 19152$\n        *   $19152 \\times 9 = 172368$\n    *   Let's double check:\n        *   $6000 \\times 27 = 162000$\n        *   $300 \\times 27 = 8100$\n        *   $80 \\times 27 = 2160$\n        *   $4 \\times 27 = 108$\n        *   $162000 + 8100 + 2160 + 108 = 170100 + 2160 + 108 = 172260 + 108 = 172368$. Correct.\n\n4.  **Step 2: Calculate $4968 \\div 8$**\n    *   $4968 / 8$\n    *   $4800 / 8 = 600$\n    *   $168 / 8 = 21$\n    *   $600 + 21 = 621$\n    *   Check: $621 \\times 8 = 4968$.\n        *   $600 \\times 8 = 4800$\n        *   $20 \\times 8 = 160$\n        *   $1 \\times 8 = 8$\n        *   $4800 + 160 + 8 = 4968$. Correct.\n\n5.  **Step 3: Add the results**\n    *   $172368 + 621$\n    *   $172368 + 600 = 172968$\n    *   $172968 + 21 = 172989$\n\n6.  **Final check:**\n    *   $6384 \\times 27 = 172368$\n    *   $4968 \\div 8 = 621$\n    *   $172368 + 621 = 172989$\n\n7.  **Format the output:** Just the number.\n\n    Result: 172989",
+        "answer": "172989",
+        "tokens": 790,
+        "think_tokens": 778,
+        "answer_tokens": 6,
+        "seconds": 92.93,
+        "correct": true,
+        "truncated": false
+      },
+      "budgets": [
+        {
+          "max_new": 96,
+          "tokens": 96,
+          "think_tokens": 96,
+          "answer": "",
+          "truncated": true,
+          "has_answer": false,
+          "seconds": 11.32
+        },
+        {
+          "max_new": 512,
+          "tokens": 512,
+          "think_tokens": 512,
+          "answer": "",
+          "truncated": true,
+          "has_answer": false,
+          "seconds": 59.81
+        },
+        {
+          "max_new": 1024,
+          "tokens": 790,
+          "think_tokens": 778,
+          "answer": "172989",
+          "truncated": false,
+          "has_answer": true,
+          "seconds": 92.49
+        }
+      ]
+    },
+    {
+      "id": "math-mixed",
+      "lang": "zh",
+      "question": "计算 6384 × 27 + 4968 ÷ 8 的值。只回答数字。",
+      "gold": "172989",
+      "direct": {
+        "answer": "17556",
+        "tokens": 8,
+        "answer_tokens": 5,
+        "seconds": 1.04,
+        "correct": false
+      },
+      "thinking": {
+        "think": "Thinking Process:\n\n1.  **Analyze the Request:** The user wants to calculate the value of the expression $6384 \\times 27 + 4968 \\div 8$. The constraint is to answer *only* with the number.\n\n2.  **Break Down the Expression:**\n    *   Part 1: $6384 \\times 27$\n    *   Part 2: $4968 \\div 8$\n    *   Operation: Add Part 1 and Part 2.\n\n3.  **Calculate Part 1 ($6384 \\times 27$):**\n    *   $6384 \\times 20 = 127680$\n    *   $6384 \\times 7 = 44688$\n    *   $127680 + 44688 = 172368$\n    *   *Alternative calculation:*\n        *   $6384 \\times 27$\n        *   $6384 \\times (30 - 3)$\n        *   $6384 \\times 30 = 191520$\n        *   $6384 \\times 3 = 19152$\n        *   $191520 - 19152 = 172368$\n    *   Result 1: $172368$\n\n4.  **Calculate Part 2 ($4968 \\div 8$):**\n    *   $4968 / 8$\n    *   $4800 / 8 = 600$\n    *   $168 / 8 = 21$\n    *   $600 + 21 = 621$\n    *   *Check:* $621 \\times 8 = 4968$. Correct.\n    *   Result 2: $621$\n\n5.  **Calculate Final Sum:**\n    *   $172368 + 621$\n    *   $172368 + 600 = 172968$\n    *   $172968 + 21 = 172989$\n\n6.  **Verify Calculation:**\n    *   $6384 \\times 27 = 172368$\n    *   $4968 \\div 8 = 621$\n    *   $172368 + 621 = 172989$\n\n7.  **Format Output:** The user requested \"只回答数字\" (Answer only with the number).\n\n8.  **Final Output:** 172989",
+        "answer": "172989",
+        "tokens": 660,
+        "think_tokens": 648,
+        "answer_tokens": 6,
+        "seconds": 76.63,
+        "correct": true,
+        "truncated": false
+      },
+      "budgets": [
+        {
+          "max_new": 96,
+          "tokens": 96,
+          "think_tokens": 96,
+          "answer": "",
+          "truncated": true,
+          "has_answer": false,
+          "seconds": 11.38
+        },
+        {
+          "max_new": 512,
+          "tokens": 512,
+          "think_tokens": 511,
+          "answer": "",
+          "truncated": true,
+          "has_answer": false,
+          "seconds": 59.84
+        },
+        {
+          "max_new": 1024,
+          "tokens": 660,
+          "think_tokens": 648,
+          "answer": "172989",
+          "truncated": false,
+          "has_answer": true,
+          "seconds": 77.24
+        }
+      ]
+    }
+  ]
+}

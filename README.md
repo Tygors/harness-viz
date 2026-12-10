@@ -82,7 +82,7 @@ Start from "how text becomes tokens" and draw all the way to "an agent completes
 | 6 | What else can it do? | reasoning, multimodal, diffusion |
 | 7 | How is it evaluated, and where next? | benchmarks, AGI, one summary map |
 
-Lessons are ordered by dependency, so the site doubles as a learning path. ★ lessons split animation and Python; ◇ lessons are single figures. Chapters 0–2 are essentially complete; 3–7 are still being filled in — live lessons are on the site, planned ones in [ROADMAP.md](ROADMAP.md).
+Lessons are ordered by dependency, so the site doubles as a learning path. ★ lessons split animation and Python; ◇ lessons are single figures. Chapters 0–2 and 5 are complete; 3, 4, 6 and 7 are still being filled in — live lessons are on the site, planned ones in [ROADMAP.md](ROADMAP.md).
 
 ## Tech stack
 
@@ -103,16 +103,19 @@ harness-viz/
     App.tsx
     atoms/
       manifest.ts            # lesson order
-      02-next-token/ ...     # 0.2 predict the next token
-      01-tokenization/ ...   # 1.1 tokens
-      01b-bpe/ ...           # 1.2 BPE merges
-      05-embedding/ ...      # 1.3 embeddings
-      03-attention/ ...      # 2.1 attention
+      02-next-token/         # 0.2 predict the next token
+      01-tokenization/       # 1.1 tokens
+      01b-bpe/               # 1.2 BPE merges
+      05-embedding/          # 1.3 embeddings
+      03-attention/          # 2.1 attention
       06-transformer-block/  # 2.2 transformer block
       07-logits-sampling/    # 2.3 logits → sampling
       08-kv-cache/           # 2.4 autoregressive + KV cache
-      04-train-step/ ...     # 3.5 one training step (dense)
+      04-train-step/         # 3.5 one training step (dense)
+      18-base-instruct/      # 3.6 pretrain → SFT → align
       09-prompt-template/    # 4.3 prompt & chat template
+      11-tool-use/ … 17-vibe-coding/  # 5.1–5.8 agent / harness chapter
+      19-reasoning/          # 6.1 reasoning models / thinking budget
     components/
       Stage.tsx              # 16:9 split: left Player + right CodePanel
       CodePanel.tsx          # highlights lines for the current frame
@@ -133,7 +136,7 @@ Layout audit (with preview running):
 
 ```bash
 node scripts/audit-layout.mjs
-# 19 lessons × EN/ZH × 1440/1366/1024/800 × every step
+# 20 lessons × EN/ZH × 1440/1366/1024/800 × every step
 # checks horizontal overflow, desktop page scroll, pane overlap, and text clipping
 # writes /tmp/hv-audit/report.json; failures include screenshots
 ```

@@ -12,7 +12,7 @@
 - 复用轮子：Remotion(+`@remotion/player`)、本机 `remotion-*` skills；训练侧 nanoGPT/micrograd/torch。
 - **编号 = 章.节**，定稿后不再改号。
 
-## 1. 从 0 的七章路线（依赖顺序）
+## 1. 从 0 的八章路线（依赖顺序）
 
 ### Ch0 · 模型到底在干什么？
 | 编号 | 知识点 | 形 | 状态 |
@@ -25,7 +25,7 @@
 |---|---|---|---|
 | 1.1 | 分词 Token | ★ | **已有** |
 | 1.2 | BPE 词表怎么学出来 | ★ | **已有** |
-| 1.3 | 词嵌入 Embedding | ★ | **本轮** |
+| 1.3 | 词嵌入 Embedding | ★ | **已有** |
 | 1.4 | 位置编码 | ◇ | 可选 |
 
 ### Ch2 · 一个 token 怎么算出下一个？
@@ -55,7 +55,7 @@
 | 4.1 | 开源 / 开放权重 / 本地部署 | ◇ | 待 |
 | 4.2 | API / API Key / 中转站 | ◇ | 待 |
 | 4.3 | 提示词 / 对话模板（system / user / assistant） | ★ | **已有** |
-| 4.4 | 上下文 / 窗口 / 缓存 | ★ | 待 |
+| 4.4 | 上下文窗口边界（截断 / 滑动 / 压缩 / 遗忘） | ★ | 待 |
 | 4.5 | 幻觉 / 知识截止 | ◇ | 待 |
 | 4.6 | 记忆 | ★ | 待 |
 | 4.7 | RAG / 知识库 / 向量数据库 | ★ | 待 |
@@ -73,27 +73,43 @@
 | 5.7 | 子代理 / 多智能体 / A2A / 上下文工程 | ★ | **已有** |
 | 5.8 | Vibe Coding | ◇ | **已有** |
 
+**Ch5 分层（视觉标签）**：机制（5.1 工具调用 / 5.2 工作流 vs Agent）→ 架构（5.3 ReAct / 5.4 **Harness**）→ 生态（5.5 MCP / 5.6 Skill / 5.7 子代理）→ 用法（5.8 Vibe Coding）。5.4 是架构层的终点，也是全站主线。
+
+**5.4 补充**：trace 要显式命名 **verify / feedback loop**，而不只是「调了工具」——工具执行后评估结果、把错误翻译成模型能懂的信号、失败后自纠错。现有真实 trace 已有素材（`0 passed, 5 failed` → 自纠错 → `5 passed`）。
+
 ### Ch6 · 它还能做什么？
 | 编号 | 知识点 | 形 | 状态 |
 |---|---|---|---|
-| 6.1 | 推理模型 / 思维链 / 思考强度 | ★ | 待 |
+| 6.1 | 推理模型 / 思维链 / 思考强度 | ★ | **已有 · 真跑** |
 | 6.2 | 多模态 / 语音识别 / 语音合成 | ◇ | 待 |
 | 6.3 | 扩散 / 文生图 / 图生视频 / 数字人 | ★ | 待 |
 
-**6.1 计划：普通 LLM vs 推理模型**
-- 同一 prompt 双车道：普通 LLM 直接输出答案；推理模型先写 CoT / think tokens，再给答案。
-- 对比 token 预算、延迟与准确率；加「思考强度 / 预算」旋钮，展示 test-time compute 的取舍。
-- 真值衔接：MiniMind chat template 已注入空 `<think>…</think>`；可做 `open_thinking` 开关，展示同一问题两种路径。
-- 视觉：双车道 token 流 + 预算条 + 成本/质量曲线；结论落到「推理模型不是魔法，是用更多 token 换更稳的答案」。
+**6.1 已落地：普通 LLM vs 推理模型（Qwen3.5-9B 真跑）**
+- 同一 prompt 双车道：thinking off 一次前向直接答；thinking on 先写完整 CoT（真实思考片段），再给答案。
+- 对比 token 数、延迟与正确率；真实预算 96 / 512 / 1024：前两档截断在思考中途、没有答案，1024 才答出。
+- 中文样例：直答 `17556`（错）vs thinking `172989`（对）；英文同题：直答 `17544`（错）vs thinking `778` think tok / `92.9s`（对）。
+- 结论：推理模型不是魔法，是把推理期算力花在「想」上；**`enable_thinking` 与 `max_new_tokens` 是 harness 可调的预算开关**。
 
 ### Ch7 · 怎么评价、走向哪？
 | 编号 | 知识点 | 形 | 状态 |
 |---|---|---|---|
-| 7.1 | 基准测试 / 跑分 / SOTA / 数据污染 | ★ | 待 |
-| 7.2 | AGI / ASI / 具身智能 / 世界模型 | ◇ | 待 |
-| 7.3 | 记新词的方法 | ◇ | 待 |
-| 7.4 | 总结：一张图串起来 | ◆ | 待 |
+| 7.1 | 基准测试 / 跑分 / SOTA / 数据污染 | ★ | 待（并入 7.4 小结） |
+| 7.2 | AGI / ASI / 具身智能 / 世界模型 | ◇ | 待（延伸阅读） |
+| 7.3 | 记新词的方法 | ◇ | 待（延伸阅读） |
+| 7.4 | 总结：一张图串起来 | ◆ | 待 · **全站收尾主页** |
 | 7.5 | 读 DeepSeek 更新日志 → Phase G 真实源码 | ◆ | 待 |
+
+**Ch7 收缩**：7.4 做成「一张图 + 评估视角」的收尾主页；7.1 作为其中一节（基准 / 污染 / agent trajectory eval），7.2 / 7.3 降级为延伸阅读。不拆成多课。
+
+## Phase G · 开源 harness 与模型资产（真实源码 / 真实文件）
+
+> 主线收尾后，用真实项目对照「同一套 harness 职责的不同实现」，以及模型仓库里那些常被忽略的配套文件。
+
+- **G.1 harness 横评**：LangChain / LangGraph、DeepSeek Harness、OpenAI Agents SDK、AutoGen / CrewAI 等。统一按五职责对比——context assembly / proposal / policy / execute / trace——再看抽象层级与泄漏点，不做功能清单。
+- **G.2 模型随附文件**：`config.json`、`generation_config.json`、`tokenizer.json`、`tokenizer_config.json`（`chat_template`）、`special_tokens_map.json`、权重 index。用 Qwen / DeepSeek 真实文件逐字段讲「默认值从哪来」。
+- **G.3 tokenizer + 模板真跑**：DeepSeek 模型太大，但 tokenizer 与 chat template 只有几 MB，CPU 可跑。同一段中英文本在 Qwen / DeepSeek / MiniMind 下的切分与模板渲染对比（真实 vocab、真实 token 数）。
+- **G.4 国模资产对比**：Qwen / DeepSeek / GLM / MiniMax 等，比较 tokenizer、上下文长度、chat template、开源协议与部署形态——不比跑分，比「模型配套资产」。
+- **G.5 安全边界**：提示注入、工具结果的信任边界、沙箱与权限（与 5.4 policy gate 呼应）。
 
 ## 2. 与来源大纲的映射（内容不丢）
 
@@ -131,8 +147,13 @@
 - [x] M0 文档（README / ROADMAP / HANDOFF）
 - [x] M1 脚手架 + 左右分屏 + 步骤走读 + Pages workflow
 - [x] M2 已有 5 个知识点：0.2 预测下一个字 / 1.1 分词 / 1.2 BPE / 2.1 注意力 / 3.5 训练一步
-- [ ] M3 1.3 词嵌入
+- [x] M3 1.3 词嵌入
 - [x] M4 Ch2 补齐：2.2 Block、2.3 采样、2.4 KV cache **已有**
 - [ ] M5 Ch3 补齐：3.1–3.4、3.6–3.9
 - [ ] M6 Ch4–Ch5（**Ch5 已完成** 5.1–5.8；Ch4 仅 4.3）
-- [ ] 之后 Ch6–Ch7；Phase G（真实开源 harness 源码可视化，含 DeepSeek Harness）
+- [ ] M7 4.4 上下文窗口边界（harness 的入口）
+- [ ] M8 Ch5 分层标签 + 5.4 显式命名 verify / feedback loop
+- [ ] M9 Ch7 收成一页（7.4 总结地图 + 评估视角）
+- [ ] M10 Ch6 其余（6.2 / 6.3 降级为延伸）
+- [ ] Phase G 开源 harness / 模型资产（G.1–G.5，真实文件真跑）
+- [ ] Backlog：持久化 / 断点续跑、agent trajectory eval、成本 / 延迟路由、提示注入与信任边界

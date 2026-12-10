@@ -82,7 +82,7 @@
 | 6 | 它还能做什么？ | 推理、多模态、扩散 |
 | 7 | 怎么评价、走向哪？ | 评测、AGI、一张总结图 |
 
-知识点按依赖排序，整站就是一条学习路径。★ 走「左动画 + 右 Python」分屏，◇ 走单屏示意图。Ch0–Ch2 基本齐全，Ch3–Ch7 仍在补——已上线的在站内，计划的见 [ROADMAP.md](ROADMAP.md)。
+知识点按依赖排序，整站就是一条学习路径。★ 走「左动画 + 右 Python」分屏，◇ 走单屏示意图。Ch0–Ch2 与 Ch5 已完成，Ch3、Ch4、Ch6、Ch7 仍在补——已上线的在站内，计划的见 [ROADMAP.md](ROADMAP.md)。
 
 ## 技术栈
 
@@ -103,14 +103,19 @@ harness-viz/
     App.tsx
     atoms/
       manifest.ts            # 知识点顺序
-      02-next-token/ ...     # 1.2 预测下一个字
-      03-attention/ ...      # 1.4 注意力
-      04-train-step/ ...     # 3.5 训练一步 (dense)
-      05-embedding/ ...      # 1.3 词嵌入
-      01-tokenization/
-        Scene.tsx            # 左侧动画（EN + 中文双栏）
-        meta.ts              # 标题 / Python 代码 / steps→行号映射
-      01b-bpe/ ...
+      02-next-token/         # 0.2 预测下一个字
+      01-tokenization/       # 1.1 分词
+      01b-bpe/               # 1.2 BPE 合并
+      05-embedding/          # 1.3 词嵌入
+      03-attention/          # 2.1 注意力
+      06-transformer-block/  # 2.2 Transformer Block
+      07-logits-sampling/    # 2.3 Logits → 采样
+      08-kv-cache/           # 2.4 自回归 + KV cache
+      04-train-step/         # 3.5 训练一步 (dense)
+      18-base-instruct/      # 3.6 预训练 → 微调 → 对齐
+      09-prompt-template/    # 4.3 提示词与对话模板
+      11-tool-use/ … 17-vibe-coding/  # 5.1–5.8 agent / harness 章
+      19-reasoning/          # 6.1 推理模型 / 思考预算
     components/
       Stage.tsx              # 16:9 分屏：左 Player + 右 CodePanel
       CodePanel.tsx          # 按当前帧高亮代码行
@@ -133,7 +138,7 @@ npm run preview
 
 ```bash
 node scripts/audit-layout.mjs
-# 19 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 20 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
 # 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
 # 结果写到 /tmp/hv-audit/report.json，异常状态附截图
 ```
