@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
-import { AGENT_RUN } from '../../data/agentRun';
+import { AGENT_LLM } from '../../data/agentLlm';
 import { tr } from '../../i18n/ui';
 import type { Locale } from '../../i18n/types';
 import type { SceneProps } from '../types';
@@ -128,7 +128,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
   const chips = [
     { key: 'user', label: 'user', value: tr(locale, '修好失败的测试', 'fix the failing test'), color: MUTED, show: 1 },
     { key: 'model', label: 'model', value: 'tool_use · run_tests', color: ACCENT, show: msg2In },
-    { key: 'tool', label: 'tool', value: AGENT_RUN.importError, color: WARM, show: resultIn },
+    { key: 'tool', label: 'tool', value: AGENT_LLM.firstError, color: WARM, show: resultIn },
     { key: 'next', label: 'model', value: tr(locale, '下一轮', 'next turn'), color: TEAL, show: msg4In },
   ];
 
@@ -240,7 +240,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
               whiteSpace: 'nowrap',
             }}
           >
-            {tr(locale, '3 个工具', '3 tools')}
+            {tr(locale, '3 个工具', '3 tools')} · {AGENT_LLM.short}
           </span>
         </div>
 
@@ -455,7 +455,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                   minWidth: 0,
                 }}
               >
-                <div style={{ color: WARM }}>{AGENT_RUN.importError.split(': ')[0]}</div>
+                <div style={{ color: WARM }}>{AGENT_LLM.firstError.split(': ')[0]}</div>
                 <div
                   style={{
                     color: INK,
@@ -464,7 +464,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                     textOverflow: 'ellipsis',
                   }}
                 >
-                  {AGENT_RUN.importError.split(': ').slice(1).join(': ')}
+                  {AGENT_LLM.firstError.split(': ').slice(1).join(': ')}
                 </div>
               </div>
             </div>

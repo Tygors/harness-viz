@@ -1,7 +1,7 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
-import { AGENT_RUN } from '../../data/agentRun';
+import { REACT_LLM, reactAction } from '../../data/reactLlm';
 import { tr } from '../../i18n/ui';
 import type { Locale } from '../../i18n/types';
 import type { SceneProps } from '../types';
@@ -83,54 +83,21 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
     'Fix the failing test in tests/test_auth.py',
   );
 
+  // 真实 Qwen3.5-9B（thinking）轨迹，压缩成 3 个 Thought/Action/Observation 循环 + Final：
+  // #1 读文件 → #2 首次改错 → #3 测试 0/5 失败 → #5 改对 → #6 5 passed → #7 Final
+  const R = REACT_LLM.rows;
+  const g = (n: number) => R.find((r) => r.n === n);
   const rows: Row[] = [
-    {
-      kind: 'thought',
-      label: 'Thought',
-      text: tr(locale, '先跑测试，看失败信息。', 'Run the tests first to see the failure.'),
-      color: ACCENT,
-      at: 98,
-    },
-    {
-      kind: 'action',
-      label: 'Action',
-      text: 'run_tests(path="tests/test_auth.py")',
-      color: WARM,
-      at: 116,
-    },
-    {
-      kind: 'observation',
-      label: 'Observation',
-      text: AGENT_RUN.importError,
-      color: TEAL,
-      at: 182,
-    },
-    {
-      kind: 'thought',
-      label: 'Thought',
-      text: tr(locale, '导入名不对，去看 auth.py。', 'The name is wrong; check auth.py.'),
-      color: ACCENT,
-      at: 200,
-    },
-    { kind: 'action', label: 'Action', text: 'read_file(path="auth.py")', color: WARM, at: 216 },
-    {
-      kind: 'observation',
-      label: 'Observation',
-      text: AGENT_RUN.buggyLine,
-      color: TEAL,
-      at: 236,
-    },
-    {
-      kind: 'final',
-      label: 'Final Answer',
-      text: tr(
-        locale,
-        '改成 parse_token_str 并返回元组 → 5 passed',
-        AGENT_RUN.final,
-      ),
-      color: INK,
-      at: 268,
-    },
+    { kind: 'thought', label: 'Thought', text: g(1)?.thought ?? '', color: ACCENT, at: 98 },
+    { kind: 'action', label: 'Action', text: reactAction(g(1)), color: WARM, at: 112 },
+    { kind: 'observation', label: 'Observation', text: g(1)?.observation ?? '', color: TEAL, at: 126 },
+    { kind: 'thought', label: 'Thought', text: g(2)?.thought ?? '', color: ACCENT, at: 150 },
+    { kind: 'action', label: 'Action', text: reactAction(g(2)), color: WARM, at: 164 },
+    { kind: 'observation', label: 'Observation', text: g(3)?.observation ?? '', color: TEAL, at: 178 },
+    { kind: 'thought', label: 'Thought', text: g(5)?.thought ?? '', color: ACCENT, at: 200 },
+    { kind: 'action', label: 'Action', text: reactAction(g(5)), color: WARM, at: 214 },
+    { kind: 'observation', label: 'Observation', text: g(6)?.observation ?? '', color: TEAL, at: 228 },
+    { kind: 'final', label: 'Final Answer', text: REACT_LLM.final, color: INK, at: 268 },
   ];
 
   const visible = rows.filter((r) => frame >= r.at - 4);
@@ -347,7 +314,7 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
                 flex: 'none',
               }}
             >
-              <span>scratchpad</span>
+              <span>scratchpad · {REACT_LLM.short}</span>
               <span style={{ whiteSpace: 'nowrap' }}>Thought · Action · Observation</span>
             </div>
 

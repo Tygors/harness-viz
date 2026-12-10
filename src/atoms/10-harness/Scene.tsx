@@ -1,7 +1,7 @@
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
-import { AGENT_RUN } from '../../data/agentRun';
+import { AGENT_LLM } from '../../data/agentLlm';
 import { tr } from '../../i18n/ui';
 import type { Locale } from '../../i18n/types';
 import type { SceneProps } from '../types';
@@ -194,10 +194,10 @@ export function HarnessScene({ locale = 'zh' }: SceneProps) {
   const finalIn = reveal(frame, 270, 18);
 
   const events = [
-    { at: 130, text: `run_tests → ${AGENT_RUN.importError.split(': ')[0]}`, color: WARM },
+    { at: 130, text: `run_tests → ${AGENT_LLM.firstError.split(': ')[0]}`, color: WARM },
     { at: 195, text: tr(locale, '策略：放行', 'policy: allow'), color: ACCENT },
-    { at: 250, text: `edit_file → ${AGENT_RUN.editResult.split(' (')[0].replace('auth.py ', '')}`, color: TEAL },
-    { at: 285, text: `tests: ${AGENT_RUN.passResult}`, color: TEAL },
+    { at: 250, text: `tests → ${AGENT_LLM.failed}`, color: WARM },
+    { at: 285, text: `fix → tests → ${AGENT_LLM.passed}`, color: TEAL },
   ];
 
   const caption =
@@ -520,7 +520,7 @@ export function HarnessScene({ locale = 'zh' }: SceneProps) {
               flex: 'none',
             }}
           >
-            trace
+            trace · {AGENT_LLM.short}
           </span>
           {events.map((event) => {
             const t = reveal(frame, event.at, 14);
