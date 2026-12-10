@@ -2,17 +2,23 @@
 
 [中文](README.zh.md) · **English**
 
-**From token to harness** — a visual explainer for the whole LLM → Agent path.
+**You use LLMs every day. Have you seen the loop that turns one into an agent?**
 
-> **Animation on the left, code on the right, line by line.** Interactive 16:9 walkthroughs that make the core mechanics of LLMs and agent harnesses something you can play, step through frame by frame, and read as a sequence.
+An agent fails a test, reads the error, fixes the code, and passes. This site walks that loop — and the model machinery underneath it — step by step, with the mechanism animating on the left and the matching Python highlighted on the right.
+
+![The harness loop: task → context → proposal → permission gate → execution → trace](docs/harness.en.gif)
 
 **Live demo →** https://tygors.github.io/harness-viz/ · Static · No backend · No API keys · English & Chinese
 
-![Animation on the left, code on the right, line-synced](docs/stage.en.png)
+```bash
+git clone https://github.com/tygors/harness-viz && cd harness-viz
+npm install
+npm run dev      # http://localhost:5173/harness-viz/
+```
 
 ## What this is
 
-A static teaching-visualization site that deploys to GitHub Pages. On one screen you see both:
+A static teaching-visualization site that deploys to GitHub Pages and walks the whole **LLM → Agent** path: from token to harness. On one screen you see both:
 
 - **Left**: how a mechanism moves (deterministic animation).
 - **Right**: the real Python code behind it; the current frame highlights the matching lines.
@@ -147,14 +153,17 @@ Refresh the README screenshots (preview running):
 node scripts/screenshots.mjs   # docs/*.{en,zh}.png
 ```
 
-## Export video / GIF (optional)
+## Regenerate the hero GIF
 
-The left animation is a Remotion composition, so it renders directly:
+The README hero is captured from the live 5.4 harness lesson (deterministic seek → frames → GIF):
 
 ```bash
-npx remotion render Tokenization out/tokenization.mp4
-ffmpeg -i out/tokenization.mp4 -vf "fps=15,scale=960:-1" out/tokenization.gif
+npm run build
+npm run preview -- --port 4173
+node scripts/hero-gif.mjs   # docs/harness.{en,zh}.gif
 ```
+
+`GIF_FPS`, `GIF_STEP`, and `GIF_WIDTH` override the defaults (8 fps, 4 source frames per capture, 960 px wide). Rendering straight from Remotion would need a `registerRoot` entry (`src/remotion/Root.tsx`), which is not wired up yet.
 
 ## Deployment
 

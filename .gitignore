@@ -13,3 +13,4 @@ scripts/kaggle.sh
 out
 *.mp4
 *.gif
+!docs/*.gif

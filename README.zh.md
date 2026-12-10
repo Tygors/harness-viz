@@ -2,17 +2,23 @@
 
 **中文** · [English](README.md)
 
-**从 token 到 harness** —— 一条 LLM → Agent 的整条可视化路线。
+**你每天都在用 LLM。你见过那个把它变成 agent 的循环吗？**
 
-> **左边动画，右边代码，逐行对齐。** 把 LLM 与 Agent Harness 的核心机制，做成可播放、可逐帧、可按语义步骤走读的 16:9 交互页。
+一个 agent 跑测试失败、读出错误、改代码、再跑通过。这个站点把这条循环——以及它脚下的模型机制——按步骤走读：左边动画在动，右边对应的 Python 逐行高亮。
+
+![harness 循环：任务 → 上下文 → 提案 → 权限门 → 执行 → trace](docs/harness.zh.gif)
 
 **[在线试玩 →](https://tygors.github.io/harness-viz/)** · 纯静态 · 无后端 · 无 API Key · 中英双语
 
-![左动画 + 右代码，逐行对齐](docs/stage.zh.png)
+```bash
+git clone https://github.com/tygors/harness-viz && cd harness-viz
+npm install
+npm run dev      # http://localhost:5173/harness-viz/
+```
 
 ## 这是什么
 
-一个纯静态、可部署到 GitHub Pages 的教学可视化站点。目标是让你在**同一个屏幕**里同时看到：
+**左边动画，右边代码，逐行对齐。** 一个纯静态、可部署到 GitHub Pages 的教学可视化站点，走完整条 **LLM → Agent** 路线：从 token 到 harness。目标是让你在**同一个屏幕**里同时看到：
 
 - **左半边**：一个机制是怎么"动"起来的（确定性动画）；
 - **右半边**：这个机制对应的**真实 Python 代码**，当前帧会高亮对应的那几行。
@@ -149,14 +155,17 @@ node scripts/audit-layout.mjs
 node scripts/screenshots.mjs   # docs/*.{en,zh}.png
 ```
 
-## 导出视频 / GIF（可选）
+## 重新生成首屏动图
 
-左侧动画本身就是 Remotion composition，可直接渲染：
+README 首屏动图从 5.4 harness 课实时截取（确定性 seek → 逐帧 → GIF）：
 
 ```bash
-npx remotion render Tokenization out/tokenization.mp4
-ffmpeg -i out/tokenization.mp4 -vf "fps=15,scale=960:-1" out/tokenization.gif
+npm run build
+npm run preview -- --port 4173
+node scripts/hero-gif.mjs   # docs/harness.{en,zh}.gif
 ```
+
+可用 `GIF_FPS` / `GIF_STEP` / `GIF_WIDTH` 覆盖默认值（8 fps、每 4 个源帧采一帧、960 px 宽）。若要直接从 Remotion 渲染，需要补 `registerRoot` 入口（`src/remotion/Root.tsx`），目前尚未接线。
 
 ## 部署
 
