@@ -44,7 +44,7 @@
 | 3.3 | 反向传播 / 梯度（micrograd） | ★ | 待 |
 | 3.4 | 优化器 SGD → Adam | ★ | 待 |
 | 3.5 | 训练一步（循环） | ★ | **已有** |
-| 3.6 | 预训练 vs SFT 微调 | ★ | 待 |
+| 3.6 | Base vs Instruct / Chat 模型 | ◇ | **已有** |
 | 3.7 | 规模与算力（params×tokens×FLOPs） | ◇ | 待 |
 | 3.8 | dense vs MoE | ★ | 待 |
 | 3.9 | 蒸馏 / 量化 | ★ | 待 |

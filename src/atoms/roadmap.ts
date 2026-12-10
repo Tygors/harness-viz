@@ -21,7 +21,7 @@ export const ROADMAP: RoadmapEntry[] = [
   { num: '3.3', title: t('反向传播 / 梯度', 'Backpropagation / gradients') },
   { num: '3.4', title: t('优化器 SGD → Adam', 'Optimizer SGD → Adam') },
   { num: '3.5', title: t('训练一步 (dense)', 'One training step (dense)') },
-  { num: '3.6', title: t('预训练 vs SFT', 'Pretraining vs SFT') },
+  { num: '3.6', title: t('Base vs Instruct / Chat', 'Base vs instruct / chat') },
   { num: '3.7', title: t('规模与算力', 'Scale and compute') },
   { num: '3.8', title: t('dense vs MoE', 'Dense vs MoE') },
   { num: '3.9', title: t('蒸馏 / 量化', 'Distillation / quantization') },
