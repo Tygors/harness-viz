@@ -75,11 +75,13 @@
 | 4.1 | 开源 / 开放权重 / 本地部署 | ◇ | 待 |
 | 4.2 | API / API Key / 中转站 | ◇ | 待 |
 | 4.3 | 提示词 / 对话模板（system / user / assistant） | ★ | **已有** |
-| 4.4 | 上下文窗口边界（截断 / 滑动 / 压缩 / 遗忘） | ★ | 待 |
+| 4.4 | 上下文窗口边界（截断 / 滑动 / 压缩 / 遗忘） | ★ | **已有** |
 | 4.5 | 幻觉 / 知识截止 | ◇ | 待 |
 | 4.6 | 记忆 | ★ | 待 |
 | 4.7 | RAG / 知识库 / 向量数据库 | ★ | 待 |
 | 4.8 | 微调 / LoRA | ★ | 待 |
+
+**4.4 已落地**：用真实 **Qwen3.5-9B tokenizer** 数一段确定性的双语代理会话：窗口 262,144 token；固定开销 system 72 + tools 315 + memory 194 + question 22，回答预留 8,192；每轮工具日志约 2.0K token，append-only 到第 127 轮溢出，220 轮时 449,867 token（1.72×）。三种越界处理按真实 token 计：硬截断保留 126 轮、第 3 轮事实丢失；+74 token 摘要保住事实；检索保留 13 轮 / 34,981 token（13.3%），needle 排名第 1。KV 账单 32 KiB/token：256K=8 GiB，检索降到 1.07 GiB。真值 `src/data/context-window.json`（kernel `tygors/harness-viz-context-window`）。
 
 ### Ch5 · 怎么让它替你干活？（agent / harness）
 | 编号 | 知识点 | 形 | 状态 |
@@ -171,7 +173,7 @@
 - [x] M4 Ch2 补齐：2.2 Block、2.3 采样、2.4 KV cache **已有**
 - [x] M5 Ch3 补齐：3.1–3.9 全部完成
 - [ ] M6 Ch4–Ch5（**Ch5 已完成** 5.1–5.8；Ch4 仅 4.3）
-- [ ] M7 4.4 上下文窗口边界（harness 的入口）
+- [x] M7 4.4 上下文窗口边界（harness 的入口）
 - [ ] M8 Ch5 分层标签 + 5.4 显式命名 verify / feedback loop
 - [ ] M9 Ch7 收成一页（7.4 总结地图 + 评估视角）
 - [ ] M10 Ch6 其余（6.2 / 6.3 降级为延伸）

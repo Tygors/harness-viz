@@ -32,6 +32,8 @@ import { def as trainStepDef } from './04-train-step/meta';
 import { TrainStepScene } from './04-train-step/Scene';
 import { def as promptTemplateDef } from './09-prompt-template/meta';
 import { PromptTemplateScene } from './09-prompt-template/Scene';
+import { def as contextWindowDef } from './27-context-window/meta';
+import { ContextWindowScene } from './27-context-window/Scene';
 import { def as toolUseDef } from './11-tool-use/meta';
 import { ToolUseScene } from './11-tool-use/Scene';
 import { def as reactDef } from './12-react/meta';
@@ -72,6 +74,7 @@ export const atoms: Atom[] = [
   { def: distillQuantDef, Scene: DistillQuantScene },
   { def: trainStepDef, Scene: TrainStepScene },
   { def: promptTemplateDef, Scene: PromptTemplateScene },
+  { def: contextWindowDef, Scene: ContextWindowScene },
   { def: toolUseDef, Scene: ToolUseScene },
   { def: reactDef, Scene: ReactScene },
   { def: harnessDef, Scene: HarnessScene },

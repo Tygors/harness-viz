@@ -42,6 +42,7 @@ const ATOMS = [
   'distill-quant',
   'train-step',
   'prompt-template',
+  'context-window',
   'tool-use',
   'react',
   'harness',

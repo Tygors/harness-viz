@@ -28,7 +28,7 @@ export const ROADMAP: RoadmapEntry[] = [
   { num: '4.1', title: t('开源 / 本地部署', 'Open weights / local') },
   { num: '4.2', title: t('API / API Key', 'API / API keys') },
   { num: '4.3', title: t('提示词 / 对话模板', 'Prompts / chat templates') },
-  { num: '4.4', title: t('上下文 / 窗口 / 缓存', 'Context / window / cache') },
+  { num: '4.4', title: t('上下文窗口边界', 'Context window limits') },
   { num: '4.5', title: t('幻觉 / 知识截止', 'Hallucination / cutoff') },
   { num: '4.6', title: t('记忆', 'Memory') },
   { num: '4.7', title: t('RAG / 向量数据库', 'RAG / vector DB') },
@@ -52,4 +52,4 @@ export const ROADMAP: RoadmapEntry[] = [
 ];
 
 /** 当前主线的下一步（用于高亮）。 */
-export const NEXT_NUM = '4.1';
+export const NEXT_NUM = '4.5';
