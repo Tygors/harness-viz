@@ -17,7 +17,7 @@ export const def: AtomDef = {
     zh: {
       title: '总结 · 一张图串起 LLM 与 harness',
       subtitle:
-        '把前 36 个知识点收成一张图：左边是一个 token 怎么被算出来，中间是权重怎么学会、怎么服务、怎么被 harness 驱动，右边是它还能做什么、该怎么信。每一个节点都对应一课，节点上的数字都来自那一课的真跑——从 99.98% 的下一个字概率，到 9.65B 参数、262K 上下文、0 → 5 passed，再到 7/12 ± CI。',
+        '把整条主线收成一张图：左边是一个 token 怎么被算出来，中间是权重怎么学会、怎么服务、怎么被 harness 驱动，右边是它还能做什么、该怎么信。每一个节点都对应一课，节点上的数字都来自那一课的真跑——从 99.98% 的下一个字概率，到 9.65B 参数、262K 上下文、0 → 5 passed，再到 7/12 ± CI。',
       tags: ['全站总图', '模型栈', 'harness', '真值索引'],
       refs: [
         { label: 'harness-viz · ROADMAP', href: 'https://github.com/Tygors/harness-viz/blob/main/ROADMAP.md' },
@@ -34,7 +34,7 @@ export const def: AtomDef = {
     en: {
       title: 'Summary · the whole stack on one map',
       subtitle:
-        'The first 36 lessons compressed into one map: on the left, how a single token is computed; in the middle, how the weights are learned, served, and driven by a harness; on the right, what the model can do and how much to trust the numbers. Every node is a lesson, and every number on it comes from that lesson’s real run — from a 99.98% next-token probability to 9.65B parameters, a 262K context, 0 → 5 passed, and a 7/12 ± CI.',
+        'The whole path compressed into one map: on the left, how a single token is computed; in the middle, how the weights are learned, served, and driven by a harness; on the right, what the model can do and how much to trust the numbers. Every node is a lesson, and every number on it comes from that lesson’s real run — from a 99.98% next-token probability to 9.65B parameters, a 262K context, 0 → 5 passed, and a 7/12 ± CI.',
       tags: ['the whole map', 'model stack', 'harness', 'truth index'],
       refs: [
         { label: 'harness-viz · ROADMAP', href: 'https://github.com/Tygors/harness-viz/blob/main/ROADMAP.md' },

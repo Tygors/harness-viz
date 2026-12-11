@@ -159,36 +159,48 @@
   "cells": {
     "all": [
       {
-        "code": "en_text = \"The cat sat on the mat\"   # nanoGPT · 字符级\nzh_text = \"大语言模型很强大\"          # MiniMind · 词/字级",
-        "output": "EN: 22 个字符 → 6 个词\nZH: 5 个 token"
+        "code": "en_text = \"The cat sat on the mat\"   # nanoGPT · char-level\nzh_text = \"大语言模型很强大\"          # MiniMind · token-level",
+        "output": "EN: 22 chars → 6 words\nZH: 5 tokens"
       },
       {
-        "code": "# 最后一层注意力，跨头平均\nen_w = gpt_en.attn(-1).mean(heads)[query]\nzh_w = mm_zh.attn(-1).mean(heads)[query]",
-        "output": "EN 最高词:    the 36% · on 36% · mat 23%\nZH 最高 token: 强大 22% · 模型 21% · 大 21%"
+        "code": "en_x = gpt_en.tok_emb(en_ids)   # (22, 128)\nzh_x = mm_zh.tok_emb(zh_ids)   # (5, 768)\nQ, K, V = x @ Wq, x @ Wk, x @ Wv",
+        "output": "Q/K/V → (22, 128) / (5, 768)"
       },
       {
-        "code": "en_out = en_w @ V_en   # 字符权重按词看\nzh_out = zh_w @ V_zh",
-        "output": "EN out → (128,) 向量\nZH out → (768,) 向量"
+        "code": "# last layer, averaged over heads\nen_w = gpt_en.attn(-1).mean(heads)[query]\nzh_w = mm_zh.attn(-1).mean(heads)[query]",
+        "output": "EN top words:    the 36% · on 36% · mat 23%\nZH top tokens: 强大 22% · 模型 21% · 大 21%"
+      },
+      {
+        "code": "en_out = en_w @ V_en   # char weights summed per word\nzh_out = zh_w @ V_zh",
+        "output": "EN out → (128,)\nZH out → (768,)"
       }
     ],
     "en": [
       {
-        "code": "text = \"The cat sat on the mat\"\nchars = list(text)   # 字符级 token\nids = [stoi[c] for c in chars]",
+        "code": "text = \"The cat sat on the mat\"\nchars = list(text)   # char-level tokens\nids = [stoi[c] for c in chars]",
         "output": "chars = T h e ␣ c a t ␣ s a t ␣ o n ␣ t h e ␣ m a t\nids   = [6, 14, 11, 1, 9, 7, 23, 1, 22, 7, 23, 1, 20, 19, 1, 23, 14, 11, 1, 18, 7, 23]"
       },
       {
-        "code": "logits, _, attn = gpt(ids, want_attn=True)\nw = attn[-1].mean(heads)[query]   # 最后一层跨头平均",
-        "output": "w('t' → 各字符) = T:0.00  h:0.00  e:0.00  ␣:0.00  c:0.00  a:0.00  t:0.00  ␣:0.00  s:0.01  a:0.01  t:0.00  ␣:0.03  o:0.24  n:0.04  ␣:0.07  t:0.11  h:0.23  e:0.00  ␣:0.02  m:0.21  a:0.02  t:0.00\n按词汇总       = The:0%  cat:0%  sat:5%  on:36%  the:36%  mat:23%"
+        "code": "X = embed(ids)                    # (T, d)\nQ, K, V = X @ Wq, X @ Wk, X @ Wv  # three projections",
+        "output": "X → (22, 128)\nQ, K, V → (22, 128)"
       },
       {
-        "code": "out = w @ V   # 按字符权重加权 V",
-        "output": "out[21] → (128,) 向量\n（query 是「mat」的末字符「t」）"
+        "code": "logits, _, attn = gpt(ids, want_attn=True)\nw = attn[-1].mean(heads)[query]   # last layer, head average",
+        "output": "w('t' → chars) = T:0.00  h:0.00  e:0.00  ␣:0.00  c:0.00  a:0.00  t:0.00  ␣:0.00  s:0.01  a:0.01  t:0.00  ␣:0.03  o:0.24  n:0.04  ␣:0.07  t:0.11  h:0.23  e:0.00  ␣:0.02  m:0.21  a:0.02  t:0.00\nper word        = The:0%  cat:0%  sat:5%  on:36%  the:36%  mat:23%"
+      },
+      {
+        "code": "out = w @ V   # weighted sum by character weights",
+        "output": "out[21] → (128,)\n(query is the final \"t\" of \"mat\")"
       }
     ],
     "zh": [
       {
         "code": "text = \"大语言模型很强大\"\nids = tok.encode(text)",
         "output": "tokens = ['大', '语言', '模型', '很', '强大']\nids = [565, 1282, 1135, 1574, 6128]"
+      },
+      {
+        "code": "X = model.tok_emb(ids)            # (T, d)\nQ, K, V = X @ Wq, X @ Wk, X @ Wv  # 三个线性投影",
+        "output": "X → (5, 768)\nQ, K, V → (5, 768)"
       },
       {
         "code": "model(ids)  # 前向\nattn = last_attn[:, query].mean(heads)  # 跨头平均",

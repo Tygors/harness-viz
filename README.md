@@ -89,7 +89,7 @@ Start from "how text becomes tokens" and draw all the way to "an agent completes
 | 6 | What else can it do? | reasoning, multimodal, diffusion |
 | 7 | How is it evaluated, and where next? | benchmarks, AGI, one summary map |
 
-Lessons are ordered by dependency, so the site doubles as a learning path. ★ lessons split animation and Python; ◇ lessons are single figures. Chapters 0–5 are complete; 6 and 7 are still being filled in — live lessons are on the site, planned ones in [ROADMAP.md](ROADMAP.md).
+Lessons are ordered by dependency, so the site doubles as a learning path. ★ lessons split animation and Python; ◇ lessons are single figures. Chapters 0–6 are complete; 7 has evaluation, the summary map, and the DeepSeek release-reading, with two optional reading lessons left — live lessons are on the site, planned ones in [ROADMAP.md](ROADMAP.md).
 
 ## Tech stack
 

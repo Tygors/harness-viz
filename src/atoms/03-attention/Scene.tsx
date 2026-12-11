@@ -56,6 +56,8 @@ type Example = {
   chips: string[];
   rows: Row[];
   chars?: string[];
+  dim: number;
+  seqLen: number;
   note: string;
 };
 
@@ -99,6 +101,8 @@ const buildExamples = (locale: Locale): Example[] => [
       isQuery: isInGroup(g, en.queryIndex),
     })),
     chars: en.tokens.map(prettyChar),
+    dim: 128,
+    seqLen: en.tokens.length,
     note: tr(
       locale,
       `「${en.queryToken ?? en.tokens[en.queryIndex]}」的注意力（${en.nLayer ?? 2} 层 · ${en.numHeads} 头 · 最后一层跨头平均）：从 0 训练的真实 nanoGPT。`,
@@ -126,6 +130,8 @@ const buildExamples = (locale: Locale): Example[] => [
       weight: zh.weights[i],
       isQuery: i === zh.queryIndex,
     })),
+    dim: 768,
+    seqLen: zh.tokens.length,
     note: tr(
       locale,
       `「${strip(zh.tokens[zh.queryIndex])}」的注意力（${zh.numHeads} 头 · 最后一层跨头平均）：新表示 = 按权重加权各 token 的 V。`,
@@ -138,6 +144,7 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 
 export function AttentionScene({ focus = 'all', locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
+  const qkvIn = clamp01((frame - 70) / 24);
   const barsIn = clamp01((frame - 150) / 20);
   const outIn = clamp01((frame - 232) / 24);
   const examples = buildExamples(locale);
@@ -295,6 +302,80 @@ export function AttentionScene({ focus = 'all', locale = 'zh' }: SceneProps) {
                   </div>
                 </div>
               )}
+
+              <div
+                style={{
+                  marginTop: 18,
+                  opacity: qkvIn,
+                  transform: `translateY(${(1 - qkvIn) * 6}px)`,
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 12,
+                    color: MUTED,
+                    letterSpacing: 1,
+                    marginBottom: 8,
+                  }}
+                >
+                  {tr(locale, '先变向量，再投影成 Q · K · V', 'Embed, then project into Q · K · V')}
+                </div>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  {['Q', 'K', 'V'].map((name) => (
+                    <div
+                      key={name}
+                      style={{
+                        flex: 1,
+                        minWidth: 0,
+                        borderRadius: 8,
+                        border: `1px solid ${LINE}`,
+                        background: '#0C1119',
+                        padding: '8px 10px',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
+                        <span style={{ fontFamily: mono, fontSize: 15, color: ex.color }}>
+                          {name}
+                        </span>
+                        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
+                          ({ex.seqLen}, {ex.dim})
+                        </span>
+                      </div>
+                      <div
+                        style={{
+                          display: 'grid',
+                          gridTemplateColumns: 'repeat(8, 1fr)',
+                          gap: 2,
+                          marginTop: 7,
+                        }}
+                      >
+                        {Array.from({ length: 8 }).map((_, i) => (
+                          <span
+                            key={i}
+                            style={{
+                              height: 5,
+                              borderRadius: 2,
+                              background: ex.color,
+                              opacity: 0.2 + ((i * 7 + name.charCodeAt(0)) % 8) / 12,
+                            }}
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div
+                  style={{
+                    fontFamily: mono,
+                    fontSize: 11,
+                    color: MUTED,
+                    marginTop: 7,
+                  }}
+                >
+                  X ({ex.seqLen}, {ex.dim}) @ Wq / Wk / Wv →{' '}
+                  {tr(locale, '三个投影', 'three projections')}
+                </div>
+              </div>
 
               <div
                 style={{

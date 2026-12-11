@@ -10,8 +10,9 @@ export const def: AtomDef = {
   defaultFocus: { en: 'en', zh: 'zh' },
   frames: [
     { from: 0, at: 0, lines: [1, 2] },
-    { from: 70, at: 120, lines: [5, 6] },
-    { from: 150, at: 210, lines: [7, 8, 9] },
+    { from: 70, at: 110, lines: [5, 6] },
+    { from: 150, at: 210, lines: [7, 8] },
+    { from: 232, at: 270, lines: [9] },
   ],
   text: {
     zh: {
@@ -35,13 +36,15 @@ for tokens in (tokens_en, tokens_zh):
     out = weights @ V                    # 按权重加权 V`,
       notes: [
         '两组 token（EN / 中文）',
-        '先变向量，再线性变换得 Q、K、V',
-        'Q·Kᵀ/√d 打分 → softmax 权重 → 加权 V',
+        '先变向量，再线性投影成 Q、K、V',
+        '前向取最后一层注意力：Q·Kᵀ/√d → softmax 权重',
+        '按权重加权 V，得到新表示',
       ],
       outputs: [
         'EN: The cat sat on (4 chars)\n中: 猫 坐 在 垫子 (4 tokens)',
         'Q/K/V: (4, 128) 或 (4, 768)',
-        'weights → (4, 4)；out → (4, d)',
+        'weights → (4, 4)',
+        'out → (4, d)',
       ],
       cellsByFocus: nb.cells,
     },
@@ -66,13 +69,15 @@ for tokens in (tokens_en, tokens_zh):
     out = weights @ V                    # weighted sum of V`,
       notes: [
         'Two token sets (EN / ZH)',
-        'Embed, then project to Q, K, V',
-        'Q·Kᵀ/√d → softmax weights → weighted V',
+        'Embed, then project into Q, K, V',
+        'Forward pass, last-layer weights: Q·Kᵀ/√d → softmax',
+        'Weighted sum of V → new representation',
       ],
       outputs: [
         'EN: The cat sat on (4 chars)\nZH: 猫 坐 在 垫子 (4 tokens)',
         'Q/K/V: (4, 128) or (4, 768)',
-        'weights → (4, 4); out → (4, d)',
+        'weights → (4, 4)',
+        'out → (4, d)',
       ],
       cellsByFocus: nb.cells,
     },

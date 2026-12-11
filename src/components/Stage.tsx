@@ -108,6 +108,14 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      // Let the timeline slider, inputs, and focusable controls own their keys.
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) {
+        return;
+      }
+      if (e.key === ' ' && target?.closest('button, a')) return;
+
       if (e.key === 'ArrowRight') {
         e.preventDefault();
         seekToStep(activeIndex + 1);
@@ -121,11 +129,28 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  });
+  }, [activeIndex, playing, steps]);
 
   const activeLines = steps[activeIndex]?.lines ?? [];
   const activeCells = meta.cellsByFocus?.[focus] ?? meta.cells;
   const isFigure = meta.layout === 'figure';
+  const hasCells = (activeCells?.length ?? 0) > 0;
+  const lineLabel = (() => {
+    if (!activeLines.length) return '—';
+    const ranges: string[] = [];
+    let start = activeLines[0];
+    let prev = start;
+    for (let i = 1; i <= activeLines.length; i++) {
+      const n = activeLines[i];
+      if (n === prev + 1) {
+        prev = n;
+        continue;
+      }
+      ranges.push(start === prev ? `${start}` : `${start}–${prev}`);
+      start = prev = n;
+    }
+    return `L${ranges.join(', ')}`;
+  })();
 
   return (
     <section className="stage-wrap">
@@ -203,7 +228,12 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
           <div className="code">
             <div className="code-head">
               <span className="code-file">{meta.slug}.py</span>
-              <span className="badge">Python</span>
+              <span className="code-meta">
+                <span className="badge code-loc">
+                  {hasCells ? `In [${activeIndex + 1}]` : lineLabel}
+                </span>
+                <span className="badge">Python</span>
+              </span>
             </div>
             <CodePanel
               code={meta.code}

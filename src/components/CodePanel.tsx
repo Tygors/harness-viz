@@ -1,7 +1,26 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { Highlight, themes } from 'prism-react-renderer';
 
 type Cell = { code: string; output: string };
+
+/**
+ * Keep the active line/cell inside the code panel without scrolling the page.
+ * `scrollIntoView` would also move the document on narrow screens.
+ */
+function useRevealInPanel(ref: RefObject<HTMLElement | null>, key: string) {
+  useEffect(() => {
+    const el = ref.current;
+    const scroller = el?.closest('.code-panel') as HTMLElement | null;
+    if (!el || !scroller) return;
+
+    const e = el.getBoundingClientRect();
+    const s = scroller.getBoundingClientRect();
+    if (e.top >= s.top && e.bottom <= s.bottom) return;
+
+    const top = scroller.scrollTop + (e.top - s.top) - (scroller.clientHeight - e.height) / 2;
+    scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }, [ref, key]);
+}
 
 function CodeBlock({
   code,
@@ -13,6 +32,10 @@ function CodeBlock({
   showLineNumbers?: boolean;
 }) {
   const active = new Set(activeLines);
+  const firstActive = activeLines.length ? Math.min(...activeLines) : -1;
+  const activeRef = useRef<HTMLDivElement>(null);
+  useRevealInPanel(activeRef, activeLines.join(','));
+
   return (
     <Highlight theme={themes.vsDark} code={code.trimEnd()} language="python">
       {({ tokens, getLineProps, getTokenProps }) => (
@@ -23,6 +46,7 @@ function CodeBlock({
             return (
               <div
                 key={n}
+                ref={n === firstActive ? activeRef : undefined}
                 {...lineProps}
                 className={`code-line${
                   active.has(n) ? ' is-active' : ''
@@ -51,9 +75,7 @@ function NotebookCells({
   activeIndex: number;
 }) {
   const activeRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    activeRef.current?.scrollIntoView({ block: 'nearest' });
-  }, [activeIndex]);
+  useRevealInPanel(activeRef, String(activeIndex));
 
   return (
     <div className="code-panel nb">

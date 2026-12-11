@@ -461,7 +461,7 @@ export function MapScene({ locale = 'zh' }: SceneProps) {
           </span>
         </div>
         <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          37 lessons · Ch0–7 · {tr(locale, '每个数字都可溯源', 'every number traceable')}
+          Ch0–7 · {tr(locale, '每个数字都可溯源', 'every number traceable')}
         </span>
       </div>
 
