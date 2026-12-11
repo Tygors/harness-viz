@@ -30,6 +30,7 @@ const ALL_ATOMS = [
   'tokenization',
   'bpe',
   'embedding',
+  'position',
   'attention',
   'transformer-block',
   'logits-sampling',

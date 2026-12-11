@@ -335,6 +335,7 @@ export function MapScene({ locale = 'zh' }: SceneProps) {
         { num: '0.2', label: tr(locale, '预测下一个字', 'next-token prediction'), stat: `m ${nextProb}%` },
         { num: '1.1–1.2', label: tr(locale, '分词 / BPE', 'tokens / BPE'), stat: '27 ↔ 248k' },
         { num: '1.3', label: tr(locale, '词嵌入', 'embeddings'), stat: '128d → 4096d' },
+        { num: '1.4', label: tr(locale, '位置编码 / RoPE', 'position / RoPE'), stat: '64/256 · 262K' },
         { num: '2.1', label: tr(locale, '注意力', 'attention'), stat: '16 heads · 4 KV' },
         { num: '2.2', label: tr(locale, 'Transformer Block', 'transformer block'), stat: '32 layers' },
         { num: '2.3', label: tr(locale, 'logits → 采样', 'logits → sample'), stat: 'T 0.5 / 1 / 2' },

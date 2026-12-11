@@ -5,6 +5,7 @@ import { def as nextTokenDef } from './02-next-token/meta';
 import { def as tokenizationDef } from './01-tokenization/meta';
 import { def as bpeDef } from './01b-bpe/meta';
 import { def as embeddingDef } from './05-embedding/meta';
+import { def as positionDef } from './01c-position/meta';
 import { def as attentionDef } from './03-attention/meta';
 import { def as blockDef } from './06-transformer-block/meta';
 import { def as samplingDef } from './07-logits-sampling/meta';
@@ -53,6 +54,7 @@ export const atoms: Atom[] = [
   { def: tokenizationDef, Scene: scene(() => import('./01-tokenization/Scene'), (m) => m.TokenizationScene) },
   { def: bpeDef, Scene: scene(() => import('./01b-bpe/Scene'), (m) => m.BpeScene) },
   { def: embeddingDef, Scene: scene(() => import('./05-embedding/Scene'), (m) => m.EmbeddingScene) },
+  { def: positionDef, Scene: scene(() => import('./01c-position/Scene'), (m) => m.PositionScene) },
   { def: attentionDef, Scene: scene(() => import('./03-attention/Scene'), (m) => m.AttentionScene) },
   { def: blockDef, Scene: scene(() => import('./06-transformer-block/Scene'), (m) => m.TransformerBlockScene) },
   { def: samplingDef, Scene: scene(() => import('./07-logits-sampling/Scene'), (m) => m.LogitsSamplingScene) },

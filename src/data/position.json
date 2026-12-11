@@ -1,0 +1,99 @@
+{
+  "schema": "harness-viz-position/v1",
+  "source": {
+    "qwen_config": "https://huggingface.co/Qwen/Qwen3.5-9B/raw/main/config.json",
+    "minimind_code": "https://github.com/jingyaogong/minimind/blob/master/model/model_minimind.py",
+    "nanogpt_config": "src/data/groundtruth/en.json",
+    "fetched": "2026-12-12"
+  },
+  "nanogpt": {
+    "engine": "nanoGPT char-level",
+    "block_size": 48,
+    "n_embd": 128,
+    "learned": true,
+    "max_positions": 48
+  },
+  "qwen": {
+    "model": "Qwen/Qwen3.5-9B",
+    "hidden_size": 4096,
+    "num_attention_heads": 16,
+    "num_key_value_heads": 4,
+    "head_dim": 256,
+    "rope_theta": 10000000,
+    "partial_rotary_factor": 0.25,
+    "rotary_dim": 64,
+    "inv_freq_pairs": 32,
+    "max_position_embeddings": 262144,
+    "full_attention_layers": 8,
+    "linear_attention_layers": 24,
+    "mrope_section": [11, 11, 10],
+    "mrope_interleaved": true,
+    "text_note": "text-only: the three M-RoPE axes use the same position, so it reduces to standard RoPE on the 64 rotary dims"
+  },
+  "minimind": {
+    "engine": "MiniMind-768",
+    "head_dim": 96,
+    "rope_theta": 1000000,
+    "max_position_embeddings": 32768,
+    "source": "model_minimind.py defaults"
+  },
+  "freqs": {
+    "pairs": [0, 8, 16, 24, 31],
+    "inv_freq": [1, 0.0177827941, 0.000316227766, 0.00000562341325, 1.6548171e-7],
+    "angle_at_1024": [1024, 18.2095812, 0.323817232, 0.00575837517, 0.000169453271],
+    "angle_at_max": [262144, 4661.65278, 82.8972115, 1.47414404, 0.0433800374],
+    "cos_at_max": [-0.996456727, 0.891241401, 0.347584576, 0.0965018714, 0.999059234],
+    "wraps_at_max": [41721.5134, 741.925082, 13.193501, 0.234617311, 0.00690414738]
+  },
+  "phasor": {
+    "positions": [0, 1, 2, 3, 4, 5, 6, 7],
+    "fast_pair": 0,
+    "slow_pair": 31,
+    "fast_angle": [0, 1, 2, 3, 4, 5, 6, 7],
+    "slow_angle": [
+      0,
+      1.6548171e-7,
+      3.3096342e-7,
+      4.9644513e-7,
+      6.6192684e-7,
+      8.2740855e-7,
+      9.9289026e-7,
+      0.000001158372
+    ],
+    "fast_cos": [
+      1,
+      0.540302306,
+      -0.416146837,
+      -0.989992497,
+      -0.653643621,
+      0.283662185,
+      0.960170287,
+      0.753902254
+    ],
+    "slow_cos": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "relative_curve": {
+    "distances": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+    "fast_cos": [
+      1,
+      0.540302306,
+      -0.416146837,
+      -0.989992497,
+      -0.653643621,
+      0.283662185,
+      0.960170287,
+      0.753902254,
+      -0.145500034
+    ],
+    "slow_cos": [1, 1, 1, 1, 1, 1, 1, 1, 1]
+  }
+}

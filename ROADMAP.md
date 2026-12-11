@@ -32,7 +32,9 @@
 | 1.1 | 分词 Token | ★ | **已有** |
 | 1.2 | BPE 词表怎么学出来 | ★ | **已有** |
 | 1.3 | 词嵌入 Embedding | ★ | **已有** |
-| 1.4 | 位置编码 | ◇ | 可选 |
+| 1.4 | 位置编码 · learned wpe vs RoPE | ★ | **已有 · 真跑配置** |
+
+**1.4 已落地（◇→★）**：左侧先用 3×3 分数矩阵证明注意力对顺序不敏感；再对照 nanoGPT 学习式 `wpe[48,128]` 与 **Qwen3.5-9B RoPE**。右侧真实 Qwen 配置：`head_dim 256`、`partial_rotary_factor 0.25` → 旋转 64 / 256 维、`rope_theta 1e7`、`max_position_embeddings 262,144`、`mrope_section [11,11,10]`（纯文本三轴同位置退化）；另标 MiniMind 96 维 / `1e6`。底部频率表由真实配置复算：最快一对在 262K 内绕 41,722 圈，最慢一对 `cos≈0.999`；Qwen3.5 的 RoPE 用在 8 层 full attention（另 24 层是线性注意力）。真值 `src/data/position.json`（HF config + MiniMind 代码默认，无需 kernel）。
 
 ### Ch2 · 一个 token 怎么算出下一个？
 | 编号 | 知识点 | 形 | 状态 |
