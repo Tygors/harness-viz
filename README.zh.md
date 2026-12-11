@@ -89,7 +89,7 @@ npm run dev      # http://localhost:5173/harness-viz/
 | 6 | 它还能做什么？ | 推理、多模态、扩散 |
 | 7 | 怎么评价、走向哪？ | 评测、AGI、一张总结图 |
 
-知识点按依赖排序，整站就是一条学习路径。★ 走「左动画 + 右 Python」分屏，◇ 走单屏示意图。Ch0–Ch2 与 Ch5 已完成，Ch3、Ch4、Ch6、Ch7 仍在补——已上线的在站内，计划的见 [ROADMAP.md](ROADMAP.md)。
+知识点按依赖排序，整站就是一条学习路径。★ 走「左动画 + 右 Python」分屏，◇ 走单屏示意图。Ch0–Ch5 已完成，Ch6、Ch7 仍在补——已上线的在站内，计划的见 [ROADMAP.md](ROADMAP.md)。
 
 ## 技术栈
 
@@ -152,7 +152,7 @@ npm run preview
 
 ```bash
 node scripts/audit-layout.mjs
-# 28 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 34 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
 # 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
 # 结果写到 /tmp/hv-audit/report.json，异常状态附截图
 ```

@@ -1,0 +1,291 @@
+{
+  "schema": "harness-viz-rag/v1",
+  "generatedAt": "2026-12-11T05:46:44.710604+00:00",
+  "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "dim": 384,
+  "tokenizer": "Qwen/Qwen3.5-9B",
+  "docs": [
+    {
+      "id": "ctx-window",
+      "title": "Context window",
+      "topic": "context",
+      "text": "Qwen3.5-9B has max_position_embeddings 262,144 tokens. A real agent session overflows this at turn 127 when each turn carries a tool log of about 2,000 tokens.",
+      "lang": "en"
+    },
+    {
+      "id": "kv-cache",
+      "title": "KV cache",
+      "topic": "kv",
+      "text": "Only 8 of the 32 Qwen3.5-9B layers are full attention, so each token costs 32 KiB of KV cache. A 256K context is 8 GiB; retrieval cuts the bill.",
+      "lang": "en"
+    },
+    {
+      "id": "quantization",
+      "title": "Quantization",
+      "topic": "quantization",
+      "text": "Full-model int4 group-64 PTQ raises Qwen3.5-0.8B-Base perplexity from 14.38 to 17.17; int8 stays at 14.38. Group scales are essential.",
+      "lang": "en"
+    },
+    {
+      "id": "moe",
+      "title": "Mixture of experts",
+      "topic": "moe",
+      "text": "Qwen3.5-35B-A3B stores 32.21B expert parameters but activates only top-8 of 256 experts per token, about 3.46B text tokens.",
+      "lang": "en"
+    },
+    {
+      "id": "lora",
+      "title": "LoRA",
+      "topic": "lora",
+      "text": "LoRA freezes the base weights and trains two low-rank matrices A and B, so the optimizer only updates a small fraction of parameters.",
+      "lang": "en"
+    },
+    {
+      "id": "harness",
+      "title": "Harness",
+      "topic": "harness",
+      "text": "A harness assembles context, asks the model for a proposal, checks policy, executes tools, and records a trace. It is the loop around the model.",
+      "lang": "en"
+    },
+    {
+      "id": "ctx-zh",
+      "title": "上下文窗口",
+      "topic": "context",
+      "text": "Qwen3.5-9B 的 max_position_embeddings 是 262,144 token。真实代理会话每轮工具日志约 2,000 token，到第 127 轮就会溢出。",
+      "lang": "zh"
+    },
+    {
+      "id": "quant-zh",
+      "title": "量化",
+      "topic": "quantization",
+      "text": "Qwen3.5-0.8B-Base 做整模型 int4 group-64 PTQ 后，困惑度从 14.38 升到 17.17；int8 仍是 14.38，分组 scale 是刚需。",
+      "lang": "zh"
+    },
+    {
+      "id": "memory-zh",
+      "title": "记忆",
+      "topic": "memory",
+      "text": "harness 记忆不是模型自己记住，而是把事实写进外部存储，下一轮按查询检索几条注入上下文，避免重放整段历史。",
+      "lang": "zh"
+    }
+  ],
+  "queries": [
+    {
+      "id": "en-context",
+      "lang": "en",
+      "query": "How many tokens can Qwen3.5-9B hold?",
+      "query_tokens": 14,
+      "top": [
+        {
+          "id": "ctx-zh",
+          "title": "上下文窗口",
+          "topic": "context",
+          "lang": "zh",
+          "score": 0.6943,
+          "text": "Qwen3.5-9B 的 max_position_embeddings 是 262,144 token。真实代理会话每轮工具日志约 2,000 token，到第 127 轮就会溢出。",
+          "tokens": 52
+        },
+        {
+          "id": "moe",
+          "title": "Mixture of experts",
+          "topic": "moe",
+          "lang": "en",
+          "score": 0.6774,
+          "text": "Qwen3.5-35B-A3B stores 32.21B expert parameters but activates only top-8 of 256 experts per token, about 3.46B text tokens.",
+          "tokens": 47
+        },
+        {
+          "id": "kv-cache",
+          "title": "KV cache",
+          "topic": "kv",
+          "lang": "en",
+          "score": 0.5637,
+          "text": "Only 8 of the 32 Qwen3.5-9B layers are full attention, so each token costs 32 KiB of KV cache. A 256K context is 8 GiB; retrieval cuts the bill.",
+          "tokens": 52
+        }
+      ],
+      "context_tokens": 151
+    },
+    {
+      "id": "en-quant",
+      "lang": "en",
+      "query": "What happens to perplexity after int4 quantization?",
+      "query_tokens": 11,
+      "top": [
+        {
+          "id": "quantization",
+          "title": "Quantization",
+          "topic": "quantization",
+          "lang": "en",
+          "score": 0.5609,
+          "text": "Full-model int4 group-64 PTQ raises Qwen3.5-0.8B-Base perplexity from 14.38 to 17.17; int8 stays at 14.38. Group scales are essential.",
+          "tokens": 56
+        },
+        {
+          "id": "kv-cache",
+          "title": "KV cache",
+          "topic": "kv",
+          "lang": "en",
+          "score": 0.3583,
+          "text": "Only 8 of the 32 Qwen3.5-9B layers are full attention, so each token costs 32 KiB of KV cache. A 256K context is 8 GiB; retrieval cuts the bill.",
+          "tokens": 52
+        },
+        {
+          "id": "moe",
+          "title": "Mixture of experts",
+          "topic": "moe",
+          "lang": "en",
+          "score": 0.322,
+          "text": "Qwen3.5-35B-A3B stores 32.21B expert parameters but activates only top-8 of 256 experts per token, about 3.46B text tokens.",
+          "tokens": 47
+        }
+      ],
+      "context_tokens": 155
+    },
+    {
+      "id": "en-harness",
+      "lang": "en",
+      "query": "What does a harness loop do around the model?",
+      "query_tokens": 10,
+      "top": [
+        {
+          "id": "harness",
+          "title": "Harness",
+          "topic": "harness",
+          "lang": "en",
+          "score": 0.7755,
+          "text": "A harness assembles context, asks the model for a proposal, checks policy, executes tools, and records a trace. It is the loop around the model.",
+          "tokens": 32
+        },
+        {
+          "id": "memory-zh",
+          "title": "记忆",
+          "topic": "memory",
+          "lang": "zh",
+          "score": 0.5118,
+          "text": "harness 记忆不是模型自己记住，而是把事实写进外部存储，下一轮按查询检索几条注入上下文，避免重放整段历史。",
+          "tokens": 33
+        },
+        {
+          "id": "lora",
+          "title": "LoRA",
+          "topic": "lora",
+          "lang": "en",
+          "score": 0.3572,
+          "text": "LoRA freezes the base weights and trains two low-rank matrices A and B, so the optimizer only updates a small fraction of parameters.",
+          "tokens": 28
+        }
+      ],
+      "context_tokens": 93
+    },
+    {
+      "id": "zh-context",
+      "lang": "zh",
+      "query": "Qwen3.5-9B 上下文最多能放多少 token？",
+      "query_tokens": 16,
+      "top": [
+        {
+          "id": "ctx-zh",
+          "title": "上下文窗口",
+          "topic": "context",
+          "lang": "zh",
+          "score": 0.7803,
+          "text": "Qwen3.5-9B 的 max_position_embeddings 是 262,144 token。真实代理会话每轮工具日志约 2,000 token，到第 127 轮就会溢出。",
+          "tokens": 52
+        },
+        {
+          "id": "moe",
+          "title": "Mixture of experts",
+          "topic": "moe",
+          "lang": "en",
+          "score": 0.727,
+          "text": "Qwen3.5-35B-A3B stores 32.21B expert parameters but activates only top-8 of 256 experts per token, about 3.46B text tokens.",
+          "tokens": 47
+        },
+        {
+          "id": "kv-cache",
+          "title": "KV cache",
+          "topic": "kv",
+          "lang": "en",
+          "score": 0.6404,
+          "text": "Only 8 of the 32 Qwen3.5-9B layers are full attention, so each token costs 32 KiB of KV cache. A 256K context is 8 GiB; retrieval cuts the bill.",
+          "tokens": 52
+        }
+      ],
+      "context_tokens": 151
+    },
+    {
+      "id": "zh-quant",
+      "lang": "zh",
+      "query": "量化到 int4 之后困惑度变成多少？",
+      "query_tokens": 11,
+      "top": [
+        {
+          "id": "quantization",
+          "title": "Quantization",
+          "topic": "quantization",
+          "lang": "en",
+          "score": 0.5689,
+          "text": "Full-model int4 group-64 PTQ raises Qwen3.5-0.8B-Base perplexity from 14.38 to 17.17; int8 stays at 14.38. Group scales are essential.",
+          "tokens": 56
+        },
+        {
+          "id": "moe",
+          "title": "Mixture of experts",
+          "topic": "moe",
+          "lang": "en",
+          "score": 0.4542,
+          "text": "Qwen3.5-35B-A3B stores 32.21B expert parameters but activates only top-8 of 256 experts per token, about 3.46B text tokens.",
+          "tokens": 47
+        },
+        {
+          "id": "kv-cache",
+          "title": "KV cache",
+          "topic": "kv",
+          "lang": "en",
+          "score": 0.4298,
+          "text": "Only 8 of the 32 Qwen3.5-9B layers are full attention, so each token costs 32 KiB of KV cache. A 256K context is 8 GiB; retrieval cuts the bill.",
+          "tokens": 52
+        }
+      ],
+      "context_tokens": 155
+    },
+    {
+      "id": "zh-memory",
+      "lang": "zh",
+      "query": "harness 的记忆是怎么工作的？",
+      "query_tokens": 7,
+      "top": [
+        {
+          "id": "memory-zh",
+          "title": "记忆",
+          "topic": "memory",
+          "lang": "zh",
+          "score": 0.707,
+          "text": "harness 记忆不是模型自己记住，而是把事实写进外部存储，下一轮按查询检索几条注入上下文，避免重放整段历史。",
+          "tokens": 33
+        },
+        {
+          "id": "harness",
+          "title": "Harness",
+          "topic": "harness",
+          "lang": "en",
+          "score": 0.558,
+          "text": "A harness assembles context, asks the model for a proposal, checks policy, executes tools, and records a trace. It is the loop around the model.",
+          "tokens": 32
+        },
+        {
+          "id": "kv-cache",
+          "title": "KV cache",
+          "topic": "kv",
+          "lang": "en",
+          "score": 0.3667,
+          "text": "Only 8 of the 32 Qwen3.5-9B layers are full attention, so each token costs 32 KiB of KV cache. A 256K context is 8 GiB; retrieval cuts the bill.",
+          "tokens": 52
+        }
+      ],
+      "context_tokens": 117
+    }
+  ],
+  "note": "Real multilingual embeddings and cosine scores on a small bilingual corpus; retrieved chunks are counted with the Qwen3.5-9B tokenizer. RAG retrieves evidence, it does not guarantee the model uses it."
+}

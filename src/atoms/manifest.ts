@@ -30,10 +30,22 @@ import { def as distillQuantDef } from './26-distill-quant/meta';
 import { DistillQuantScene } from './26-distill-quant/Scene';
 import { def as trainStepDef } from './04-train-step/meta';
 import { TrainStepScene } from './04-train-step/Scene';
+import { def as openWeightsDef } from './28-open-weights/meta';
+import { OpenWeightsScene } from './28-open-weights/Scene';
+import { def as apiDef } from './29-api/meta';
+import { ApiScene } from './29-api/Scene';
 import { def as promptTemplateDef } from './09-prompt-template/meta';
 import { PromptTemplateScene } from './09-prompt-template/Scene';
 import { def as contextWindowDef } from './27-context-window/meta';
 import { ContextWindowScene } from './27-context-window/Scene';
+import { def as hallucinationDef } from './30-hallucination/meta';
+import { HallucinationScene } from './30-hallucination/Scene';
+import { def as memoryDef } from './31-memory/meta';
+import { MemoryScene } from './31-memory/Scene';
+import { def as ragDef } from './32-rag/meta';
+import { RagScene } from './32-rag/Scene';
+import { def as loraDef } from './33-lora/meta';
+import { LoraScene } from './33-lora/Scene';
 import { def as toolUseDef } from './11-tool-use/meta';
 import { ToolUseScene } from './11-tool-use/Scene';
 import { def as reactDef } from './12-react/meta';
@@ -73,8 +85,14 @@ export const atoms: Atom[] = [
   { def: denseMoeDef, Scene: DenseMoeScene },
   { def: distillQuantDef, Scene: DistillQuantScene },
   { def: trainStepDef, Scene: TrainStepScene },
+  { def: openWeightsDef, Scene: OpenWeightsScene },
+  { def: apiDef, Scene: ApiScene },
   { def: promptTemplateDef, Scene: PromptTemplateScene },
   { def: contextWindowDef, Scene: ContextWindowScene },
+  { def: hallucinationDef, Scene: HallucinationScene },
+  { def: memoryDef, Scene: MemoryScene },
+  { def: ragDef, Scene: RagScene },
+  { def: loraDef, Scene: LoraScene },
   { def: toolUseDef, Scene: ToolUseScene },
   { def: reactDef, Scene: ReactScene },
   { def: harnessDef, Scene: HarnessScene },

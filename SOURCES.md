@@ -12,7 +12,12 @@
 | 1.3 词嵌入 | [llm-viz](https://github.com/bbycroft/llm-viz) · Transformer Explainer | MIT | 灵感 + 外链 |
 | 2.1 注意力 | [nanoGPT](https://github.com/karpathy/nanoGPT)（EN 引擎）· [BertViz](https://github.com/jessevig/bertviz) · Transformer Explainer | MIT / Apache-2.0 | EN 代码锚点（char-level 从 0 训）+ 灵感/外链；中文走 MiniMind |
 | 3.5 训练一步 | [nanoGPT](https://github.com/karpathy/nanoGPT) · [micrograd](https://github.com/karpathy/micrograd) · [PyTorch 教程](https://pytorch.org/tutorials/) | MIT / BSD | 代码锚点（PyTorch） |
+| 4.1 开放权重 | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) · [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) | Apache-2.0 | HF API 真实文件清单/体积；加载代码锚定 transformers |
+| 4.2 API | [OpenAI Chat Completions](https://platform.openai.com/docs/api-reference/chat) · [openai-python](https://github.com/openai/openai-python) | MIT / 文档 | 协议契约；响应文本复用 3.6 真跑 Qwen 输出 |
 | 4.4 上下文窗口 | [Qwen3.5-9B config](https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/config.json) · [Lost in the Middle](https://arxiv.org/abs/2307.03172) | Apache-2.0 / arXiv | 真值 config + 真实 tokenizer 计数；论文作机制外链 |
+| 4.5 幻觉/截止 | [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) | Apache-2.0 | 真跑 Qwen 探针 + output_scores 置信度 |
+| 4.7 RAG | [Sentence Transformers](https://www.sbert.net/) | Apache-2.0 | 真实多语 embedding + 余弦检索 |
+| 4.8 LoRA | [LoRA](https://arxiv.org/abs/2106.09685) · [PEFT](https://github.com/huggingface/peft) | Apache-2.0 | 真跑 Qwen3.5-0.8B LoRA，PEFT 代码锚点 |
 | 5.4 Harness | [harnesswalk](https://github.com/vynci/harnesswalk) · [Langfuse](https://github.com/langfuse/langfuse) · LangGraph Studio | Apache-2.0 / Other | 概念参考 / 外链（未拷代码） |
 
 > 框架：**主线 PyTorch**（nanoGPT / micrograd / transformers / TRL / PEFT）。TensorFlow Playground 仅作“训练可视化长什么样”的范式参考，**不引入 TensorFlow、也不教 TF 代码**。

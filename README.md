@@ -89,7 +89,7 @@ Start from "how text becomes tokens" and draw all the way to "an agent completes
 | 6 | What else can it do? | reasoning, multimodal, diffusion |
 | 7 | How is it evaluated, and where next? | benchmarks, AGI, one summary map |
 
-Lessons are ordered by dependency, so the site doubles as a learning path. ★ lessons split animation and Python; ◇ lessons are single figures. Chapters 0–2 and 5 are complete; 3, 4, 6 and 7 are still being filled in — live lessons are on the site, planned ones in [ROADMAP.md](ROADMAP.md).
+Lessons are ordered by dependency, so the site doubles as a learning path. ★ lessons split animation and Python; ◇ lessons are single figures. Chapters 0–5 are complete; 6 and 7 are still being filled in — live lessons are on the site, planned ones in [ROADMAP.md](ROADMAP.md).
 
 ## Tech stack
 
@@ -150,7 +150,7 @@ Layout audit (with preview running):
 
 ```bash
 node scripts/audit-layout.mjs
-# 28 lessons × EN/ZH × 1440/1366/1024/800 × every step
+# 34 lessons × EN/ZH × 1440/1366/1024/800 × every step
 # checks horizontal overflow, desktop page scroll, pane overlap, and text clipping
 # writes /tmp/hv-audit/report.json; failures include screenshots
 ```

@@ -1,0 +1,88 @@
+{
+  "schema": "harness-viz-api/v1",
+  "protocol": {
+    "name": "OpenAI Chat Completions",
+    "endpoint": "POST /v1/chat/completions",
+    "stream": "text/event-stream (SSE)",
+    "auth": "Authorization: Bearer $OPENAI_API_KEY",
+    "source": "OpenAI Python SDK 1.x; completion text from the real Qwen3.5-9B instruct run in 3.6"
+  },
+  "request": {
+    "model": "Qwen/Qwen3.5-9B",
+    "stream": true,
+    "temperature": 0.2,
+    "max_tokens": 256
+  },
+  "locales": {
+    "en": {
+      "question": "What is the capital of France?",
+      "answer": "The capital of France is **Paris**.\n\nIt is the country's most populous city and serves as its political, economic, and cultural center. Located in the north-central part of the country along the Seine River, Paris is famous for landmarks such as the Eiffel Tower, the Louvre Museum, and Notre-Dame Cathedral.",
+      "prompt_tokens": 19,
+      "completion_tokens": 69,
+      "total_tokens": 88,
+      "chunks": [
+        "The capital of France is **Paris**.",
+        "It is the country's most populous city and serves as its political, economic, and cultural center.",
+        "Located in the north-central part of the country along the Seine River, Paris is famous for landmarks such as the Eiffel Tower, the Louvre Museum, and Notre-Dame Cathedral."
+      ],
+      "seconds": 7.88
+    },
+    "zh": {
+      "question": "法国的首都是哪里？",
+      "answer": "法国的首都是**巴黎**（Paris）。\n\n巴黎不仅是法国的政治中心，也是其经济、文化和时尚之都。这座城市位于法国北部的巴黎盆地中央，塞纳河穿城而过，拥有埃菲尔铁塔、卢浮宫等世界闻名的地标建筑。",
+      "prompt_tokens": 18,
+      "completion_tokens": 59,
+      "total_tokens": 77,
+      "chunks": [
+        "法国的首都是**巴黎**（Paris）。",
+        "\n\n巴黎不仅是法国的政治中心，也是其经济、文化和时尚之都。",
+        "这座城市位于法国北部的巴黎盆地中央，塞纳河穿城而过，拥有埃菲尔铁塔、卢浮宫等世界闻名的地标建筑。"
+      ],
+      "seconds": 6.91
+    }
+  },
+  "errors": [
+    {
+      "status": 401,
+      "reason": "invalid key",
+      "body": {
+        "error": {
+          "message": "Incorrect API key provided",
+          "type": "invalid_request_error",
+          "code": "invalid_api_key"
+        }
+      }
+    },
+    {
+      "status": 429,
+      "reason": "rate limit",
+      "body": {
+        "error": {
+          "message": "Rate limit reached for requests",
+          "type": "requests",
+          "code": "rate_limit_exceeded"
+        }
+      }
+    },
+    {
+      "status": 500,
+      "reason": "server error",
+      "body": {
+        "error": {
+          "message": "The server had an error while processing your request",
+          "type": "server_error",
+          "code": "internal_error"
+        }
+      }
+    }
+  ],
+  "retry": {
+    "max_attempts": 4,
+    "base_ms": 500,
+    "factor": 2,
+    "jitter": "full"
+  },
+  "cost": {
+    "rule": "billed = prompt_tokens x input_price + completion_tokens x output_price"
+  }
+}

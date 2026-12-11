@@ -1,0 +1,153 @@
+{
+  "schema": "harness-viz-memory/v1",
+  "generatedAt": "2026-12-11T05:40:35.492633+00:00",
+  "model": "Qwen/Qwen3.5-9B",
+  "tokenizer": "Qwen/Qwen3.5-9B",
+  "note": "Real token counts from the Qwen3.5-9B tokenizer over a deterministic session. Memory is a harness store: extract facts, retrieve the relevant ones, inject them into the next session instead of replaying the whole transcript.",
+  "locales": {
+    "en": {
+      "facts": [
+        {
+          "id": "staging-db",
+          "text": "Staging database: db.staging.internal:5433, password rotated 2026-12-11.",
+          "needle": true,
+          "tokens": 28
+        },
+        {
+          "id": "user-role",
+          "text": "User is the on-call engineer for the payments service this week.",
+          "needle": false,
+          "tokens": 13
+        },
+        {
+          "id": "deadline",
+          "text": "The queue migration must ship before 2026-12-20.",
+          "needle": false,
+          "tokens": 18
+        },
+        {
+          "id": "test-cmd",
+          "text": "Run tests with `pytest -q`; the queue retry test is known flaky.",
+          "needle": false,
+          "tokens": 17
+        },
+        {
+          "id": "rollback",
+          "text": "Rollback command: `kubectl rollout undo deploy/api -n staging`.",
+          "needle": false,
+          "tokens": 14
+        },
+        {
+          "id": "language",
+          "text": "User prefers concise Chinese answers with commands first.",
+          "needle": false,
+          "tokens": 9
+        },
+        {
+          "id": "incident",
+          "text": "Last incident: cache stampede after a config push on 2026-11-28.",
+          "needle": false,
+          "tokens": 23
+        }
+      ],
+      "fact_total_tokens": 122,
+      "history_turns": 20,
+      "history_tokens": 19660,
+      "history_avg": 983.0,
+      "recent_turns": 4,
+      "recent_tokens": 3936,
+      "query": {
+        "text": "New session. What host and port should the worker use for the staging database?",
+        "tokens": 16
+      },
+      "retrieved": [
+        {
+          "id": "staging-db",
+          "score": 3,
+          "tokens": 28,
+          "text": "Staging database: db.staging.internal:5433, password rotated 2026-12-11."
+        },
+        {
+          "id": "rollback",
+          "score": 1,
+          "tokens": 14,
+          "text": "Rollback command: `kubectl rollout undo deploy/api -n staging`."
+        }
+      ],
+      "retrieved_tokens": 42,
+      "needle_in_top": true,
+      "without_memory_tokens": 19676,
+      "with_memory_tokens": 3994,
+      "saved_ratio": 0.7970115877210815
+    },
+    "zh": {
+      "facts": [
+        {
+          "id": "staging-db",
+          "text": "暂存数据库：db.staging.internal:5433，密码在 2026-12-11 轮换。",
+          "needle": true,
+          "tokens": 30
+        },
+        {
+          "id": "user-role",
+          "text": "用户本周是 payments 服务的值班工程师。",
+          "needle": false,
+          "tokens": 9
+        },
+        {
+          "id": "deadline",
+          "text": "队列迁移必须在 2026-12-20 前上线。",
+          "needle": false,
+          "tokens": 18
+        },
+        {
+          "id": "test-cmd",
+          "text": "测试命令 `pytest -q`；queue retry 是已知偶发失败。",
+          "needle": false,
+          "tokens": 17
+        },
+        {
+          "id": "rollback",
+          "text": "回滚命令：`kubectl rollout undo deploy/api -n staging`。",
+          "needle": false,
+          "tokens": 15
+        },
+        {
+          "id": "language",
+          "text": "用户偏好简洁中文回答，命令放最前面。",
+          "needle": false,
+          "tokens": 11
+        },
+        {
+          "id": "incident",
+          "text": "上次事故：2026-11-28，配置推送后缓存击穿。",
+          "needle": false,
+          "tokens": 20
+        }
+      ],
+      "fact_total_tokens": 120,
+      "history_turns": 20,
+      "history_tokens": 19640,
+      "history_avg": 982.0,
+      "recent_turns": 4,
+      "recent_tokens": 3932,
+      "query": {
+        "text": "新会话。worker 连接暂存数据库应该用哪个主机和端口？",
+        "tokens": 16
+      },
+      "retrieved": [
+        {
+          "id": "staging-db",
+          "score": 2,
+          "tokens": 30,
+          "text": "暂存数据库：db.staging.internal:5433，密码在 2026-12-11 轮换。"
+        }
+      ],
+      "retrieved_tokens": 30,
+      "needle_in_top": true,
+      "without_memory_tokens": 19656,
+      "with_memory_tokens": 3978,
+      "saved_ratio": 0.7976190476190477
+    }
+  }
+}
