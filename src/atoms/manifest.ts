@@ -1,126 +1,93 @@
+import { lazy, type FC } from 'react';
+
 import { def as aiMapDef } from './00-ai-map/meta';
-import { AiMapScene } from './00-ai-map/Scene';
 import { def as nextTokenDef } from './02-next-token/meta';
-import { NextTokenScene } from './02-next-token/Scene';
 import { def as tokenizationDef } from './01-tokenization/meta';
-import { TokenizationScene } from './01-tokenization/Scene';
 import { def as bpeDef } from './01b-bpe/meta';
-import { BpeScene } from './01b-bpe/Scene';
 import { def as embeddingDef } from './05-embedding/meta';
-import { EmbeddingScene } from './05-embedding/Scene';
 import { def as attentionDef } from './03-attention/meta';
-import { AttentionScene } from './03-attention/Scene';
 import { def as blockDef } from './06-transformer-block/meta';
-import { TransformerBlockScene } from './06-transformer-block/Scene';
 import { def as samplingDef } from './07-logits-sampling/meta';
-import { LogitsSamplingScene } from './07-logits-sampling/Scene';
 import { def as kvCacheDef } from './08-kv-cache/meta';
-import { KvCacheScene } from './08-kv-cache/Scene';
 import { def as trainDataDef } from './20-train-data/meta';
-import { TrainDataScene } from './20-train-data/Scene';
 import { def as crossEntropyDef } from './21-cross-entropy/meta';
-import { CrossEntropyScene } from './21-cross-entropy/Scene';
 import { def as backpropDef } from './22-backprop/meta';
-import { BackpropScene } from './22-backprop/Scene';
 import { def as optimizersDef } from './23-optimizers/meta';
-import { OptimizersScene } from './23-optimizers/Scene';
 import { def as scaleDef } from './24-scale/meta';
-import { ScaleScene } from './24-scale/Scene';
 import { def as denseMoeDef } from './25-dense-moe/meta';
-import { DenseMoeScene } from './25-dense-moe/Scene';
 import { def as distillQuantDef } from './26-distill-quant/meta';
-import { DistillQuantScene } from './26-distill-quant/Scene';
 import { def as trainStepDef } from './04-train-step/meta';
-import { TrainStepScene } from './04-train-step/Scene';
 import { def as openWeightsDef } from './28-open-weights/meta';
-import { OpenWeightsScene } from './28-open-weights/Scene';
 import { def as apiDef } from './29-api/meta';
-import { ApiScene } from './29-api/Scene';
 import { def as promptTemplateDef } from './09-prompt-template/meta';
-import { PromptTemplateScene } from './09-prompt-template/Scene';
 import { def as contextWindowDef } from './27-context-window/meta';
-import { ContextWindowScene } from './27-context-window/Scene';
 import { def as hallucinationDef } from './30-hallucination/meta';
-import { HallucinationScene } from './30-hallucination/Scene';
 import { def as memoryDef } from './31-memory/meta';
-import { MemoryScene } from './31-memory/Scene';
 import { def as ragDef } from './32-rag/meta';
-import { RagScene } from './32-rag/Scene';
 import { def as loraDef } from './33-lora/meta';
-import { LoraScene } from './33-lora/Scene';
 import { def as toolUseDef } from './11-tool-use/meta';
-import { ToolUseScene } from './11-tool-use/Scene';
 import { def as reactDef } from './12-react/meta';
-import { ReactScene } from './12-react/Scene';
 import { def as harnessDef } from './10-harness/meta';
-import { HarnessScene } from './10-harness/Scene';
 import { def as mcpDef } from './13-mcp/meta';
-import { McpScene } from './13-mcp/Scene';
 import { def as workflowAgentDef } from './14-workflow-vs-agent/meta';
-import { WorkflowVsAgentScene } from './14-workflow-vs-agent/Scene';
 import { def as skillsDef } from './15-skills/meta';
-import { SkillsScene } from './15-skills/Scene';
 import { def as subagentsDef } from './16-subagents/meta';
-import { SubagentsScene } from './16-subagents/Scene';
 import { def as vibeCodingDef } from './17-vibe-coding/meta';
-import { VibeCodingScene } from './17-vibe-coding/Scene';
 import { def as baseInstructDef } from './18-base-instruct/meta';
-import { BaseInstructScene } from './18-base-instruct/Scene';
 import { def as reasoningDef } from './19-reasoning/meta';
-import { ReasoningScene } from './19-reasoning/Scene';
 import { def as multimodalDef } from './34-multimodal/meta';
-import { MultimodalScene } from './34-multimodal/Scene';
 import { def as diffusionDef } from './35-diffusion/meta';
-import { DiffusionScene } from './35-diffusion/Scene';
 import { def as evalDef } from './36-eval/meta';
-import { EvalScene } from './36-eval/Scene';
 import { def as mapDef } from './37-map/meta';
-import { MapScene } from './37-map/Scene';
 import { def as deepseekDef } from './38-deepseek/meta';
-import { DeepSeekScene } from './38-deepseek/Scene';
-import type { Atom } from './types';
+import type { Atom, SceneProps } from './types';
+
+/** Load a scene only when its route/home preview actually mounts it. */
+function scene<T>(load: () => Promise<T>, pick: (m: T) => FC<SceneProps>): FC<SceneProps> {
+  return lazy(() => load().then((m) => ({ default: pick(m) }))) as unknown as FC<SceneProps>;
+}
 
 export const atoms: Atom[] = [
-  { def: aiMapDef, Scene: AiMapScene },
-  { def: nextTokenDef, Scene: NextTokenScene },
-  { def: tokenizationDef, Scene: TokenizationScene },
-  { def: bpeDef, Scene: BpeScene },
-  { def: embeddingDef, Scene: EmbeddingScene },
-  { def: attentionDef, Scene: AttentionScene },
-  { def: blockDef, Scene: TransformerBlockScene },
-  { def: samplingDef, Scene: LogitsSamplingScene },
-  { def: kvCacheDef, Scene: KvCacheScene },
-  { def: trainDataDef, Scene: TrainDataScene },
-  { def: crossEntropyDef, Scene: CrossEntropyScene },
-  { def: backpropDef, Scene: BackpropScene },
-  { def: optimizersDef, Scene: OptimizersScene },
-  { def: scaleDef, Scene: ScaleScene },
-  { def: denseMoeDef, Scene: DenseMoeScene },
-  { def: distillQuantDef, Scene: DistillQuantScene },
-  { def: trainStepDef, Scene: TrainStepScene },
-  { def: openWeightsDef, Scene: OpenWeightsScene },
-  { def: apiDef, Scene: ApiScene },
-  { def: promptTemplateDef, Scene: PromptTemplateScene },
-  { def: contextWindowDef, Scene: ContextWindowScene },
-  { def: hallucinationDef, Scene: HallucinationScene },
-  { def: memoryDef, Scene: MemoryScene },
-  { def: ragDef, Scene: RagScene },
-  { def: loraDef, Scene: LoraScene },
-  { def: toolUseDef, Scene: ToolUseScene },
-  { def: reactDef, Scene: ReactScene },
-  { def: harnessDef, Scene: HarnessScene },
-  { def: mcpDef, Scene: McpScene },
-  { def: workflowAgentDef, Scene: WorkflowVsAgentScene },
-  { def: skillsDef, Scene: SkillsScene },
-  { def: subagentsDef, Scene: SubagentsScene },
-  { def: vibeCodingDef, Scene: VibeCodingScene },
-  { def: baseInstructDef, Scene: BaseInstructScene },
-  { def: reasoningDef, Scene: ReasoningScene },
-  { def: multimodalDef, Scene: MultimodalScene },
-  { def: diffusionDef, Scene: DiffusionScene },
-  { def: evalDef, Scene: EvalScene },
-  { def: mapDef, Scene: MapScene },
-  { def: deepseekDef, Scene: DeepSeekScene },
+  { def: aiMapDef, Scene: scene(() => import('./00-ai-map/Scene'), (m) => m.AiMapScene) },
+  { def: nextTokenDef, Scene: scene(() => import('./02-next-token/Scene'), (m) => m.NextTokenScene) },
+  { def: tokenizationDef, Scene: scene(() => import('./01-tokenization/Scene'), (m) => m.TokenizationScene) },
+  { def: bpeDef, Scene: scene(() => import('./01b-bpe/Scene'), (m) => m.BpeScene) },
+  { def: embeddingDef, Scene: scene(() => import('./05-embedding/Scene'), (m) => m.EmbeddingScene) },
+  { def: attentionDef, Scene: scene(() => import('./03-attention/Scene'), (m) => m.AttentionScene) },
+  { def: blockDef, Scene: scene(() => import('./06-transformer-block/Scene'), (m) => m.TransformerBlockScene) },
+  { def: samplingDef, Scene: scene(() => import('./07-logits-sampling/Scene'), (m) => m.LogitsSamplingScene) },
+  { def: kvCacheDef, Scene: scene(() => import('./08-kv-cache/Scene'), (m) => m.KvCacheScene) },
+  { def: trainDataDef, Scene: scene(() => import('./20-train-data/Scene'), (m) => m.TrainDataScene) },
+  { def: crossEntropyDef, Scene: scene(() => import('./21-cross-entropy/Scene'), (m) => m.CrossEntropyScene) },
+  { def: backpropDef, Scene: scene(() => import('./22-backprop/Scene'), (m) => m.BackpropScene) },
+  { def: optimizersDef, Scene: scene(() => import('./23-optimizers/Scene'), (m) => m.OptimizersScene) },
+  { def: scaleDef, Scene: scene(() => import('./24-scale/Scene'), (m) => m.ScaleScene) },
+  { def: denseMoeDef, Scene: scene(() => import('./25-dense-moe/Scene'), (m) => m.DenseMoeScene) },
+  { def: distillQuantDef, Scene: scene(() => import('./26-distill-quant/Scene'), (m) => m.DistillQuantScene) },
+  { def: trainStepDef, Scene: scene(() => import('./04-train-step/Scene'), (m) => m.TrainStepScene) },
+  { def: openWeightsDef, Scene: scene(() => import('./28-open-weights/Scene'), (m) => m.OpenWeightsScene) },
+  { def: apiDef, Scene: scene(() => import('./29-api/Scene'), (m) => m.ApiScene) },
+  { def: promptTemplateDef, Scene: scene(() => import('./09-prompt-template/Scene'), (m) => m.PromptTemplateScene) },
+  { def: contextWindowDef, Scene: scene(() => import('./27-context-window/Scene'), (m) => m.ContextWindowScene) },
+  { def: hallucinationDef, Scene: scene(() => import('./30-hallucination/Scene'), (m) => m.HallucinationScene) },
+  { def: memoryDef, Scene: scene(() => import('./31-memory/Scene'), (m) => m.MemoryScene) },
+  { def: ragDef, Scene: scene(() => import('./32-rag/Scene'), (m) => m.RagScene) },
+  { def: loraDef, Scene: scene(() => import('./33-lora/Scene'), (m) => m.LoraScene) },
+  { def: toolUseDef, Scene: scene(() => import('./11-tool-use/Scene'), (m) => m.ToolUseScene) },
+  { def: reactDef, Scene: scene(() => import('./12-react/Scene'), (m) => m.ReactScene) },
+  { def: harnessDef, Scene: scene(() => import('./10-harness/Scene'), (m) => m.HarnessScene) },
+  { def: mcpDef, Scene: scene(() => import('./13-mcp/Scene'), (m) => m.McpScene) },
+  { def: workflowAgentDef, Scene: scene(() => import('./14-workflow-vs-agent/Scene'), (m) => m.WorkflowVsAgentScene) },
+  { def: skillsDef, Scene: scene(() => import('./15-skills/Scene'), (m) => m.SkillsScene) },
+  { def: subagentsDef, Scene: scene(() => import('./16-subagents/Scene'), (m) => m.SubagentsScene) },
+  { def: vibeCodingDef, Scene: scene(() => import('./17-vibe-coding/Scene'), (m) => m.VibeCodingScene) },
+  { def: baseInstructDef, Scene: scene(() => import('./18-base-instruct/Scene'), (m) => m.BaseInstructScene) },
+  { def: reasoningDef, Scene: scene(() => import('./19-reasoning/Scene'), (m) => m.ReasoningScene) },
+  { def: multimodalDef, Scene: scene(() => import('./34-multimodal/Scene'), (m) => m.MultimodalScene) },
+  { def: diffusionDef, Scene: scene(() => import('./35-diffusion/Scene'), (m) => m.DiffusionScene) },
+  { def: evalDef, Scene: scene(() => import('./36-eval/Scene'), (m) => m.EvalScene) },
+  { def: mapDef, Scene: scene(() => import('./37-map/Scene'), (m) => m.MapScene) },
+  { def: deepseekDef, Scene: scene(() => import('./38-deepseek/Scene'), (m) => m.DeepSeekScene) },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));

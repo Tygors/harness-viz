@@ -70,10 +70,34 @@ const DEV = (import.meta as { env?: { DEV?: boolean } }).env?.DEV;
 
 export function buildMeta(def: AtomDef, locale: Locale): AtomMeta {
   const text = def.text[locale];
-  if (DEV && def.frames.length !== text.notes.length) {
-    console.warn(
-      `[${def.slug}] frames=${def.frames.length} notes=${text.notes.length} (${locale})`,
-    );
+  if (DEV) {
+    if (def.frames.length !== text.notes.length) {
+      console.warn(
+        `[${def.slug}] frames=${def.frames.length} notes=${text.notes.length} (${locale})`,
+      );
+    }
+    const codeLines = text.code ? text.code.trimEnd().split('\n').length : 0;
+    if (codeLines) {
+      for (const [i, frame] of def.frames.entries()) {
+        const bad = frame.lines.filter((n) => n < 1 || n > codeLines);
+        if (bad.length) {
+          console.warn(
+            `[${def.slug}] step ${i + 1} lines ${bad.join(',')} outside 1–${codeLines} (${locale})`,
+          );
+        }
+      }
+    }
+    const cellGroups: Array<[string, CodeCell[] | undefined]> = [
+      ['cells', text.cells],
+      ...Object.entries(text.cellsByFocus ?? {}),
+    ];
+    for (const [key, cells] of cellGroups) {
+      if (cells && cells.length !== def.frames.length) {
+        console.warn(
+          `[${def.slug}] ${key}=${cells.length} cells vs frames=${def.frames.length} (${locale})`,
+        );
+      }
+    }
   }
   const steps: Step[] = def.frames.map((frame, i) => ({
     ...frame,

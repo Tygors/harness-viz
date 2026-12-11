@@ -128,7 +128,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
       style={{
         flex: 'none',
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 10,
         letterSpacing: 0.4,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -160,8 +160,8 @@ function Column({ col, active, progress, frame, start, locale, ci }: {
         minWidth: 0,
         display: 'flex',
         flexDirection: 'column',
-        gap: 5,
-        opacity: active ? 1 : 0.32,
+        gap: 6,
+        opacity: active ? 1 : 0.72,
         transition: 'none',
       }}
     >
@@ -170,22 +170,22 @@ function Column({ col, active, progress, frame, start, locale, ci }: {
           display: 'flex',
           flexDirection: 'column',
           gap: 2,
-          padding: '5px 7px 6px',
+          padding: '7px 9px 8px',
           background: `linear-gradient(180deg, ${col.color}14, transparent 80%), ${PANEL}`,
           border: `1px solid ${active ? col.color : LINE}`,
           borderRadius: 8,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-          <span style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: 1, color: col.color }}>
+          <span style={{ fontFamily: mono, fontSize: 13, letterSpacing: 1, color: col.color }}>
             {col.tag}
           </span>
-          <span style={{ fontFamily: mono, fontSize: 7.8, color: MUTED }}>{col.chap}</span>
+          <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED }}>{col.chap}</span>
         </div>
-        <span style={{ fontFamily: mono, fontSize: 7.6, color: MUTED, whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED, whiteSpace: 'nowrap' }}>
           {col.sub}
         </span>
-        <div style={{ height: 22, marginTop: 1 }}>
+        <div style={{ height: 26, marginTop: 1 }}>
           {col.key === 'model' ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 3, marginTop: 6 }}>
               {['t', 'o', 'k', 'e', 'n'].map((c) => (
@@ -193,17 +193,17 @@ function Column({ col, active, progress, frame, start, locale, ci }: {
                   key={c}
                   style={{
                     fontFamily: mono,
-                    fontSize: 7,
+                    fontSize: 9,
                     color: col.color,
                     border: `1px solid ${col.color}55`,
                     borderRadius: 2,
-                    padding: '0 2px',
+                    padding: '0 3px',
                   }}
                 >
                   {c}
                 </span>
               ))}
-              <span style={{ fontFamily: mono, fontSize: 9, color: MUTED }}>→ p(next)</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>→ p(next)</span>
             </div>
           ) : col.key === 'train' ? (
             <Spark values={gtLosses} color={col.color} />
@@ -211,12 +211,12 @@ function Column({ col, active, progress, frame, start, locale, ci }: {
             <div style={{ display: 'flex', alignItems: 'center', gap: 3, marginTop: 5 }}>
               <span style={{ width: 26, height: 5, background: col.color, borderRadius: 2 }} />
               <span style={{ width: 44, height: 5, background: `${col.color}66`, borderRadius: 2 }} />
-              <span style={{ fontFamily: mono, fontSize: 7, color: MUTED }}>9.65B → 19.31 GB</span>
+              <span style={{ fontFamily: mono, fontSize: 9, color: MUTED }}>9.65B → 19.31 GB</span>
             </div>
           ) : col.key === 'harness' ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 4 }}>
-              <span style={{ fontFamily: mono, fontSize: 14, color: col.color }}>↺</span>
-              <span style={{ fontFamily: mono, fontSize: 7.4, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 15, color: col.color }}>↺</span>
+              <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED }}>
                 {tr(locale, '模型提案 · 宿主执行', 'model proposes · host runs')}
               </span>
             </div>
@@ -232,9 +232,9 @@ function Column({ col, active, progress, frame, start, locale, ci }: {
           minHeight: 0,
           display: 'flex',
           flexDirection: 'column',
-          gap: 5,
+          gap: 6,
           borderLeft: `1px solid ${col.color}44`,
-          paddingLeft: 8,
+          paddingLeft: 9,
         }}
       >
         {col.nodes.map((node, i) => {
@@ -253,27 +253,27 @@ function Column({ col, active, progress, frame, start, locale, ci }: {
                 background: hot ? `${col.color}1C` : PANEL,
                 border: `1px solid ${hot ? col.color : `${col.color}33`}`,
                 borderRadius: 6,
-                padding: '3px 7px',
+                padding: '6px 9px',
                 opacity: reveal,
               }}
             >
               <span
                 style={{
                   position: 'absolute',
-                  left: -11,
-                  top: 10,
-                  width: 5,
-                  height: 5,
+                  left: -12,
+                  top: 13,
+                  width: 6,
+                  height: 6,
                   borderRadius: 3,
                   background: hot ? col.color : `${col.color}77`,
                 }}
               />
-              <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, minWidth: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: 7, minWidth: 0 }}>
                 <span
                   style={{
                     flex: 'none',
                     fontFamily: mono,
-                    fontSize: 8,
+                    fontSize: 10.5,
                     color: hot ? col.color : `${col.color}CC`,
                   }}
                 >
@@ -281,7 +281,7 @@ function Column({ col, active, progress, frame, start, locale, ci }: {
                 </span>
                 <span
                   style={{
-                    fontSize: 9.6,
+                    fontSize: 13,
                     color: INK,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
@@ -294,7 +294,7 @@ function Column({ col, active, progress, frame, start, locale, ci }: {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 7.6,
+                  fontSize: 10.5,
                   color: hot ? col.color : MUTED,
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -447,10 +447,10 @@ export function MapScene({ locale = 'zh' }: SceneProps) {
 
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>7.4</span>
+          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>7.4</span>
           <span
             style={{
-              fontSize: 19,
+              fontSize: 22,
               fontWeight: 600,
               whiteSpace: 'nowrap',
               overflow: 'hidden',
@@ -460,7 +460,7 @@ export function MapScene({ locale = 'zh' }: SceneProps) {
             {tr(locale, '总结 · 一张图串起 LLM 与 harness', 'Summary · the whole stack on one map')}
           </span>
         </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
           Ch0–7 · {tr(locale, '每个数字都可溯源', 'every number traceable')}
         </span>
       </div>
@@ -468,7 +468,7 @@ export function MapScene({ locale = 'zh' }: SceneProps) {
       <div style={{ height: 1, background: LINE, margin: '10px 0' }} />
 
       {/* flow rail */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none', marginBottom: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none', marginBottom: 10 }}>
         {groups.map((g, i) => {
           const on = g.some(colActive);
           const color = cols.find((c) => c.key === g[0])?.color ?? ACCENT;
@@ -480,12 +480,12 @@ export function MapScene({ locale = 'zh' }: SceneProps) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  height: 20,
+                  height: 24,
                   borderRadius: 4,
                   border: `1px solid ${on ? color : LINE}`,
                   background: on ? `${color}14` : 'transparent',
                   fontFamily: mono,
-                  fontSize: 8,
+                  fontSize: 10,
                   letterSpacing: 0.8,
                   color: on ? color : MUTED,
                   whiteSpace: 'nowrap',
@@ -543,7 +543,7 @@ export function MapScene({ locale = 'zh' }: SceneProps) {
           padding: '7px 12px',
         }}
       >
-        <span style={{ fontSize: 11.5, color: INK, whiteSpace: 'nowrap' }}>
+        <span style={{ fontSize: 13, color: INK, whiteSpace: 'nowrap' }}>
           {tr(
             locale,
             '一个 token 的概率 → 一套能干活、可评测的 harness',

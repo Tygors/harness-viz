@@ -1,4 +1,6 @@
 import {
+  Suspense,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -34,8 +36,13 @@ function useSize(ref: RefObject<HTMLDivElement | null>) {
 export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }) {
   const locale = useLocale();
   const playerRef = useRef<PlayerRef>(null);
+  const [playerReady, setPlayerReady] = useState(false);
   const [frame, setFrame] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const bindPlayer = useCallback((ref: PlayerRef | null) => {
+    playerRef.current = ref;
+    setPlayerReady(!!ref);
+  }, []);
   const [focus, setFocus] = useState<FocusMode>(() => defaultFocusFor(meta, locale));
 
   useEffect(() => {
@@ -68,7 +75,7 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
       p.removeEventListener('play', onPlay);
       p.removeEventListener('pause', onPause);
     };
-  }, []);
+  }, [playerReady]);
 
   const { steps, durationInFrames } = meta;
   // 进度条按「最后一步的稳定帧」封顶：否则最后一步只到 ~95%，看起来像少一格
@@ -156,18 +163,30 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
     <section className="stage-wrap">
       <div className={`stage${isFigure ? ' is-figure' : ''}`}>
         <div className="viz" ref={vizRef}>
-          <Player
-            ref={playerRef}
-            component={Scene}
-            inputProps={{ focus, locale }}
-            durationInFrames={durationInFrames}
-            fps={meta.fps}
-            compositionWidth={compW}
-            compositionHeight={compH}
-            style={{ width: '100%', height: '100%' }}
-            controls={false}
-            loop
-          />
+          <Suspense
+            fallback={
+              <div
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  background: '#0E1116',
+                }}
+              />
+            }
+          >
+            <Player
+              ref={bindPlayer}
+              component={Scene}
+              inputProps={{ focus, locale }}
+              durationInFrames={durationInFrames}
+              fps={meta.fps}
+              compositionWidth={compW}
+              compositionHeight={compH}
+              style={{ width: '100%', height: '100%' }}
+              controls={false}
+              loop
+            />
+          </Suspense>
         </div>
 
         {/* 桌面：最右侧竖排按钮；窄屏：变横排，位于动画与代码之间 */}

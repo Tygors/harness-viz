@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
 import { Player, type PlayerRef } from '@remotion/player';
 
@@ -21,6 +21,21 @@ const CHAPTERS_IN_USE = [...new Set(ROADMAP.map((r) => chapterOf(r.num)))].sort(
   (a, b) => Number(a) - Number(b),
 );
 
+function useSize(ref: RefObject<HTMLDivElement | null>) {
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver((entries) => {
+      const r = entries[0].contentRect;
+      setSize({ w: Math.round(r.width), h: Math.round(r.height) });
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return size;
+}
+
 function MiniPreview({
   atom,
   meta,
@@ -32,7 +47,19 @@ function MiniPreview({
 }) {
   const locale = useLocale();
   const ref = useRef<PlayerRef>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const size = useSize(boxRef);
+  const [ready, setReady] = useState(false);
+  const bindPlayer = useCallback((p: PlayerRef | null) => {
+    ref.current = p;
+    setReady(!!p);
+  }, []);
   const lastFrame = meta.posterFrame ?? meta.steps[meta.steps.length - 1]?.at ?? 0;
+  const compH = 1000;
+  const compW =
+    size.h > 0
+      ? Math.max(640, Math.min(1800, Math.round((compH * size.w) / size.h)))
+      : 1400;
 
   useEffect(() => {
     const p = ref.current;
@@ -44,26 +71,30 @@ function MiniPreview({
       p.pause();
       p.seekTo(lastFrame);
     }
-  }, [playing, lastFrame]);
+  }, [playing, lastFrame, ready, compW]);
 
   return (
-    <Player
-      ref={ref}
-      component={atom.Scene}
-      durationInFrames={meta.durationInFrames}
-      fps={meta.fps}
-      compositionWidth={1400}
-      compositionHeight={1000}
-      initialFrame={lastFrame}
-      inputProps={{ locale, focus: defaultFocusFor(meta, locale) }}
-      style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
-      controls={false}
-      loop
-      clickToPlay={false}
-      doubleClickToFullscreen={false}
-      spaceKeyToPlayOrPause={false}
-      acknowledgeRemotionLicense
-    />
+    <div ref={boxRef} style={{ width: '100%', height: '100%' }}>
+      <Suspense fallback={null}>
+        <Player
+          ref={bindPlayer}
+          component={atom.Scene}
+          durationInFrames={meta.durationInFrames}
+          fps={meta.fps}
+          compositionWidth={compW}
+          compositionHeight={compH}
+          initialFrame={lastFrame}
+          inputProps={{ locale, focus: defaultFocusFor(meta, locale) }}
+          style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
+          controls={false}
+          loop={true}
+          clickToPlay={false}
+          doubleClickToFullscreen={false}
+          spaceKeyToPlayOrPause={false}
+          acknowledgeRemotionLicense
+        />
+      </Suspense>
+    </div>
   );
 }
 
@@ -232,16 +263,12 @@ function ChapterList({
 export function Gallery() {
   const locale = useLocale();
   const catalog = getCatalog(locale);
-  const doneEntries = getDoneEntries(locale);
 
   useEffect(() => {
     document.title = tr(locale, 'harness-viz · 左动画 · 右代码', 'harness-viz · animation + code');
   }, [locale]);
 
-  const defaultChapter = CHAPTERS_IN_USE.reduce((best, ch) => {
-    const count = (c: string) => doneEntries.filter((e) => e.chapter === c).length;
-    return count(ch) > count(best) ? ch : best;
-  }, CHAPTERS_IN_USE[0] ?? '0');
+  const defaultChapter = CHAPTERS_IN_USE[0] ?? '0';
 
   const [active, setActive] = useState(defaultChapter);
   const [selected, setSelected] = useState<string | null>(null);
