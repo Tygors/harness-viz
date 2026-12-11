@@ -106,7 +106,7 @@
 |---|---|---|---|
 | 6.1 | 推理模型 / 思维链 / 思考强度 | ★ | **已有 · 真跑** |
 | 6.2 | 多模态 / 语音识别 / 语音合成 | ★ | **已有 · 真跑** |
-| 6.3 | 扩散 / 文生图 / 图生视频 / 数字人 | ★ | 待 |
+| 6.3 | 扩散 / 文生图 / 图生视频 / 数字人 | ★ | **已有 · 真跑** |
 
 **6.1 已落地：普通 LLM vs 推理模型（Qwen3.5-9B 真跑）**
 - 同一 prompt 双车道：thinking off 一次前向直接答；thinking on 先写完整 CoT（真实思考片段），再给答案。
@@ -119,6 +119,13 @@
 - TTS：`Qwen3-TTS-12Hz-0.6B-CustomVoice`（Apache-2.0），Vivian 中文 6.00 s → 72 tokens，Aiden 英文 5.04 s → 60 tokens，24 kHz 波形；T4 fp32 下 RTF 3.2 / 2.2。
 - ASR：`Qwen3-ASR-0.6B`（Apache-2.0），真人 LibriSpeech 10.435 s → 1500 pos → 36 text tok（3.52 s）；把合成中文喂回去，6.00 s → 1500 pos → 17 tok（1.04 s，转写基本一致）。
 - 结论：短音频也按 30 s 窗口补齐计费（固定 1500 位置），转写后只剩几十个文本 token（约 42× 便宜）；语音 harness 要么先转写只用文本，要么流式分段控制预算。
+
+**6.3 已落地：扩散 / 文生图 / 视频（SD 1.5 + Kolors + AnimateDiff 真跑）**
+- 英文 `stable-diffusion-v1-5`（OpenRAIL-M）：512²、DDIM 30 步，T4 真跑 11.13 s；latent 4×64×64（比像素少 48×）；CLIP 文本编码器 77 位置 × 768 维，prompt 真实 16 token；CFG 1.0 对照 2.99 s。
+- 中文 `Kwai-Kolors/Kolors-diffusers`（Apache-2.0）：ChatGLM3-6B 原生中文分词，条件 256 位置 × 4096 维；UNet 2.58B，768²、DPMSolver++ (Karras) 25 步；T4 开 model CPU offload 真跑 86.18 s。
+- 前向加噪用调度器真实 `alphas_cumprod`（ᾱ₂₅₀=0.674、ᾱ₅₀₀=0.276、ᾱ₉₉₉=0.0047）；里程碑 5/10/15/20/25 均由生成途中真实 latent 解码。
+- 视频 `ByteDance/AnimateDiff-Lightning` 4-step + `guoyww/animatediff-motion-adapter-v1-5-2`（epiCRealism 基座）：16 帧 × 512²，8 fps → 真实 2.0 s 片段，T4 9.04 s；帧序列入库、页面按真实帧率播放。
+- 结论：扩散 = 学去噪；采样器只决定怎么走，步数与分辨率直接换成 UNet 前向成本；视频多一条时间轴，数字人只换条件（音频 + 动作）。真值 `src/data/diffusion.json`（kernel `tygors/harness-viz-diffusion`）。
 
 ### Ch7 · 怎么评价、走向哪？
 | 编号 | 知识点 | 形 | 状态 |
@@ -185,7 +192,7 @@
 - [ ] M8 Ch5 分层标签 + 5.4 显式命名 verify / feedback loop
 - [ ] M9 Ch7 收成一页（7.4 总结地图 + 评估视角）
 - [x] M10 Ch6 6.2 多模态 / 语音（Qwen3-TTS + Qwen3-ASR 真跑，★）
-- [ ] M11 Ch6 其余：6.3 扩散 / 文生图（可降级为延伸）
+- [x] M11 Ch6 6.3 扩散 / 文生图（SD 1.5 + Kolors + AnimateDiff-Lightning 真跑，★）
 - [ ] Phase G 开源 harness / 模型资产（G.1–G.5，真实文件真跑）
 - [ ] Backlog：持久化 / 断点续跑、agent trajectory eval、成本 / 延迟路由、提示注入与信任边界
 - [ ] 存量 ◇ 改造：5.2 / 5.8 → 代码分屏（★）；3.6 已完成

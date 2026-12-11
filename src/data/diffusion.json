@@ -1,0 +1,473 @@
+{
+ "schema": "harness-viz-diffusion/v1",
+ "generated_at": "2026-12-11T12:47:01Z",
+ "gpu": "Tesla T4",
+ "en": {
+  "model": {
+   "id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+   "family": "SD 1.5",
+   "license": "CreativeML OpenRAIL-M",
+   "text_encoder": "CLIP ViT-L/14",
+   "hidden_size": 768,
+   "text_positions": 77,
+   "vocab_size": 49408,
+   "unet_params": 859520964,
+   "latent_channels": 4,
+   "vae_scale": 0.18215,
+   "prediction_type": "epsilon",
+   "size": 512
+  },
+  "scheduler": {
+   "name": "DDIM",
+   "train_steps": 1000,
+   "alphas_cumprod": [
+    0.99915,
+    0.976606,
+    0.951577,
+    0.924092,
+    0.894223,
+    0.86208,
+    0.827811,
+    0.791607,
+    0.753692,
+    0.714324,
+    0.673792,
+    0.632408,
+    0.590501,
+    0.548412,
+    0.506487,
+    0.465067,
+    0.424483,
+    0.385046,
+    0.347044,
+    0.310733,
+    0.276332,
+    0.244022,
+    0.213938,
+    0.186175,
+    0.160782,
+    0.137769,
+    0.117103,
+    0.09872,
+    0.082521,
+    0.068385,
+    0.05617,
+    0.04572,
+    0.03687,
+    0.029452,
+    0.023299,
+    0.01825,
+    0.014151,
+    0.01086,
+    0.008247,
+    0.006196
+   ],
+   "alphas_cumprod_at": [
+    0.99915,
+    0.673792,
+    0.276332,
+    0.05617,
+    0.00466
+   ]
+  },
+  "gen": {
+   "prompt": "a red apple on a wooden table, soft window light, photorealistic",
+   "negative_prompt": "",
+   "steps": 30,
+   "guidance": 7.5,
+   "seed": 42,
+   "size": 512,
+   "wall_s": 11.13,
+   "final": "en-final.jpg",
+   "milestones": [
+    {
+     "step": 5,
+     "t": 826,
+     "image": "en-step-05.jpg",
+     "latent_l2": 126.49
+    },
+    {
+     "step": 10,
+     "t": 661,
+     "image": "en-step-10.jpg",
+     "latent_l2": 124.38
+    },
+    {
+     "step": 15,
+     "t": 496,
+     "image": "en-step-15.jpg",
+     "latent_l2": 119.68
+    },
+    {
+     "step": 20,
+     "t": 331,
+     "image": "en-step-20.jpg",
+     "latent_l2": 113.09
+    },
+    {
+     "step": 25,
+     "t": 166,
+     "image": "en-step-25.jpg",
+     "latent_l2": 106.08
+    }
+   ],
+   "latent_l2_series": [
+    127.43,
+    127.23,
+    126.99,
+    126.79,
+    126.49,
+    126.19,
+    125.84,
+    125.45,
+    124.97,
+    124.38,
+    123.66,
+    122.79,
+    121.84,
+    120.8,
+    119.68,
+    118.49,
+    117.21,
+    115.88,
+    114.49,
+    113.09,
+    111.66,
+    110.23,
+    108.8,
+    107.42,
+    106.08,
+    104.81,
+    103.59,
+    102.4,
+    100.84,
+    100.8
+   ]
+  },
+  "cfg": {
+   "guidance": [
+    1.0,
+    7.5
+   ],
+   "images": [
+    "en-cfg-1.jpg",
+    "en-final.jpg"
+   ],
+   "wall_s": [
+    2.99,
+    11.13
+   ]
+  },
+  "forward": {
+   "prompt": "a red apple on a wooden table, soft window light, photorealistic",
+   "seed": 7,
+   "steps": [
+    {
+     "t": 0,
+     "alpha_bar": 0.99915,
+     "image": "fwd-000.jpg",
+     "latent_l2": 100.8
+    },
+    {
+     "t": 250,
+     "alpha_bar": 0.67379,
+     "image": "fwd-250.jpg",
+     "latent_l2": 110.19
+    },
+    {
+     "t": 500,
+     "alpha_bar": 0.27633,
+     "image": "fwd-500.jpg",
+     "latent_l2": 121.15
+    },
+    {
+     "t": 750,
+     "alpha_bar": 0.05617,
+     "image": "fwd-750.jpg",
+     "latent_l2": 127.03
+    },
+    {
+     "t": 999,
+     "alpha_bar": 0.00466,
+     "image": "fwd-999.jpg",
+     "latent_l2": 128.42
+    }
+   ]
+  },
+  "text": {
+   "prompt": "a red apple on a wooden table, soft window light, photorealistic",
+   "ids": [
+    49406,
+    320,
+    736,
+    3055,
+    525,
+    320,
+    9057,
+    2175,
+    267,
+    3773,
+    4879,
+    1395,
+    267,
+    1153,
+    16157,
+    49407
+   ],
+   "tokens": [
+    "<|startoftext|>",
+    "a</w>",
+    "red</w>",
+    "apple</w>",
+    "on</w>",
+    "a</w>",
+    "wooden</w>",
+    "table</w>",
+    ",</w>",
+    "soft</w>",
+    "window</w>",
+    "light</w>",
+    ",</w>",
+    "photo",
+    "realistic</w>",
+    "<|endoftext|>"
+   ],
+   "n_tokens": 16,
+   "embed_dim": 768,
+   "position_norms": [
+    43.83,
+    28.51,
+    29.35,
+    28.06,
+    27.75,
+    27.6,
+    27.58,
+    27.52,
+    27.6,
+    27.65,
+    27.54,
+    27.29,
+    27.54,
+    27.31,
+    26.99,
+    27.8
+   ],
+   "position_count": 77,
+   "eos_token_id": 49407
+  }
+ },
+ "zh": {
+  "model": {
+   "id": "Kwai-Kolors/Kolors-diffusers",
+   "family": "Kolors",
+   "license": "Apache-2.0",
+   "text_encoder": "ChatGLM3-6B",
+   "hidden_size": 4096,
+   "text_positions": 256,
+   "vocab_size": 65024,
+   "unet_params": 2579458820,
+   "latent_channels": 4,
+   "vae_scale": 0.13025,
+   "prediction_type": "epsilon",
+   "size": 768
+  },
+  "scheduler": {
+   "name": "DPMSolverMultistep (Karras)",
+   "train_steps": 1100
+  },
+  "gen": {
+   "prompt": "一只橘猫坐在窗台上，午后阳光，照片级真实，细节丰富",
+   "negative_prompt": "",
+   "steps": 25,
+   "guidance": 6.5,
+   "seed": 42,
+   "size": 768,
+   "wall_s": 86.18,
+   "final": "zh-final.jpg",
+   "milestones": [
+    {
+     "step": 5,
+     "t": 980,
+     "image": "zh-step-05.jpg",
+     "latent_l2": 193.11,
+     "lum": 133
+    },
+    {
+     "step": 10,
+     "t": 766,
+     "image": "zh-step-10.jpg",
+     "latent_l2": 193.41,
+     "lum": 122
+    },
+    {
+     "step": 15,
+     "t": 408,
+     "image": "zh-step-15.jpg",
+     "latent_l2": 194.35,
+     "lum": 105
+    },
+    {
+     "step": 20,
+     "t": 55,
+     "image": "zh-step-20.jpg",
+     "latent_l2": 196.08,
+     "lum": 98
+    },
+    {
+     "step": 25,
+     "t": 0,
+     "image": "zh-step-25.jpg",
+     "latent_l2": 195.73,
+     "lum": 98
+    }
+   ],
+   "latent_l2_series": [
+    192.46,
+    192.5,
+    192.51,
+    192.59,
+    193.11,
+    193.13,
+    193.15,
+    193.25,
+    193.42,
+    193.41,
+    193.39,
+    193.38,
+    194.02,
+    194.03,
+    194.35,
+    194.65,
+    194.98,
+    195.34,
+    196.04,
+    196.08,
+    196.04,
+    195.93,
+    195.8,
+    195.79,
+    195.73
+   ]
+  },
+  "text": {
+   "prompt": "一只橘猫坐在窗台上，午后阳光，照片级真实，细节丰富",
+   "ids": [
+    64790,
+    64792,
+    34346,
+    54768,
+    57655,
+    56267,
+    34474,
+    56027,
+    38296,
+    31123,
+    54001,
+    33057,
+    31123,
+    32643,
+    54812,
+    32558,
+    31123,
+    33621,
+    32115
+   ],
+   "tokens": [
+    "[gMASK]",
+    "sop",
+    "▁一",
+    "只",
+    "橘",
+    "猫",
+    "坐在",
+    "窗",
+    "台上",
+    "，",
+    "午后",
+    "阳光",
+    "，",
+    "照片",
+    "级",
+    "真实",
+    "，",
+    "细节",
+    "丰富"
+   ],
+   "n_tokens": 19,
+   "embed_dim": 4096,
+   "position_norms": [
+    651.67,
+    667.12,
+    461.2,
+    432.39,
+    349.05,
+    446.3,
+    462.0,
+    461.08,
+    499.82,
+    434.09,
+    460.24,
+    495.39,
+    485.97,
+    466.7,
+    503.37,
+    473.88,
+    500.86,
+    512.87,
+    447.29
+   ],
+   "position_count": 256,
+   "max_sequence_length": 256
+  }
+ },
+ "video": {
+  "model": "AnimateDiff-Lightning 4-step",
+  "base": "emilianJR/epiCRealism",
+  "motion_adapter": "guoyww/animatediff-motion-adapter-v1-5-2",
+  "lightning": "ByteDance/AnimateDiff-Lightning",
+  "prompt": "a red apple on a wooden table, soft window light, slow push-in, photorealistic",
+  "seed": 42,
+  "frames": 16,
+  "fps": 8,
+  "duration_s": 2.0,
+  "steps": 4,
+  "guidance": 1.0,
+  "size": 512,
+  "wall_s": 9.04,
+  "frame_assets": [
+   "vid-00.jpg",
+   "vid-01.jpg",
+   "vid-02.jpg",
+   "vid-03.jpg",
+   "vid-04.jpg",
+   "vid-05.jpg",
+   "vid-06.jpg",
+   "vid-07.jpg",
+   "vid-08.jpg",
+   "vid-09.jpg",
+   "vid-10.jpg",
+   "vid-11.jpg",
+   "vid-12.jpg",
+   "vid-13.jpg",
+   "vid-14.jpg",
+   "vid-15.jpg"
+  ],
+  "motion": [
+   4.32,
+   2.94,
+   0.84,
+   1.77,
+   0.93,
+   2.37,
+   0.79,
+   0.69,
+   2.98,
+   1.49,
+   2.89,
+   1.67,
+   4.18,
+   4.62,
+   1.44
+  ]
+ }
+}

@@ -68,6 +68,8 @@ import { def as reasoningDef } from './19-reasoning/meta';
 import { ReasoningScene } from './19-reasoning/Scene';
 import { def as multimodalDef } from './34-multimodal/meta';
 import { MultimodalScene } from './34-multimodal/Scene';
+import { def as diffusionDef } from './35-diffusion/meta';
+import { DiffusionScene } from './35-diffusion/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
@@ -106,6 +108,7 @@ export const atoms: Atom[] = [
   { def: baseInstructDef, Scene: BaseInstructScene },
   { def: reasoningDef, Scene: ReasoningScene },
   { def: multimodalDef, Scene: MultimodalScene },
+  { def: diffusionDef, Scene: DiffusionScene },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));
