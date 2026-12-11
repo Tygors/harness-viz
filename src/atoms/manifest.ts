@@ -66,6 +66,8 @@ import { def as baseInstructDef } from './18-base-instruct/meta';
 import { BaseInstructScene } from './18-base-instruct/Scene';
 import { def as reasoningDef } from './19-reasoning/meta';
 import { ReasoningScene } from './19-reasoning/Scene';
+import { def as multimodalDef } from './34-multimodal/meta';
+import { MultimodalScene } from './34-multimodal/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
@@ -103,6 +105,7 @@ export const atoms: Atom[] = [
   { def: vibeCodingDef, Scene: VibeCodingScene },
   { def: baseInstructDef, Scene: BaseInstructScene },
   { def: reasoningDef, Scene: ReasoningScene },
+  { def: multimodalDef, Scene: MultimodalScene },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));

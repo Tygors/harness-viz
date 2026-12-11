@@ -24,7 +24,7 @@ const WIDTHS = (process.env.AUDIT_WIDTHS ?? '1440,1366,1024,800')
 const OUT = process.env.AUDIT_OUT ?? '/tmp/hv-audit';
 const HEIGHT = 900;
 
-const ATOMS = [
+const ALL_ATOMS = [
   'next-token',
   'tokenization',
   'bpe',
@@ -59,7 +59,11 @@ const ATOMS = [
   'vibe-coding',
   'base-instruct',
   'reasoning',
+  'multimodal',
 ];
+const ATOMS = process.env.AUDIT_ATOMS
+  ? process.env.AUDIT_ATOMS.split(',').map((s) => s.trim()).filter(Boolean)
+  : ALL_ATOMS;
 const LOCALES = ['en', 'zh'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 

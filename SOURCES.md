@@ -19,6 +19,7 @@
 | 4.7 RAG | [Sentence Transformers](https://www.sbert.net/) | Apache-2.0 | 真实多语 embedding + 余弦检索 |
 | 4.8 LoRA | [LoRA](https://arxiv.org/abs/2106.09685) · [PEFT](https://github.com/huggingface/peft) | Apache-2.0 | 真跑 Qwen3.5-0.8B LoRA，PEFT 代码锚点 |
 | 5.4 Harness | [harnesswalk](https://github.com/vynci/harnesswalk) · [Langfuse](https://github.com/langfuse/langfuse) · LangGraph Studio | Apache-2.0 / Other | 概念参考 / 外链（未拷代码） |
+| 6.2 多模态 / 语音 | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) · [Qwen3-ASR-0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | Apache-2.0 | 真跑 TTS 合成 + ASR 转写；`qwen-tts` / `qwen-asr` 官方 API 代码锚点 |
 
 > 框架：**主线 PyTorch**（nanoGPT / micrograd / transformers / TRL / PEFT）。TensorFlow Playground 仅作“训练可视化长什么样”的范式参考，**不引入 TensorFlow、也不教 TF 代码**。
 
