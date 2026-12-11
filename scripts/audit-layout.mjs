@@ -63,6 +63,7 @@ const ALL_ATOMS = [
   'diffusion',
   'eval',
   'map',
+  'deepseek',
 ];
 const ATOMS = process.env.AUDIT_ATOMS
   ? process.env.AUDIT_ATOMS.split(',').map((s) => s.trim()).filter(Boolean)

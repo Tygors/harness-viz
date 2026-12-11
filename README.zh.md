@@ -152,7 +152,7 @@ npm run preview
 
 ```bash
 node scripts/audit-layout.mjs
-# 38 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 39 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
 # 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
 # 结果写到 /tmp/hv-audit/report.json，异常状态附截图
 ```

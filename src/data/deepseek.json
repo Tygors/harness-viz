@@ -1,0 +1,254 @@
+{
+ "schema": "harness-viz-deepseek-v4/v1",
+ "fetched": "2026-12-11",
+ "license": "MIT",
+ "sources": {
+  "card": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/README.md",
+  "config": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/config.json",
+  "code": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/inference/model.py",
+  "encoding": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/encoding/encoding_dsv4.py",
+  "api": "https://huggingface.co/api/models/deepseek-ai/DeepSeek-V4-Pro"
+ },
+ "models": {
+  "pro": {
+   "id": "deepseek-ai/DeepSeek-V4-Pro",
+   "hf_total": 1598839674782,
+   "card_total": "1.6T",
+   "card_active": "49B",
+   "config": {
+    "num_hidden_layers": 61,
+    "hidden_size": 7168,
+    "n_routed_experts": 384,
+    "num_experts_per_tok": 6,
+    "n_shared_experts": 1,
+    "moe_intermediate_size": 3072,
+    "head_dim": 512,
+    "num_attention_heads": 128,
+    "q_lora_rank": 1536,
+    "o_lora_rank": 1024,
+    "o_groups": 16,
+    "vocab_size": 129280,
+    "max_position_embeddings": 1048576,
+    "num_nextn_predict_layers": 1,
+    "num_hash_layers": 3,
+    "expert_dtype": "fp4",
+    "topk_method": "noaux_tc",
+    "compress_rope_theta": 160000,
+    "index_topk": 1024,
+    "sliding_window": 128,
+    "tie_word_embeddings": false
+   },
+   "recompute": {
+    "expert_params": 66060288,
+    "stored_layer": 25433210880,
+    "stored_experts": 1551425863680,
+    "attention_layer": 299892736,
+    "attention": 18293456896,
+    "embedding": 1853358080,
+    "mtp": 25733103616,
+    "main_without_mtp": 1571572678656,
+    "total": 1597305782272,
+    "hf_delta": 1533892510,
+    "active": 48354557952,
+    "expert_share": 0.971277
+   }
+  },
+  "flash": {
+   "id": "deepseek-ai/DeepSeek-V4-Flash",
+   "hf_total": 290944616402,
+   "card_total": "284B",
+   "card_active": "13B",
+   "config": {
+    "num_hidden_layers": 43,
+    "hidden_size": 4096,
+    "n_routed_experts": 256,
+    "num_experts_per_tok": 6,
+    "n_shared_experts": 1,
+    "moe_intermediate_size": 2048,
+    "head_dim": 512,
+    "num_attention_heads": 64,
+    "q_lora_rank": 1024,
+    "o_lora_rank": 1024,
+    "o_groups": 8,
+    "vocab_size": 129280,
+    "max_position_embeddings": 1048576,
+    "num_nextn_predict_layers": 1,
+    "num_hash_layers": 3,
+    "expert_dtype": "fp4",
+    "topk_method": "noaux_tc",
+    "compress_rope_theta": 160000,
+    "index_topk": 512,
+    "sliding_window": 128,
+    "tie_word_embeddings": false
+   },
+   "recompute": {
+    "expert_params": 25165824,
+    "stored_layer": 6467616768,
+    "stored_experts": 278107521024,
+    "attention_layer": 106954752,
+    "attention": 4599054336,
+    "embedding": 1059061760,
+    "mtp": 6574571520,
+    "main_without_mtp": 283765637120,
+    "total": 290340208640,
+    "hf_delta": 604407762,
+    "active": 13233029120,
+    "expert_share": 0.957868
+   }
+  },
+  "v32": {
+   "id": "deepseek-ai/DeepSeek-V3.2",
+   "card_total": "671B",
+   "card_active": "37B",
+   "context": "128K"
+  }
+ },
+ "claims": [
+  {
+   "id": "scale",
+   "status": "verified",
+   "label": "1.6T / 49B · 284B / 13B · 1M context",
+   "evidence": "HF 元数据 + config 重算：Pro 主栈 1.572T / HF 1.599T，Flash 283.8B / 290.9B；激活 48.4B / 13.2B"
+  },
+  {
+   "id": "attention",
+   "status": "code",
+   "label": "hybrid CSA + HCA attention",
+   "evidence": "config compress_ratios、index_topk；model.py Compressor / Indexer / Attention。27% FLOPs、10% KV 是厂商自报"
+  },
+  {
+   "id": "mhc",
+   "status": "verified",
+   "label": "Manifold-Constrained Hyper-Connections",
+   "evidence": "config hc_mult=4、hc_sinkhorn_iters=20；model.py Block 的 hc_pre / hc_post"
+  },
+  {
+   "id": "muon",
+   "status": "claim",
+   "label": "Muon optimizer",
+   "evidence": "只在 README 出现；仓库未放训练代码"
+  },
+  {
+   "id": "data",
+   "status": "claim",
+   "label": "32T training tokens",
+   "evidence": "只在 README 出现；语料与配比未公开"
+  },
+  {
+   "id": "post",
+   "status": "claim",
+   "label": "SFT + GRPO RL + on-policy distillation",
+   "evidence": "README 描述训练流程；RL / 蒸馏代码未随权重发布"
+  },
+  {
+   "id": "precision",
+   "status": "verified",
+   "label": "FP4 experts + FP8 mixed",
+   "evidence": "config expert_dtype=fp4、quantization fp8 e4m3；safetensors I8 占 98.4% / 97.5%"
+  },
+  {
+   "id": "modes",
+   "status": "verified",
+   "label": "non-think / think high / think max",
+   "evidence": "encoding_dsv4.py：thinking_mode ∈ {chat, thinking}，reasoning_effort ∈ {high, max}"
+  }
+ ],
+ "code": [
+  {
+   "line": 108,
+   "symbol": "linear()",
+   "claim": "fp4_gemm / fp8_gemm dispatch",
+   "maps": "3.9"
+  },
+  {
+   "line": 247,
+   "symbol": "rotate_activation()",
+   "claim": "Hadamard rotation before FP8 quant",
+   "maps": "3.9"
+  },
+  {
+   "line": 279,
+   "symbol": "class Compressor",
+   "claim": "learned gated KV compression (CSA)",
+   "maps": "2.4 / 4.4"
+  },
+  {
+   "line": 380,
+   "symbol": "class Indexer",
+   "claim": "top-k compressed KV for sparse attention",
+   "maps": "2.1"
+  },
+  {
+   "line": 436,
+   "symbol": "class Attention",
+   "claim": "MLA + sliding window + KV compression",
+   "maps": "2.1 / 2.4"
+  },
+  {
+   "line": 546,
+   "symbol": "class Gate",
+   "claim": "hash routing in the first 3 layers",
+   "maps": "3.8"
+  },
+  {
+   "line": 609,
+   "symbol": "class MoE",
+   "claim": "top-6 routed + 1 shared expert, FP4 weights",
+   "maps": "3.8"
+  },
+  {
+   "line": 647,
+   "symbol": "class Block",
+   "claim": "mHC residual with Sinkhorn",
+   "maps": "2.2"
+  },
+  {
+   "line": 738,
+   "symbol": "class MTPBlock",
+   "claim": "1 extra next-token-prediction layer",
+   "maps": "3.7 / 6.1"
+  }
+ ],
+ "benchmarks": [
+  {
+   "name": "MMLU",
+   "metric": "EM",
+   "shots": "5-shot",
+   "v32": "87.8",
+   "flash": "88.7",
+   "pro": "90.1"
+  },
+  {
+   "name": "AGIEval",
+   "metric": "EM",
+   "shots": "0-shot",
+   "v32": "80.1",
+   "flash": "82.6",
+   "pro": "83.1"
+  },
+  {
+   "name": "GSM8K",
+   "metric": "EM",
+   "shots": "8-shot",
+   "v32": "91.1",
+   "flash": "90.8",
+   "pro": "92.6"
+  },
+  {
+   "name": "LongBench-V2",
+   "metric": "EM",
+   "shots": "1-shot",
+   "v32": "40.2",
+   "flash": "44.7",
+   "pro": "51.5"
+  },
+  {
+   "name": "SimpleQA verified",
+   "metric": "EM",
+   "shots": "25-shot",
+   "v32": "28.3",
+   "flash": "30.1",
+   "pro": "55.2"
+  }
+ ]
+}

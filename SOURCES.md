@@ -22,6 +22,7 @@
 | 6.2 多模态 / 语音 | [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) · [Qwen3-ASR-0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | Apache-2.0 | 真跑 TTS 合成 + ASR 转写；`qwen-tts` / `qwen-asr` 官方 API 代码锚点 |
 | 6.3 扩散 / 文生图 | [SD 1.5](https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5) · [Kolors](https://huggingface.co/docs/diffusers/main/en/api/pipelines/kolors) · [AnimateDiff-Lightning](https://huggingface.co/ByteDance/AnimateDiff-Lightning) | OpenRAIL-M / Apache-2.0 / Apache-2.0 | 真跑英文 + 中文出图与 2 秒视频；diffusers 官方 API 代码锚点 |
 | 7.1 评测 / 污染 | [MMLU](https://arxiv.org/abs/2009.03300) · [AGIEval](https://arxiv.org/abs/2306.16418) · [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | MIT / MIT / Apache-2.0 | 真跑 12+12 题 × 5 条件；真实 bootstrap CI 与 PPL 污染探针 |
+| 7.5 DeepSeek V4 | [V4-Pro model card](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro) · [config.json](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/config.json) · [inference/model.py](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro/blob/main/inference/model.py) | MIT | 读发布：config + safetensors 重算 Pro/Flash 参数与激活；源码锚点未拷贝代码 |
 
 > 框架：**主线 PyTorch**（nanoGPT / micrograd / transformers / TRL / PEFT）。TensorFlow Playground 仅作“训练可视化长什么样”的范式参考，**不引入 TensorFlow、也不教 TF 代码**。
 

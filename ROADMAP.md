@@ -134,7 +134,7 @@
 | 7.2 | AGI / ASI / 具身智能 / 世界模型 | ◇ | 待（延伸阅读） |
 | 7.3 | 记新词的方法 | ◇ | 待（延伸阅读） |
 | 7.4 | 总结：一张图串起来 | ◆ | **已有 · 全站收尾主页** |
-| 7.5 | 读 DeepSeek 更新日志 → Phase G 真实源码 | ◆ | 待 |
+| 7.5 | 读 DeepSeek 更新日志 → Phase G 真实源码 | ◆ | **已有** |
 
 **7.1 已落地：评测 / 噪声 / 数据污染（Qwen3.5-9B 4bit 真跑）**
 - 固定测试集：EN 用 MMLU `high_school_mathematics`（MIT）12 题，ZH 用 AGIEval `gaokao-mathqa`（MIT）12 题；chat template 关闭思考，只回一个字母，按首个 A–D 解析。
@@ -146,6 +146,12 @@
 - 五列地图：MODEL（Ch0–2）→ TRAIN（Ch3）→ SERVE（Ch4）→ HARNESS（Ch5）→ WORLD（Ch6–7），4 步分别聚焦一个栈层。
 - 每个节点上的数字都来自对应课的真值：`m` 99.98%、loss 0.0837、9.65B 参数、3.46B MoE 激活、int4 PPL 17.17、19.31 GB 权重、262,144 上下文、−79.7% 记忆、384d RAG、0.72% LoRA、0 → 5 passed、172989 ✓、72 tok / 42×、30 UNet、7/12 ± CI。
 - 纯组合页：无新 kernel、无新真值文件；数据直接 import 既有 `src/data/*`。`layout:'figure'`（无代码栏），4 步走读，posterFrame 285。
+
+**7.5 已落地：读 DeepSeek V4 发布（Pro / Flash 一起读，◆）**
+- 同一份模型卡 → 两条尺寸：V4-Pro 1.6T / 49B 激活、V4-Flash 284B / 13B，两者 1M 上下文、FP4 专家 + FP8；以 V3.2（671B / 37B / 128K）为上一代参照。
+- 用 config 重算：Pro 61 层 × 385 专家 × 3 × 7168 × 3072 = 1.551T 专家，加 attention 18.3B、embedding 1.85B、MTP 25.7B = 1.597T；不含 MTP 的 1.572T 对上卡片「1.6T」，HF 元数据 1.599T。Flash 43 层 × 257 专家 → 283.8B（卡片 284B）/ HF 290.9B；激活 48.4B / 13.2B 对上 49B / 13B。专家占参数 97.0% / 95.6%。
+- 源码锚点（`inference/model.py`）：Attention L436（MLA）、Compressor L279（CSA）、Indexer L380（top-k）、Gate L546（前 3 层 hash 路由）、MoE L609（top-6 + shared，FP4）、Block L647（mHC）、MTPBlock L738；对应本站 2.1/2.2/2.4/3.8/3.9。
+- 断言分账：4 条 verified（规模 / 精度 / mHC / 推理模式）、1 条源码可查（混合注意力，27% FLOPs・10% KV 为厂商自报）、3 条仅声明（Muon / 32T tokens / GRPO 蒸馏，训练代码未发布）。benchmark 保留 shots（MMLU 5-shot、GSM8K 8-shot、LongBench-V2 1-shot）→ 接 7.1 的条件句；Phase G 回放真实开源 harness 会话。真值 `src/data/deepseek.json`（HF config / safetensors / model.py，无新 kernel）。
 
 **Ch7 收缩**：7.4 做成「一张图 + 评估视角」的收尾主页；7.1 作为其中一节（基准 / 污染 / agent trajectory eval），7.2 / 7.3 降级为延伸阅读。不拆成多课。
 
@@ -204,6 +210,7 @@
 - [x] M9 Ch7 收成一页（7.4 总结地图 + 7.1 评估视角）
 - [x] M10 Ch6 6.2 多模态 / 语音（Qwen3-TTS + Qwen3-ASR 真跑，★）
 - [x] M11 Ch6 6.3 扩散 / 文生图（SD 1.5 + Kolors + AnimateDiff-Lightning 真跑，★）
+- [x] M12 Ch7 7.5 读 DeepSeek V4 发布（Pro/Flash 参数重算 + 源码锚点，◆）
 - [ ] Phase G 开源 harness / 模型资产（G.1–G.5，真实文件真跑）
 - [ ] Backlog：持久化 / 断点续跑、agent trajectory eval、成本 / 延迟路由、提示注入与信任边界
 - [ ] 存量 ◇ 改造：5.2 / 5.8 → 代码分屏（★）；3.6 已完成

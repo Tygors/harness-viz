@@ -74,6 +74,8 @@ import { def as evalDef } from './36-eval/meta';
 import { EvalScene } from './36-eval/Scene';
 import { def as mapDef } from './37-map/meta';
 import { MapScene } from './37-map/Scene';
+import { def as deepseekDef } from './38-deepseek/meta';
+import { DeepSeekScene } from './38-deepseek/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
@@ -115,6 +117,7 @@ export const atoms: Atom[] = [
   { def: diffusionDef, Scene: DiffusionScene },
   { def: evalDef, Scene: EvalScene },
   { def: mapDef, Scene: MapScene },
+  { def: deepseekDef, Scene: DeepSeekScene },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));
