@@ -61,7 +61,7 @@
 
 **3.4 已落地**：`torch.optim` 真代码 + 手写 SGD / momentum / Adam 更新逐行走读；左栏同一初始化（two-moons MLP 2-64-64-2）三条真实 eval loss 曲线 + 参数 `layers.0.weight[0,0]` 的真实状态。真值：SGD (`lr .1`) 90% @95、momentum (`μ .9, lr .05`) @50、Adam (`lr .01`) @45；Adam t=1 偏差修正后 `Δp≈−lr`。实践衔接 Unsloth 默认 `adamw_8bit`（4B/参数）。
 
-**3.9 已落地**：真实 digits 蒸馏 + 真实 Qwen3.5-35B-A3B 权重量化。teacher 26,122 参数（98.0%）→ student 1,210 参数、仅 400 标签、同初始化：hard-label 94.2%，T=4/α=0.3 软目标 96.9%（+2.7pp）；示例样本 teacher 在 6/1 上 80/20，hard 学生 98% 押错，KD 学生保留 60% 给 6。量化：35.95B 参数 bf16 71.9 → int8 36.0 → int4 18.0 GB（group64 + scales 19.1）；真实 expert 权重 int8 per-tensor rel_mse 0.04%、int4 g64 0.94%；router top-8 重合 int8 96.0% / int4 g128 80.3% / int4 pt 47.3%。真值 `src/data/distill-quant.json`（kernel `tygors/harness-viz-distill-quant`）。
+**3.9 已落地**：蒸馏用 digits 小 MLP 演示机制（teacher 26,122 参数 98.0% → student 1,210 参数 / 400 标签：hard 94.2%、T=4/α=0.3 软目标 96.9%）；量化升级为**整模型** Qwen3.5-0.8B-Base PTQ：4K token 上 bf16 PPL 14.38、int8 g128 14.38、int4 g64 17.17（+19.4%）、int4 g128 17.68（+23.0%）、int4 per-tensor 3.5e6。只量化 LM Linear（497.6M/853.0M=58.3%），整模 1.71→0.98 GB（1.75×，不是 4×）；int4 分组生成仍连贯。真值 `src/data/distill-quant.json`（kernel `tygors/harness-viz-distill-quant`、`tygors/harness-viz-full-quant-0-8b`）。全量 Qwen 2B→0.8B LoRA KD 做过尝试但未赢 hard（19.17 vs KD 22.09/24.11），不放进页面，记录待换更大 teacher 再试。
 
 **3.8 已落地**：同家族真实对照 **Qwen3.5-9B（dense）↔ Qwen3.5-35B-A3B / 122B-A10B / 397B-A17B（MoE）**。逐模块读 `config.json` + safetensors 头：35B-A3B 存 256 专家/层共 32.21B（全模型 89.6%），router 每 token 选 top-8（3.125%）+ shared expert，text token 只激活 3.46B（9.6%）；122B 激活 9.77B、397B 激活 17.35B，与官方 A10B/A17B 吻合。左侧 dense FFN vs MoE router/expert 网格；中间存储≠计算（71.9 GB vs 每 token 20.7 GFLOP，dense 9B 为 19.3 GB / 53.7 GFLOP）；底部 5 模型激活比例阶梯。
 

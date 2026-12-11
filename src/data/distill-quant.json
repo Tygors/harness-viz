@@ -1,6 +1,6 @@
 {
- "schema": "harness-viz-distill-quant/v1",
- "distill": {
+ "schema": "harness-viz-distill-quant/v2",
+ "toy": {
   "dataset": "sklearn digits (8x8, 10 classes)",
   "split": {
    "train": 1347,
@@ -432,117 +432,57 @@
    ]
   }
  },
- "quant": {
-  "repo": "Qwen/Qwen3.5-35B-A3B",
-  "tensors": {
-   "expert_down_proj": {
-    "name": "layers.0.mlp.experts.down_proj[0]",
-    "shape": [
-     1,
-     2048,
-     512
-    ]
+ "full_quant": {
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "params": 852985920,
+  "quantized_params": 497614848,
+  "quantized_share": 0.5833799085452664,
+  "text": "Project Gutenberg #1342, first 4096 tokens",
+  "eval_tokens": 4096,
+  "schemes": [
+   {
+    "name": "bf16",
+    "bits": 16,
+    "group": null,
+    "ppl": 14.3816,
+    "nll": 2.66595
    },
-   "router_gate": {
-    "name": "layers.0.mlp.gate.weight",
-    "shape": [
-     256,
-     2048
-    ]
+   {
+    "name": "int8 group 128",
+    "bits": 8,
+    "group": 128,
+    "ppl": 14.3804,
+    "nll": 2.66587
+   },
+   {
+    "name": "int4 group 128",
+    "bits": 4,
+    "group": 128,
+    "ppl": 17.6837,
+    "nll": 2.87264
+   },
+   {
+    "name": "int4 group 64",
+    "bits": 4,
+    "group": 64,
+    "ppl": 17.1668,
+    "nll": 2.84298
+   },
+   {
+    "name": "int4 per-tensor",
+    "bits": 4,
+    "group": null,
+    "ppl": 3522787.2253,
+    "nll": 15.07476
    }
-  },
-  "schemes": {
-   "expert_down_proj": [
-    {
-     "name": "int8 per-tensor",
-     "bits": 8,
-     "group": null,
-     "rel_mse": 0.000399,
-     "rel_fro": 0.019977,
-     "cos": 0.999809,
-     "max_abs": 0.000348
-    },
-    {
-     "name": "int8 group 128",
-     "bits": 8,
-     "group": 128,
-     "rel_mse": 3.5e-05,
-     "rel_fro": 0.005947,
-     "cos": 0.999983,
-     "max_abs": 0.00034,
-     "schemes": 8192
-    },
-    {
-     "name": "int4 per-tensor",
-     "bits": 4,
-     "group": null,
-     "rel_mse": 0.131349,
-     "rel_fro": 0.36242,
-     "cos": 0.940032,
-     "max_abs": 0.006313
-    },
-    {
-     "name": "int4 group 64",
-     "bits": 4,
-     "group": 64,
-     "rel_mse": 0.009393,
-     "rel_fro": 0.096919,
-     "cos": 0.995351,
-     "max_abs": 0.006125,
-     "schemes": 16384
-    },
-    {
-     "name": "int4 group 128",
-     "bits": 4,
-     "group": 128,
-     "rel_mse": 0.011644,
-     "rel_fro": 0.107909,
-     "cos": 0.99424,
-     "max_abs": 0.006186,
-     "schemes": 8192
-    }
-   ],
-   "router_gate": [
-    {
-     "name": "int8 per-tensor",
-     "bits": 8,
-     "group": null,
-     "rel_mse": 0.000949,
-     "rel_fro": 0.0308,
-     "cos": 0.999528,
-     "max_abs": 0.00123,
-     "top8_overlap": 0.96
-    },
-    {
-     "name": "int4 per-tensor",
-     "bits": 4,
-     "group": null,
-     "rel_mse": 0.306354,
-     "rel_fro": 0.553493,
-     "cos": 0.869536,
-     "max_abs": 0.022321,
-     "top8_overlap": 0.4727
-    },
-    {
-     "name": "int4 group 128",
-     "bits": 4,
-     "group": 128,
-     "rel_mse": 0.026981,
-     "rel_fro": 0.164258,
-     "cos": 0.986787,
-     "max_abs": 0.022304,
-     "schemes": 4096,
-     "top8_overlap": 0.8027
-    }
-   ]
-  },
-  "model_params": 35951822704,
-  "memory_gb": {
-   "bf16": 71.9,
-   "int8": 35.95,
-   "int4": 17.98,
-   "int4_group128": 18.54,
-   "int4_group64": 19.1
+  ],
+  "generations": {
+   "bf16": " a vast, dynamic system governed by fundamental laws of physics. At its core, it is a collection of matter, energy",
+   "int4 group 64": " a vast, expanding system of galaxies, each containing billions of stars. The stars are the primary source of light for the"
   }
+ },
+ "sources": {
+  "toy": "kernel tygors/harness-viz-distill-quant (v5)",
+  "full_quant": "kernel tygors/harness-viz-full-quant-0-8b (v1, GPU)"
  }
 }
