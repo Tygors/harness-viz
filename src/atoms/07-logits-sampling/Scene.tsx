@@ -10,6 +10,7 @@ import { fonts, palette } from '../../scene/theme';
 
 
 const mono = fonts.mono;
+const PANEL = palette.surfaceAlt;
 const sans = fonts.sans;
 const BG = palette.bg;
 const CARD = palette.surface;
@@ -51,7 +52,7 @@ const SEEDS: ExampleSeed[] = [
     key: 'en',
     label: 'EN · nanoGPT',
     color: ACCENT,
-    tint: 'rgba(76,125,255,0.55)',
+    tint: 'rgba(0,122,204,0.55)',
     prompt: 'The capital of France is',
     r: 0.78,
     tokens: ['Paris', 'London', 'Lyon', 'a'],
@@ -61,7 +62,7 @@ const SEEDS: ExampleSeed[] = [
     key: 'zh',
     label: '中 · MiniMind',
     color: WARM,
-    tint: 'rgba(242,184,75,0.55)',
+    tint: 'rgba(220,220,170,0.55)',
     prompt: zhData.logits.prompt,
     // top-4 截断后重归一化；r 落在第二候选「最近」的区间
     r: 0.62,
@@ -122,10 +123,9 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
         minWidth: 0,
         display: 'flex',
         flexDirection: 'column',
-        background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-        boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+        background: CARD,
         border: `1px solid ${LINE}`,
-        borderRadius: 12,
+        borderRadius: 4,
         padding: 16,
       }}
     >
@@ -148,10 +148,10 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
         </span>
       </div>
 
-      <div style={{ opacity: logitsIn, marginTop: 14 }}>
+      <div style={{ opacity:  0.28 + 0.72 * logitsIn, marginTop: 14 }}>
         <StageTitle
           right={
-            <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '原始分数', 'raw scores')}
             </span>
           }
@@ -188,7 +188,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
 
       <div
         style={{
-          opacity: transIn,
+          opacity:  0.28 + 0.72 * transIn,
           display: 'flex',
           alignItems: 'center',
           gap: 8,
@@ -203,10 +203,10 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
         <span style={{ marginLeft: 'auto', color: ex.color }}>softmax(·/T)</span>
       </div>
 
-      <div style={{ opacity: probsIn }}>
+      <div style={{ opacity:  0.28 + 0.72 * probsIn }}>
         <StageTitle
           right={
-            <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '和 = 1', 'sum = 1')}
             </span>
           }
@@ -217,7 +217,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
           {ex.probs.map((p, i) => {
             const isChosen = i === ex.chosen && chosenIn > 0;
             const isTop = i === 0;
-            const color = isChosen || isTop ? ex.color : '#2B3648';
+            const color = isChosen || isTop ? ex.color : LINE;
             return (
               <div key={ex.tokens[i]} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span
@@ -238,8 +238,8 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
                   style={{
                     flex: 1,
                     height: 14,
-                    background: '#0C1119',
-                    borderRadius: 7,
+                    background: PANEL,
+                    borderRadius: 4,
                     overflow: 'hidden',
                   }}
                 >
@@ -248,7 +248,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
                       height: '100%',
                       width: `${(p / maxP) * 100 * barsGrow}%`,
                       background: color,
-                      borderRadius: 7,
+                      borderRadius: 4,
                       boxShadow: isChosen ? `0 0 12px ${ex.tint}` : undefined,
                     }}
                   />
@@ -267,7 +267,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
                 <span
                   style={{
                     width: 10,
-                    fontSize: 10,
+                    fontSize: 11,
                     color: ex.color,
                     opacity: isChosen ? chosenIn : 0,
                   }}
@@ -280,10 +280,10 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
         </div>
       </div>
 
-      <div style={{ opacity: cumIn, marginTop: 14 }}>
+      <div style={{ opacity:  0.28 + 0.72 * cumIn, marginTop: 14 }}>
         <StageTitle
           right={
-            <span style={{ fontFamily: mono, fontSize: 10, color: ex.color }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: ex.color }}>
               r = {ex.r.toFixed(2)}
             </span>
           }
@@ -298,7 +298,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
               left: `${rPos * 100}%`,
               transform: 'translateX(-50%)',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: INK,
               opacity: markerT > 0 ? 1 : 0,
               whiteSpace: 'nowrap',
@@ -310,7 +310,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
             style={{
               display: 'flex',
               height: 22,
-              borderRadius: 6,
+              borderRadius: 4,
               overflow: 'hidden',
               border: `1px solid ${LINE}`,
             }}
@@ -323,7 +323,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
                   style={{
                     width: `${p * 100}%`,
                     height: '100%',
-                    background: isChosen && chosenIn > 0 ? ex.tint : i % 2 === 0 ? '#1B2431' : '#222E3D',
+                    background: isChosen && chosenIn > 0 ? ex.tint : i % 2 === 0 ? PANEL : PANEL,
                   }}
                 />
               );
@@ -337,7 +337,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
               left: `${rPos * 100}%`,
               width: 2,
               background: INK,
-              boxShadow: '0 0 6px rgba(236,234,228,0.6)',
+              boxShadow: '0 0 6px rgba(212,212,212,0.6)',
             }}
           />
           <div
@@ -346,7 +346,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
               justifyContent: 'space-between',
               marginTop: 4,
               fontFamily: mono,
-              fontSize: 9,
+              fontSize: 11,
               color: MUTED,
             }}
           >
@@ -358,7 +358,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
 
       <div
         style={{
-          opacity: resultIn,
+          opacity:  0.28 + 0.72 * resultIn,
           marginTop: 'auto',
           paddingTop: 10,
           borderTop: `1px solid ${LINE}`,
@@ -367,7 +367,7 @@ function Column({ ex, frame, locale }: { ex: Sample; frame: number; locale: Loca
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
           <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>next =</span>
           <span style={{ fontFamily: mono, fontSize: 19, color: ex.color }}>"{chosenToken}"</span>
-          <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
+          <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>
             argmax "{ex.tokens[0]}"
           </span>
         </div>
@@ -410,9 +410,9 @@ function TempMini({
         flex: 1,
         minWidth: 0,
         padding: '8px 10px',
-        borderRadius: 8,
-        background: '#0C1119',
-        border: `1px solid ${active ? 'rgba(76,125,255,0.5)' : LINE}`,
+        borderRadius: 4,
+        background: PANEL,
+        border: `1px solid ${active ? 'rgba(0,122,204,0.5)' : LINE}`,
       }}
     >
       <div
@@ -426,20 +426,20 @@ function TempMini({
         <span style={{ fontFamily: mono, fontSize: 11, color: active ? ACCENT : MUTED }}>
           T = {T}
         </span>
-        <span style={{ fontSize: 10, color: active ? ACCENT : MUTED }}>{label}</span>
+        <span style={{ fontSize: 11, color: active ? ACCENT : MUTED }}>{label}</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
         {probs.map((p, i) => (
           <div
             key={i}
-            style={{ height: 5, borderRadius: 3, background: '#1A2330', overflow: 'hidden' }}
+            style={{ height: 5, borderRadius: 3, background: PANEL, overflow: 'hidden' }}
           >
             <div
               style={{
                 height: '100%',
                 width: `${p * 100 * grow}%`,
                 borderRadius: 3,
-                background: i === 0 ? ACCENT : '#3A4658',
+                background: i === 0 ? ACCENT : LINE,
               }}
             />
           </div>
@@ -471,7 +471,7 @@ function TempPanel({
         <span style={{ fontSize: 11, color: MUTED, letterSpacing: 1 }}>
           {tr(locale, '温度 T · 一把锐度旋钮', 'Temperature T · a sharpness dial')}
         </span>
-        <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
           {tr(locale, 'logits ÷ T → exp → 归一化（和仍为 1）', 'logits ÷ T → exp → normalize (still sums to 1)')}
         </span>
       </div>
@@ -504,30 +504,15 @@ export function LogitsSamplingScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 54,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>
-            2.3
-          </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>
-            {tr(locale, '采样', 'Sampling')}
-          </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
-            Logits → Softmax → Sampling
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
-          logits → probs → sample
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
+      
 
       <div
         style={{
@@ -536,10 +521,9 @@ export function LogitsSamplingScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 16,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 20,
         }}
       >
@@ -563,7 +547,7 @@ export function LogitsSamplingScene({ locale = 'zh' }: SceneProps) {
             alignItems: 'center',
             gap: 10,
             fontSize: 15,
-            color: '#C9D2E0',
+            color: INK,
           }}
         >
           <span

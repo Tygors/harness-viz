@@ -33,7 +33,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
       style={{
         flex: 'none',
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.5,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -51,8 +51,8 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
 function SectionHead({ tag, sub, color }: { tag: string; sub: string; color: string }) {
   return (
     <div style={{ width: 116, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: 1, color }}>{tag}</span>
-      <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 1, color }}>{tag}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -68,7 +68,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 13,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '8px 12px',
         opacity: active ? 1 : 0.54,
       }}
@@ -182,7 +182,7 @@ function RunRow({ run, color, show, locale }: {
       <span
         style={{
           fontFamily: mono,
-          fontSize: 8.5,
+          fontSize: 11,
           color: MUTED,
           flex: 'none',
           whiteSpace: 'nowrap',
@@ -194,7 +194,7 @@ function RunRow({ run, color, show, locale }: {
         style={{
           flex: 1,
           minWidth: 0,
-          fontSize: 10.5,
+          fontSize: 11,
           color: INK,
           whiteSpace: 'nowrap',
           overflow: 'hidden',
@@ -207,7 +207,7 @@ function RunRow({ run, color, show, locale }: {
         style={{
           flex: 'none',
           fontFamily: mono,
-          fontSize: 8.5,
+          fontSize: 11,
           color,
           whiteSpace: 'nowrap',
         }}
@@ -235,19 +235,19 @@ function TtsCard({ run, color, show, progress, locale }: {
         gap: 4,
         background: `linear-gradient(180deg, ${color}10, transparent 60%), ${CARD}`,
         border: `1px solid ${color}44`,
-        borderRadius: 8,
+        borderRadius: 4,
         padding: '7px 9px',
         opacity: show,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
         <Chip text={langLabel(locale, run.language)} color={color} />
-        <span style={{ fontSize: 10, color: INK, whiteSpace: 'nowrap' }}>{run.speaker}</span>
+        <span style={{ fontSize: 11, color: INK, whiteSpace: 'nowrap' }}>{run.speaker}</span>
         <span
           style={{
             marginLeft: 'auto',
             fontFamily: mono,
-            fontSize: 8,
+            fontSize: 11,
             color,
             whiteSpace: 'nowrap',
           }}
@@ -257,7 +257,7 @@ function TtsCard({ run, color, show, progress, locale }: {
       </div>
       <span
         style={{
-          fontSize: 10,
+          fontSize: 11,
           color: MUTED,
           whiteSpace: 'nowrap',
           overflow: 'hidden',
@@ -273,7 +273,7 @@ function TtsCard({ run, color, show, progress, locale }: {
           alignItems: 'center',
           gap: 8,
           fontFamily: mono,
-          fontSize: 8.5,
+          fontSize: 11,
           color: MUTED,
           whiteSpace: 'nowrap',
         }}
@@ -314,16 +314,16 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
         gap: 3,
         background: `linear-gradient(180deg, ${color}0F, transparent 70%), ${CARD}`,
         border: `1px solid ${color}3A`,
-        borderRadius: 7,
+        borderRadius: 4,
         padding: '6px 8px',
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
         <span style={{ width: 5, height: 5, borderRadius: 2, background: color, flex: 'none' }} />
-        <span style={{ fontFamily: mono, fontSize: 9, letterSpacing: 0.7, color }}>{title}</span>
+        <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.7, color }}>{title}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, whiteSpace: 'nowrap' }}>{front}</span>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: INK, whiteSpace: 'nowrap' }}>{pos}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>{front}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: INK, whiteSpace: 'nowrap' }}>{pos}</span>
     </div>
   );
 
@@ -341,27 +341,9 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>6.2</span>
-          <span
-            style={{
-              fontSize: 19,
-              fontWeight: 600,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            {tr(locale, '多模态 · 声音也是 token', 'Multimodal · sound is tokens too')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {MULTIMODAL.asr.model} · {MULTIMODAL.tts.model.split('/').pop()}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '13px 0' }} />
+      
 
       <div
         style={{
@@ -370,10 +352,9 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 7,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 10,
         }}
       >
@@ -400,11 +381,11 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
                 gap: 3,
                 background: PANEL,
                 border: `1px solid ${LINE}`,
-                borderRadius: 7,
+                borderRadius: 4,
                 padding: '6px 8px',
               }}
             >
-              <span style={{ fontFamily: mono, fontSize: 8.5, color: ACCENT, letterSpacing: 0.6 }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT, letterSpacing: 0.6 }}>
                 ONE CONTEXT
               </span>
               <div style={{ display: 'flex', gap: 2, flexWrap: 'wrap' }}>
@@ -421,7 +402,7 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
                   />
                 ))}
               </div>
-              <span style={{ fontFamily: mono, fontSize: 8, color: MUTED }}>same decoder</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>same decoder</span>
             </div>
           </div>
         </Band>
@@ -435,7 +416,7 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
           />
           <div style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
             <Mel rows={MULTIMODAL.asr.mel} color={WARM} reveal={0.3 + 0.7 * melReveal} />
-            <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED, whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
               log-mel · {cfg.chunk_length_s}s = {cfg.max_source_positions}{' '}
               {tr(locale, '位置', 'positions')}
             </span>
@@ -444,7 +425,7 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
             <RunRow run={human} color={WARM} show={p2} locale={locale} />
             <RunRow run={asrZh} color={TEAL} show={p2} locale={locale} />
             <RunRow run={asrEn} color={TEAL} show={p2} locale={locale} />
-            <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED, whiteSpace: 'nowrap', marginTop: 1 }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap', marginTop: 1 }}>
               {tr(locale, '真人 + 合成语音都真跑 · 语言 ID 由模型自己判断', 'real human + synthetic clips · model picks the language')}
             </span>
           </div>
@@ -489,7 +470,7 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 9,
+                  fontSize: 11,
                   letterSpacing: 0.6,
                   color: color as string,
                   border: `1px solid ${color}55`,
@@ -500,14 +481,14 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
               >
                 {label}
               </span>
-              {i < 4 && <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>→</span>}
+              {i < 4 && <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>→</span>}
             </span>
           ))}
           <span
             style={{
               marginLeft: 'auto',
               fontFamily: mono,
-              fontSize: 8.5,
+              fontSize: 11,
               color: MUTED,
               whiteSpace: 'nowrap',
               opacity: p4,

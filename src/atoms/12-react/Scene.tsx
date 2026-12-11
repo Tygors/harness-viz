@@ -46,7 +46,7 @@ function CycleNode({
     <div
       style={{
         border: `1px solid ${on ? color : LINE}`,
-        background: on ? '#121C2E' : PANEL,
+        background: on ? PANEL : PANEL,
         borderRadius: 9,
         padding: '7px 10px',
         opacity: on ? 1 : 0.55,
@@ -59,7 +59,7 @@ function CycleNode({
       <div
         style={{
           marginTop: 2,
-          fontSize: 10,
+          fontSize: 11,
           color: MUTED,
           whiteSpace: 'nowrap',
           overflow: 'hidden',
@@ -137,55 +137,16 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 44,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 16,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>5.3</span>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, 'Agent / ReAct', 'Agent / ReAct')}
-          </span>
-        </div>
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 11,
-            color: MUTED,
-            flex: 'none',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {tr(
-            locale,
-            'Thought → Action → Observation ↺',
-            'Thought → Action → Observation ↺',
-          )}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '18px 0' }} />
+      
 
       <div
         style={{
@@ -194,10 +155,9 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 12,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 16,
         }}
       >
@@ -278,7 +238,7 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
               style={{
                 textAlign: 'center',
                 fontFamily: mono,
-                fontSize: 10,
+                fontSize: 11,
                 color: stage >= 3 ? TEAL : MUTED,
                 opacity: stage >= 3 ? 0.9 : 0.5,
               }}
@@ -297,7 +257,7 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
               gap: 7,
               background: PANEL,
               border: `1px solid ${LINE}`,
-              borderRadius: 10,
+              borderRadius: 4,
               padding: 12,
               overflow: 'hidden',
             }}
@@ -308,7 +268,7 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
                 justifyContent: 'space-between',
                 gap: 8,
                 fontFamily: mono,
-                fontSize: 10,
+                fontSize: 11,
                 letterSpacing: 1,
                 color: MUTED,
                 flex: 'none',
@@ -355,11 +315,11 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
                       style={{
                         flex: 'none',
                         fontFamily: mono,
-                        fontSize: 10,
+                        fontSize: 11,
                         color: row.color,
                         border: `1px solid ${row.color}44`,
                         background: `${row.color}14`,
-                        borderRadius: 5,
+                        borderRadius: 3,
                         padding: '2px 6px',
                         whiteSpace: 'nowrap',
                       }}
@@ -372,7 +332,7 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
                         fontFamily: mono,
                         fontSize: 11,
                         lineHeight: 1.45,
-                        color: isFinal ? INK : '#C9D2E0',
+                        color: isFinal ? INK : INK,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -394,7 +354,7 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
             gap: 10,
             fontSize: 13,
             lineHeight: 1.4,
-            color: '#C9D2E0',
+            color: INK,
             flex: 'none',
           }}
         >
@@ -413,7 +373,7 @@ export function ReactScene({ locale = 'zh' }: SceneProps) {
               marginLeft: 'auto',
               flex: 'none',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: stage === 4 ? ACCENT : MUTED,
               opacity: stage === 4 ? 1 : 0.5,
               whiteSpace: 'nowrap',

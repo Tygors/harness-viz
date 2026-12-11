@@ -57,7 +57,7 @@ function Column({
         gap: 8,
         background: PANEL,
         border: `1px solid ${active ? color : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: 10,
         boxShadow: active ? `0 0 0 1px ${color}22, 0 10px 24px ${color}18` : 'none',
         opacity: active ? 1 : 0.74,
@@ -77,7 +77,7 @@ function Column({
         </span>
         <span
           style={{
-            fontSize: 10,
+            fontSize: 11,
             color: MUTED,
             whiteSpace: 'nowrap',
             overflow: 'hidden',
@@ -107,9 +107,9 @@ function Box({
   return (
     <div
       style={{
-        background: on ? '#121C2E' : 'transparent',
+        background: on ? PANEL : 'transparent',
         border: `1px solid ${on ? color : LINE}`,
-        borderRadius: 8,
+        borderRadius: 4,
         padding: '8px 9px',
         minWidth: 0,
       }}
@@ -139,7 +139,7 @@ function Box({
       <div
         style={{
           marginTop: 3,
-          fontSize: 10,
+          fontSize: 11,
           color: MUTED,
           whiteSpace: 'nowrap',
           overflow: 'hidden',
@@ -241,51 +241,16 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 44,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 16,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>5.5</span>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, 'MCP：统一插座', 'MCP: one socket')}
-          </span>
-        </div>
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 11,
-            color: MUTED,
-            flex: 'none',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {tr(locale, 'N×M → N+M · JSON-RPC 2.0', 'N×M → N+M · JSON-RPC 2.0')}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '18px 0' }} />
+      
 
       <div
         style={{
@@ -294,10 +259,9 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 12,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 16,
         }}
       >
@@ -371,15 +335,15 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
               <Box label="MCP CLIENT" sub="JSON-RPC" color={ACCENT} on={stage >= 2} />
               <div
                 style={{
-                  opacity: obsIn,
+                  opacity:  0.28 + 0.72 * obsIn,
                   transform: `translateY(${(1 - obsIn) * 5}px)`,
                   marginTop: 2,
-                  background: '#0B1A14',
+                  background: PANEL,
                   border: `1px solid ${TEAL}66`,
-                  borderRadius: 7,
+                  borderRadius: 4,
                   padding: '5px 8px',
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 11,
                   color: TEAL,
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -389,7 +353,7 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
                 obs · def parse_token_str(…)
               </div>
             </div>
-            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '模型不直连 server', 'model never talks to servers')}
             </span>
           </Column>
@@ -478,12 +442,12 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
                         style={{
                           flex: 'none',
                           fontFamily: mono,
-                          fontSize: 10,
+                          fontSize: 11,
                           letterSpacing: 0.5,
                           color: m.color,
                           background: `${m.color}14`,
                           border: `1px solid ${m.color}33`,
-                          borderRadius: 5,
+                          borderRadius: 3,
                           padding: '2px 6px',
                           whiteSpace: 'nowrap',
                         }}
@@ -495,9 +459,9 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
                           style={{
                             minWidth: 0,
                             fontFamily: mono,
-                            fontSize: 10,
+                            fontSize: 11,
                             lineHeight: 1.35,
-                            color: '#C9D2E0',
+                            color: INK,
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
@@ -511,7 +475,7 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
                 })
               )}
             </div>
-            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(
                 locale,
                 `stdio · JSON-RPC 2.0 · ${mcpCapture.protocolVersion}`,
@@ -550,9 +514,9 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
                   <div
                     key={server.name}
                     style={{
-                      background: on ? '#121C2E' : 'transparent',
+                      background: on ? PANEL : 'transparent',
                       border: `1px solid ${on ? server.color : LINE}`,
-                      borderRadius: 7,
+                      borderRadius: 4,
                       padding: '6px 8px',
                       minWidth: 0,
                       opacity: on ? 1 : 0.6,
@@ -579,7 +543,7 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
                       >
                         {server.name}
                       </span>
-                      <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none' }}>
+                      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none' }}>
                         MCP
                       </span>
                     </div>
@@ -591,8 +555,8 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
                         gap: 5,
                         minWidth: 0,
                         fontFamily: mono,
-                        fontSize: 10,
-                        color: showTools ? '#C9D2E0' : MUTED,
+                        fontSize: 11,
+                        color: showTools ? INK : MUTED,
                         opacity: showTools ? 1 : 0.55,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -612,7 +576,7 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
                 );
               })}
             </div>
-            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '一个 client ↔ 一个 server', 'one client ↔ one server')}
             </span>
           </Column>
@@ -625,7 +589,7 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
             gap: 10,
             fontSize: 13,
             lineHeight: 1.4,
-            color: '#C9D2E0',
+            color: INK,
             flex: 'none',
           }}
         >
@@ -644,7 +608,7 @@ export function McpScene({ locale = 'zh' }: SceneProps) {
               marginLeft: 'auto',
               flex: 'none',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: stage === 4 ? WARM : MUTED,
               opacity: stage === 4 ? 1 : 0.5,
               whiteSpace: 'nowrap',

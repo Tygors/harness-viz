@@ -46,7 +46,7 @@ function TokenBox({
         color: active ? color : INK,
         background: active ? `${color}14` : PANEL,
         border: `1px solid ${active ? color : LINE}`,
-        borderRadius: 5,
+        borderRadius: 3,
         whiteSpace: 'nowrap',
         overflow: 'hidden',
         textOverflow: 'ellipsis',
@@ -62,11 +62,11 @@ function Badge({ color, children }: { color: string; children: string }) {
     <span
       style={{
         fontFamily: mono,
-        fontSize: 9,
+        fontSize: 11,
         color,
         border: `1px solid ${color}33`,
         background: PANEL,
-        borderRadius: 6,
+        borderRadius: 4,
         padding: '2px 6px',
         whiteSpace: 'nowrap',
       }}
@@ -122,36 +122,9 @@ export function TrainDataScene({ focus = 'all', locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 12,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>3.1</span>
-          <span
-            style={{
-              fontSize: 19,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, '训练数据 · x → y', 'Training data · x → y')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          x = ids[:-1] · y = ids[1:]
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '14px 0' }} />
+      
 
       <div
         style={{
@@ -160,10 +133,9 @@ export function TrainDataScene({ focus = 'all', locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 10,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 14,
         }}
       >
@@ -192,14 +164,14 @@ export function TrainDataScene({ focus = 'all', locale = 'zh' }: SceneProps) {
                   <span
                     style={{
                       fontFamily: mono,
-                      fontSize: 10,
+                      fontSize: 11,
                       letterSpacing: 1,
                       color: loc === 'en' ? ACCENT : TEAL,
                     }}
                   >
                     {loc === 'en' ? 'EN' : '中文'}
                   </span>
-                  <span style={{ fontFamily: mono, fontSize: 9, color: MUTED }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                     {loc === 'en' ? 'char-level' : 'word / subword'}
                   </span>
                 </div>
@@ -225,7 +197,7 @@ export function TrainDataScene({ focus = 'all', locale = 'zh' }: SceneProps) {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                    <span style={{ fontFamily: mono, fontSize: 10, color: MUTED, width: 18 }}>x</span>
+                    <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, width: 18 }}>x</span>
                     <div style={{ flex: 1, display: 'flex', gap: 3, minWidth: 0 }}>
                       {xs.map((t, i) => {
                         const inWindow = stage === 3 && i < windowSize;
@@ -258,7 +230,7 @@ export function TrainDataScene({ focus = 'all', locale = 'zh' }: SceneProps) {
                               flex: 1,
                               textAlign: 'center',
                               fontFamily: mono,
-                              fontSize: 10,
+                              fontSize: 11,
                               color: visible ? (stage === 4 ? TEAL : WARM) : LINE,
                               opacity: visible ? 1 : 0.25,
                             }}
@@ -271,7 +243,7 @@ export function TrainDataScene({ focus = 'all', locale = 'zh' }: SceneProps) {
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                    <span style={{ fontFamily: mono, fontSize: 10, color: MUTED, width: 18 }}>y</span>
+                    <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, width: 18 }}>y</span>
                     <div style={{ flex: 1, display: 'flex', gap: 3, minWidth: 0 }}>
                       {ys.map((t, i) => {
                         const inWindow = stage === 3 && i < windowSize;
@@ -320,10 +292,10 @@ export function TrainDataScene({ focus = 'all', locale = 'zh' }: SceneProps) {
               flex: 'none',
             }}
           />
-          <span style={{ fontSize: 12, lineHeight: 1.4, color: '#C9D2E0', minWidth: 0 }}>{caption}</span>
+          <span style={{ fontSize: 12, lineHeight: 1.4, color: INK, minWidth: 0 }}>{caption}</span>
         </div>
 
-        <div style={{ flex: 'none', fontFamily: mono, fontSize: 8, color: MUTED, opacity: 0.85 }}>
+        <div style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED, opacity: 0.85 }}>
           {tr(
             locale,
             'code: nanoGPT get_batch · EN 字符级 / 中文词-子词 token',

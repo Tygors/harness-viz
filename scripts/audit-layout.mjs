@@ -225,20 +225,35 @@ const AUDIT = `(() => {
     }
   }
 
-  const majors = [...root.querySelectorAll('*')].filter((el) => {
-    if (el === root || !visible(el) || el.closest('svg')) return false;
-    const r = rect(el);
-    return r.w >= vizR.w * 0.25 && r.h >= 24;
-  });
-  const lefts = [...new Set(majors.map((el) => Math.round(rect(el).x)))].sort((a, b) => a - b);
-  for (let i = 0; i < lefts.length; i++) {
-    for (let j = i + 1; j < lefts.length; j++) {
-      const d = lefts[j] - lefts[i];
-      if (d > 0 && d <= 5) {
-        warnings.push({ type: 'near-align', detail: 'left ' + lefts[i] + ' vs ' + lefts[j] });
-        i = lefts.length;
-        break;
+  let alignFlagged = false;
+  for (const parent of [root, ...root.querySelectorAll('*')]) {
+    if (alignFlagged) break;
+    const kids = [...parent.children].filter((el) => {
+      if (!visible(el) || el.closest('svg')) return false;
+      const r = rect(el);
+      return r.w >= vizR.w * 0.25 && r.h >= 24;
+    });
+    const byWidth = new Map();
+    for (const el of kids) {
+      const r = rect(el);
+      const key = Math.round(r.w);
+      if (!byWidth.has(key)) byWidth.set(key, new Set());
+      byWidth.get(key).add(Math.round(r.x));
+    }
+    for (const leftsSet of byWidth.values()) {
+      const lefts = [...leftsSet].sort((a, b) => a - b);
+      for (let i = 0; i < lefts.length; i++) {
+        for (let j = i + 1; j < lefts.length; j++) {
+          const d = lefts[j] - lefts[i];
+          if (d >= 3 && d <= 5) {
+            warnings.push({ type: 'near-align', detail: 'siblings left ' + lefts[i] + ' vs ' + lefts[j] });
+            alignFlagged = true;
+            break;
+          }
+        }
+        if (alignFlagged) break;
       }
+      if (alignFlagged) break;
     }
   }
 

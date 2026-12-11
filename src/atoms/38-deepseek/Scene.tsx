@@ -54,7 +54,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
       style={{
         flex: 'none',
         fontFamily: mono,
-        fontSize: 10,
+        fontSize: 11,
         letterSpacing: 0.4,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -73,7 +73,7 @@ function SectionHead({ tag, sub, color }: { tag: string; sub: string; color: str
   return (
     <div style={{ width: 118, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
       <span style={{ fontFamily: mono, fontSize: 13, letterSpacing: 1, color }}>{tag}</span>
-      <span style={{ fontFamily: mono, fontSize: 10.5, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -89,7 +89,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 14,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '10px 14px',
         opacity: active ? 1 : 0.72,
       }}
@@ -108,7 +108,7 @@ function StackBar({ experts, total, color, label }: {
   const share = experts / total;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 3, width: 250 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 10 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 11 }}>
         <span style={{ color }}>{label}</span>
         <span style={{ color: MUTED }}>{pct(share)} experts</span>
       </div>
@@ -116,7 +116,7 @@ function StackBar({ experts, total, color, label }: {
         <div style={{ width: `${share * 100}%`, background: color }} />
         <div style={{ flex: 1, background: `${VIOLET}66` }} />
       </div>
-      <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
         {f(experts)} stored experts · {f(total - experts)} other
       </span>
     </div>
@@ -168,27 +168,9 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>7.5</span>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            {tr(locale, '读更新日志 · DeepSeek V4 的 Pro 与 Flash', 'Reading a release · DeepSeek V4 Pro & Flash')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          deepseek-ai/DeepSeek-V4-Pro · {D.license} · {tr(locale, '抓取', 'fetched')} {D.fetched}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '10px 0' }} />
+      
 
       <div
         style={{
@@ -197,10 +179,9 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 6,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 9,
         }}
       >
@@ -216,7 +197,7 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
                       width: 64,
                       flex: 'none',
                       fontFamily: mono,
-                      fontSize: 9.5,
+                      fontSize: 11,
                       color: STATUS_COLOR[c.status],
                       opacity: clamp01((p1 - i * 0.05) * 3),
                     }}
@@ -248,11 +229,11 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
                 gap: 4,
                 background: `linear-gradient(180deg, ${ACCENT}0D, transparent 70%), ${PANEL}`,
                 border: `1px solid ${ACCENT}33`,
-                borderRadius: 7,
+                borderRadius: 4,
                 padding: '6px 9px',
               }}
             >
-              <span style={{ fontFamily: mono, fontSize: 10.5, color: ACCENT }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT }}>
                 {tr(locale, '同一份更新日志，两个尺寸', 'one release, two sizes')}
               </span>
               {[
@@ -261,11 +242,11 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
                 ['DeepSeek-V3.2', `${V.card_total} · ${V.card_active}`, `${V.context} · FP8`],
               ].map(([name, scale, prec], i) => (
                 <div key={name} style={{ display: 'flex', alignItems: 'baseline', gap: 8, opacity: clamp01((p1 - i * 0.12) * 3) }}>
-                  <span style={{ fontFamily: mono, fontSize: 10.5, color: i === 2 ? MUTED : INK, width: 132, flex: 'none' }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: i === 2 ? MUTED : INK, width: 132, flex: 'none' }}>
                     {name}
                   </span>
-                  <span style={{ fontFamily: mono, fontSize: 10.5, color: i === 2 ? MUTED : TEAL }}>{scale}</span>
-                  <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 9.5, color: MUTED }}>{prec}</span>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: i === 2 ? MUTED : TEAL }}>{scale}</span>
+                  <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>{prec}</span>
                 </div>
               ))}
             </div>
@@ -277,20 +258,20 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
           <SectionHead tag="VERIFY" color={TEAL} sub={tr(locale, '用 config 重算参数', 'recompute from config')} />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 16, opacity: p2 }}>
             <div style={{ width: 530, flex: 'none', display: 'flex', flexDirection: 'column', gap: 2 }}>
-              <div style={{ display: 'flex', gap: 8, fontFamily: mono, fontSize: 9.5, color: MUTED, paddingBottom: 2 }}>
+              <div style={{ display: 'flex', gap: 8, fontFamily: mono, fontSize: 11, color: MUTED, paddingBottom: 2 }}>
                 <span style={{ width: 122 }} />
                 <span style={{ width: 66, textAlign: 'right' }}>Pro</span>
                 <span style={{ width: 66, textAlign: 'right' }}>Flash</span>
               </div>
               {rows.map((r) => (
                 <div key={r.label} style={{ display: 'flex', gap: 8, alignItems: 'baseline' }}>
-                  <span style={{ width: 122, flex: 'none', fontFamily: mono, fontSize: 10, color: r.accent ? INK : MUTED }}>
+                  <span style={{ width: 122, flex: 'none', fontFamily: mono, fontSize: 11, color: r.accent ? INK : MUTED }}>
                     {r.label}
                   </span>
-                  <span style={{ width: 66, textAlign: 'right', fontFamily: mono, fontSize: 10.5, color: r.accent ? TEAL : INK }}>
+                  <span style={{ width: 66, textAlign: 'right', fontFamily: mono, fontSize: 11, color: r.accent ? TEAL : INK }}>
                     {r.pro}
                   </span>
-                  <span style={{ width: 66, textAlign: 'right', fontFamily: mono, fontSize: 10.5, color: r.accent ? TEAL : INK }}>
+                  <span style={{ width: 66, textAlign: 'right', fontFamily: mono, fontSize: 11, color: r.accent ? TEAL : INK }}>
                     {r.flash}
                   </span>
                 </div>
@@ -304,7 +285,7 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <StackBar experts={P.recompute.stored_experts} total={P.hf_total} color={TEAL} label="V4-Pro" />
               <StackBar experts={F.recompute.stored_experts} total={F.hf_total} color={TEAL} label="V4-Flash" />
-              <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 {tr(locale, '专家占参数 97.0% / 95.6%', 'experts are 97.0% / 95.6% of params')}
               </span>
             </div>
@@ -331,7 +312,7 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
                   minWidth: 0,
                   background: PANEL,
                   border: `1px solid ${VIOLET}33`,
-                  borderRadius: 5,
+                  borderRadius: 3,
                   padding: '6px 10px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -339,7 +320,7 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, minWidth: 0 }}>
-                  <span style={{ fontFamily: mono, fontSize: 10, color: VIOLET, flex: 'none' }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: VIOLET, flex: 'none' }}>
                     L{c.line}
                   </span>
                   <span
@@ -354,14 +335,14 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
                   >
                     {c.symbol}
                   </span>
-                  <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 9.5, color: MUTED, flex: 'none' }}>
+                  <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none' }}>
                     {c.maps}
                   </span>
                 </div>
                 <span
                   style={{
                     fontFamily: mono,
-                    fontSize: 9.5,
+                    fontSize: 11,
                     color: MUTED,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
@@ -385,14 +366,14 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
                   <Chip key={s.key} text={`${s.n} ${s.label}`} color={STATUS_COLOR[s.key]} filled={s.key !== 'claim'} />
                 ))}
               </div>
-              <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 {tr(locale, '仅声明：', 'claim only: ')}
                 {D.claims
                   .filter((c) => c.status === 'claim')
                   .map((c) => claimLabel(c, locale))
                   .join(' · ')}
               </span>
-              <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED, lineHeight: 1.35 }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>
                 {tr(
                   locale,
                   '训练代码未随权重发布 → 优化器 / 数据 / RL 只能算 claim',
@@ -401,18 +382,18 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
               </span>
             </div>
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
-              <span style={{ fontFamily: mono, fontSize: 10.5, color: WARM }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: WARM }}>
                 {tr(locale, 'benchmark 先看 shots（来自同一张模型卡）', 'benchmarks carry shots (from the same card)')}
               </span>
               {D.benchmarks.map((b) => (
                 <div key={b.name} style={{ display: 'flex', alignItems: 'baseline', gap: 7, minWidth: 0 }}>
-                  <span style={{ width: 130, flex: 'none', fontFamily: mono, fontSize: 10.5, color: INK, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <span style={{ width: 130, flex: 'none', fontFamily: mono, fontSize: 11, color: INK, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {b.name}
                   </span>
-                  <span style={{ width: 50, flex: 'none', fontFamily: mono, fontSize: 9.5, color: MUTED }}>
+                  <span style={{ width: 50, flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED }}>
                     {b.shots}
                   </span>
-                  <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                     {b.v32} → <span style={{ color: TEAL }}>{b.pro}</span>
                   </span>
                 </div>

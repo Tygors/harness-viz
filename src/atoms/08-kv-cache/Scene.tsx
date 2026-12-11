@@ -75,7 +75,7 @@ function Stat({
       style={{
         background: PANEL,
         border: `1px solid ${LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '14px 16px',
         display: 'flex',
         flexDirection: 'column',
@@ -88,7 +88,7 @@ function Stat({
         <span style={{ fontFamily: mono, fontSize: 32, fontWeight: 600, color }}>{value}</span>
         {unit && <span style={{ fontFamily: mono, fontSize: 12, color: MUTED }}>{unit}</span>}
       </div>
-      <span style={{ fontSize: 10, color: MUTED }}>{sub}</span>
+      <span style={{ fontSize: 11, color: MUTED }}>{sub}</span>
     </div>
   );
 }
@@ -149,7 +149,7 @@ function CostRow({
                 flex: groups[gi],
                 textAlign: 'center',
                 fontFamily: mono,
-                fontSize: 10,
+                fontSize: 11,
                 color: MUTED,
               }}
             >
@@ -197,7 +197,7 @@ function LoopLog({
       <span
         style={{
           fontFamily: mono,
-          fontSize: 10,
+          fontSize: 11,
           color: MUTED,
           letterSpacing: 1,
           textAlign: 'center',
@@ -219,17 +219,17 @@ function LoopLog({
               alignItems: 'center',
               gap: 10,
               padding: '4px 10px',
-              borderRadius: 6,
+              borderRadius: 4,
               background: current
                 ? r.kind === 'prefill'
-                  ? 'rgba(76,125,255,0.10)'
-                  : 'rgba(242,184,75,0.10)'
+                  ? 'rgba(0,122,204,0.10)'
+                  : 'rgba(220,220,170,0.10)'
                 : 'transparent',
-              border: `1px solid ${current ? (r.kind === 'prefill' ? 'rgba(76,125,255,0.4)' : 'rgba(242,184,75,0.4)') : 'transparent'}`,
+              border: `1px solid ${current ? (r.kind === 'prefill' ? 'rgba(0,122,204,0.4)' : 'rgba(220,220,170,0.4)') : 'transparent'}`,
               opacity: on ? 1 : 0.2,
             }}
           >
-            <span style={{ fontFamily: mono, fontSize: 10, width: 52, color: tone }}>{r.kind}</span>
+            <span style={{ fontFamily: mono, fontSize: 11, width: 52, color: tone }}>{r.kind}</span>
             <span style={{ fontFamily: mono, fontSize: 12, color: MUTED }}>{r.input}</span>
             <span style={{ fontSize: 11, color: MUTED }}>→</span>
             <span style={{ fontFamily: mono, fontSize: 13, color: on ? INK : MUTED }}>{r.output}</span>
@@ -266,7 +266,7 @@ function StreamBar({
         padding: '10px 14px',
         background: PANEL,
         border: `1px solid ${LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
       }}
     >
       <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT, letterSpacing: 1, flex: 'none' }}>
@@ -291,7 +291,7 @@ function StreamBar({
         ))}
         <span style={{ color: ACCENT, opacity: caretOn ? 1 : 0.15 }}>▌</span>
       </div>
-      <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 10, color: MUTED, flex: 'none' }}>
+      <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none' }}>
         1 token / chunk
       </span>
     </div>
@@ -364,30 +364,15 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 54,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>
-            2.4
-          </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>
-            {tr(locale, '自回归', 'Autoregressive')}
-          </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
-            Streaming + KV cache
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
-          prefill → decode → stream
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
+      
 
       <div
         style={{
@@ -397,10 +382,9 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 14,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 20,
         }}
       >
@@ -422,8 +406,8 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                 padding: '4px 10px',
                 borderRadius: 999,
                 color: liveColor,
-                background: decoding ? 'rgba(242,184,75,0.10)' : 'rgba(76,125,255,0.10)',
-                border: `1px solid ${decoding ? 'rgba(242,184,75,0.5)' : 'rgba(76,125,255,0.5)'}`,
+                background: decoding ? 'rgba(220,220,170,0.10)' : 'rgba(0,122,204,0.10)',
+                border: `1px solid ${decoding ? 'rgba(220,220,170,0.5)' : 'rgba(0,122,204,0.5)'}`,
               }}
             >
               {fedLabel}
@@ -458,7 +442,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                     key={`n-${i}`}
                     style={{
                       fontFamily: mono,
-                      fontSize: 10,
+                      fontSize: 11,
                       color: MUTED,
                       textAlign: 'center',
                     }}
@@ -467,7 +451,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                   </span>
                 ))}
 
-                <span style={{ fontSize: 10, color: MUTED, textAlign: 'right', paddingRight: 6 }}>
+                <span style={{ fontSize: 11, color: MUTED, textAlign: 'right', paddingRight: 6 }}>
                   token
                 </span>
                 {positions.map((i) => {
@@ -491,21 +475,21 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                         justifyContent: 'center',
                         padding: '0 8px',
                         boxSizing: 'border-box',
-                        borderRadius: 8,
+                        borderRadius: 4,
                         fontFamily: mono,
                         fontSize: 14,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         minWidth: 34,
-                        color: token ? (isPrompt ? INK : WARM) : 'rgba(139,150,168,0.35)',
+                        color: token ? (isPrompt ? INK : WARM) : 'rgba(157,157,157,0.35)',
                         background: token
                           ? isPrompt
-                            ? 'rgba(76,125,255,0.12)'
-                            : 'rgba(242,184,75,0.12)'
+                            ? 'rgba(0,122,204,0.12)'
+                            : 'rgba(220,220,170,0.12)'
                           : 'transparent',
                         border: token
-                          ? `1px solid ${isPrompt ? 'rgba(76,125,255,0.55)' : 'rgba(242,184,75,0.55)'}`
+                          ? `1px solid ${isPrompt ? 'rgba(0,122,204,0.55)' : 'rgba(220,220,170,0.55)'}`
                           : '1px dashed #1E2833',
                         opacity: token
                           ? isPrompt
@@ -517,7 +501,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                         boxShadow:
                           fed && token
                             ? `0 0 ${8 + 6 * pulse}px ${
-                                isPrompt ? 'rgba(76,125,255,0.55)' : 'rgba(242,184,75,0.5)'
+                                isPrompt ? 'rgba(0,122,204,0.55)' : 'rgba(220,220,170,0.5)'
                               }`
                             : 'none',
                         outline: fed && token ? `1.5px solid ${liveColor}` : '1.5px solid transparent',
@@ -531,7 +515,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                 <span
                   style={{
                     fontFamily: mono,
-                    fontSize: 10,
+                    fontSize: 11,
                     color: ACCENT,
                     textAlign: 'right',
                     paddingRight: 6,
@@ -548,12 +532,12 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                       style={{
                         height: 30,
                         boxSizing: 'border-box',
-                        borderRadius: 6,
+                        borderRadius: 4,
                         background: filled
-                          ? `rgba(76,125,255,${0.1 + 0.22 * fill})`
-                          : 'rgba(12,17,25,0.6)',
+                          ? `rgba(0,122,204,${0.1 + 0.22 * fill})`
+                          : 'rgba(45,45,48,0.6)',
                         border: filled
-                          ? `1px solid rgba(76,125,255,${0.35 + 0.35 * fill})`
+                          ? `1px solid rgba(0,122,204,${0.35 + 0.35 * fill})`
                           : '1px dashed #1E2833',
                         opacity: filled ? 0.3 + 0.7 * fill : 0.5,
                       }}
@@ -564,7 +548,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                 <span
                   style={{
                     fontFamily: mono,
-                    fontSize: 10,
+                    fontSize: 11,
                     color: TEAL,
                     textAlign: 'right',
                     paddingRight: 6,
@@ -581,12 +565,12 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                       style={{
                         height: 30,
                         boxSizing: 'border-box',
-                        borderRadius: 6,
+                        borderRadius: 4,
                         background: filled
-                          ? `rgba(95,208,168,${0.08 + 0.2 * fill})`
-                          : 'rgba(12,17,25,0.6)',
+                          ? `rgba(78,201,176,${0.08 + 0.2 * fill})`
+                          : 'rgba(45,45,48,0.6)',
                         border: filled
-                          ? `1px solid rgba(95,208,168,${0.3 + 0.35 * fill})`
+                          ? `1px solid rgba(78,201,176,${0.3 + 0.35 * fill})`
                           : '1px dashed #1E2833',
                         opacity: filled ? 0.3 + 0.7 * fill : 0.5,
                       }}
@@ -594,7 +578,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                   );
                 })}
 
-                <span style={{ fontSize: 10, color: MUTED, textAlign: 'right', paddingRight: 6 }}>
+                <span style={{ fontSize: 11, color: MUTED, textAlign: 'right', paddingRight: 6 }}>
                   {tr(locale, '前向', 'fwd')}
                 </span>
                 {positions.map((i) => {
@@ -641,7 +625,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                     width: 10,
                     height: 10,
                     borderRadius: 3,
-                    background: 'rgba(76,125,255,0.5)',
+                    background: 'rgba(0,122,204,0.5)',
                   }}
                 />
                 K cache
@@ -652,7 +636,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                     width: 10,
                     height: 10,
                     borderRadius: 3,
-                    background: 'rgba(95,208,168,0.5)',
+                    background: 'rgba(78,201,176,0.5)',
                   }}
                 />
                 V cache
@@ -711,7 +695,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
               style={{
                 padding: '10px 12px',
                 border: `1px solid ${LINE}`,
-                borderRadius: 10,
+                borderRadius: 4,
                 background: PANEL,
                 fontSize: 11,
                 lineHeight: 1.5,
@@ -742,7 +726,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
             alignItems: 'center',
             gap: 10,
             fontSize: 15,
-            color: '#C9D2E0',
+            color: INK,
           }}
         >
           <span
@@ -762,11 +746,11 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
             style={{
               position: 'absolute',
               inset: 0,
-              borderRadius: 12,
+              borderRadius: 4,
               background: CARD,
               border: `1px solid ${LINE}`,
               padding: 34,
-              opacity: overlayIn,
+              opacity:  0.28 + 0.72 * overlayIn,
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
@@ -800,7 +784,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
               label={tr(locale, '无 KV cache', 'no KV cache')}
               labelColor={MUTED}
               groups={noCacheSteps}
-              colors={noCacheSteps.map(() => '#5A6577')}
+              colors={noCacheSteps.map(() => MUTED)}
               groupLabels={noCacheSteps.map(String)}
               total={tr(locale, `${noCacheTotal} 次`, `${noCacheTotal}`)}
               frame={frame}
@@ -836,7 +820,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                 {tr(locale, 'decode · 每步 1 个', 'decode · 1 per step')}
               </span>
               <span style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ width: 10, height: 10, borderRadius: 3, background: '#5A6577' }} />
+                <span style={{ width: 10, height: 10, borderRadius: 3, background: MUTED }} />
                 {tr(locale, '无 cache · 每步重算全前缀', 'no cache · recompute the prefix')}
               </span>
             </div>
@@ -867,7 +851,7 @@ export function KvCacheScene({ locale = 'zh' }: SceneProps) {
                   `With cache: prefill ${promptLen} + ${gen.length} decode steps × 1 = ${cacheTotal}.`,
                 )}
               </span>
-              <span style={{ color: '#C9D2E0' }}>
+              <span style={{ color: INK }}>
                 {tr(
                   locale,
                   '注意：attention 仍随历史长度线性增长（Q=1，K/V=T）；省掉的是前缀的重复投影 / FFN 与显存带宽。',

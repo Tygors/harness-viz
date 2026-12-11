@@ -78,7 +78,19 @@ const strat = (b: Block, name: string) => b.strategies.find((s) => s.name === na
 
 function Label({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 9, color: color ?? MUTED, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-block',
+        maxWidth: '100%',
+        fontFamily: mono,
+        fontSize: 11,
+        color: color ?? MUTED,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        verticalAlign: 'bottom',
+      }}
+    >
       {children}
     </span>
   );
@@ -89,7 +101,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
     <span
       style={{
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.5,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -115,7 +127,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 14,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '9px 13px',
         opacity: active ? 1 : 0.55,
       }}
@@ -128,11 +140,11 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
 function Header({ title, big, unit, sub }: { title: string; big: string; unit: string; sub: string }) {
   return (
     <div style={{ width: 154, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
       <div style={{ fontFamily: mono, fontSize: 25, color: INK, lineHeight: 1.05 }}>
         {big} <span style={{ fontSize: 11, color: MUTED }}>{unit}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -143,7 +155,7 @@ function NeedleBadge({ kept, turn, locale }: { kept: boolean; turn: number; loca
     <span
       style={{
         fontFamily: mono,
-        fontSize: 8.5,
+        fontSize: 11,
         color: kept ? BG : color,
         background: kept ? color : 'transparent',
         border: `1px solid ${color}`,
@@ -201,7 +213,7 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
   const strategies = [
     {
       name: 'TRUNCATE',
-      desc: tr(locale, '丢最旧，保留最近', 'drop oldest, keep newest'),
+      desc: tr(locale, '丢最旧', 'drop oldest'),
       color: PINK,
       kept: trunc.kept_tokens,
       turns: trunc.history_turns_kept,
@@ -271,19 +283,9 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>4.4</span>
-          <span style={{ fontSize: 19, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, '上下文窗口 · 256K 不是无限的', 'Context window · 256K is not infinite')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {DATA.model} · max_position_embeddings
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '13px 0' }} />
+      
 
       <div
         style={{
@@ -292,10 +294,9 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 11,
         }}
       >
@@ -308,7 +309,7 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
             sub={`Qwen3.5-9B · vocab ${fmt(DATA.vocab)}`}
           />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div style={{ display: 'flex', height: 30, borderRadius: 4, overflow: 'hidden', background: '#1A2330' }}>
+            <div style={{ display: 'flex', height: 30, borderRadius: 4, overflow: 'hidden', background: PANEL }}>
               <div style={{ width: `${(fixed / CONTEXT) * p1 * 100}%`, minWidth: p1 > 0.9 ? 2 : 0, background: ACCENT }} />
               <div
                 style={{
@@ -335,7 +336,7 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
                   <span style={{ width: 62, flex: 'none' }}>
                     <Label>{o.key}</Label>
                   </span>
-                  <div style={{ flex: 1, height: 6, background: '#182230', borderRadius: 2, overflow: 'hidden' }}>
+                  <div style={{ flex: 1, height: 6, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                     <div style={{ width: `${(o.v / overTotal) * 100 * p1}%`, height: '100%', background: o.color, opacity: 0.9 }} />
                   </div>
                   <span style={{ width: 42, textAlign: 'right', flex: 'none' }}>
@@ -355,7 +356,7 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
               <Chip text={`中 ${parallelTokensZh} tok`} color={TEAL} />
               <Chip text={`${DATA.parallel.zh_chars} chars`} color={MUTED} />
             </div>
-            <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, lineHeight: 1.35 }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>
               {tr(
                 locale,
                 `token 相同，字符差 ${charRatio.toFixed(1)}×`,
@@ -418,7 +419,7 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
                   right: 2,
                   top: `calc(${windowY * 100}% - 12px)`,
                   fontFamily: mono,
-                  fontSize: 8,
+                  fontSize: 11,
                   color: PINK,
                   opacity: p2,
                 }}
@@ -442,7 +443,7 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
                   bottom: 0,
                   transform: 'translateX(-50%)',
                   fontFamily: mono,
-                  fontSize: 8,
+                  fontSize: 11,
                   color: WARM,
                   whiteSpace: 'nowrap',
                   opacity: p2,
@@ -463,7 +464,7 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
                       i === b.needle_turn
                         ? WARM
                         : i < trunc.dropped_turns
-                          ? '#482736'
+                          ? PANEL
                           : `${ACCENT}${i < b.overflow_turn ? 'AA' : '55'}`,
                     opacity: i === b.needle_turn ? 1 : 0.85,
                   }}
@@ -498,10 +499,10 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
               <div key={s.name} style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 8, opacity: s.p }}>
                 <div style={{ width: 116, flex: 'none', display: 'flex', flexDirection: 'column', gap: 1 }}>
                   <Label color={s.color}>{s.name}</Label>
-                  <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, whiteSpace: 'nowrap' }}>{s.desc}</span>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>{s.desc}</span>
                 </div>
                 <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
-                  <div style={{ height: 10, background: '#182230', borderRadius: 2, overflow: 'hidden', display: 'flex' }}>
+                  <div style={{ height: 10, background: PANEL, borderRadius: 2, overflow: 'hidden', display: 'flex' }}>
                     <div style={{ width: `${(fixed / CONTEXT) * 100}%`, minWidth: 2, background: ACCENT }} />
                     <div
                       style={{
@@ -544,7 +545,7 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ width: 100, flex: 'none' }}>
                   <Label color={row.color}>{row.key}</Label>
                 </span>
-                <div style={{ flex: 1, height: 11, background: '#182230', borderRadius: 2, overflow: 'hidden' }}>
+                <div style={{ flex: 1, height: 11, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                   <div
                     style={{
                       width: `${(row.tokens / CONTEXT) * 100 * (i === 0 ? p4 : progressAt(frame, 262 + i * 8))}%`,
@@ -563,14 +564,14 @@ export function ContextWindowScene({ locale = 'zh' }: SceneProps) {
               <span style={{ width: 100, flex: 'none' }}>
                 <Label>{tr(locale, '128K 窗口', '128K window')}</Label>
               </span>
-              <div style={{ flex: 1, height: 11, background: '#182230', borderRadius: 2, overflow: 'hidden' }}>
+              <div style={{ flex: 1, height: 11, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                 <div style={{ width: `${50 * p4}%`, height: '100%', background: `${MUTED}77` }} />
               </div>
               <span style={{ width: 52, textAlign: 'right', flex: 'none' }}>
                 <Label color={MUTED}>{KV.ctx_gib / 2} GiB</Label>
               </span>
             </div>
-            <span style={{ fontFamily: mono, fontSize: 8.5, color: '#C9D2E0', lineHeight: 1.35, marginTop: 1 }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: INK, lineHeight: 1.35, marginTop: 1 }}>
               {tr(
                 locale,
                 `截断几乎不省显存（${gibStr(trunc.kept_tokens)} GiB）；检索只留 ${fmt(retrHistory)} token，KV 降到 ${gibStr(retr.kept_tokens)} GiB。`,

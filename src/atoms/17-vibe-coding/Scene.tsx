@@ -48,7 +48,7 @@ function Pill({ children, color }: { children: ReactNode; color: string }) {
         minWidth: 0,
         border: `1px solid ${color}55`,
         background: `${color}14`,
-        borderRadius: 7,
+        borderRadius: 4,
         padding: '5px 9px',
         fontFamily: mono,
         fontSize: 11,
@@ -79,7 +79,7 @@ function Arr({ label }: { label?: string }) {
         textOverflow: 'ellipsis',
       }}
     >
-      ↓{label ? <span style={{ fontSize: 9, marginLeft: 4 }}>{label}</span> : null}
+      ↓{label ? <span style={{ fontSize: 11, marginLeft: 4 }}>{label}</span> : null}
     </div>
   );
 }
@@ -112,7 +112,7 @@ function Card({
         gap: 8,
         background: PANEL,
         border: `1px solid ${active ? color : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: 12,
         boxShadow: active ? `0 0 0 1px ${color}22, 0 12px 28px ${color}1c` : 'none',
         opacity: active ? 1 : 0.66,
@@ -132,7 +132,7 @@ function Card({
         </span>
         <span
           style={{
-            fontSize: 10,
+            fontSize: 11,
             color: MUTED,
             minWidth: 0,
             whiteSpace: 'nowrap',
@@ -147,7 +147,7 @@ function Card({
             marginLeft: 'auto',
             flex: 'none',
             fontFamily: mono,
-            fontSize: 9,
+            fontSize: 11,
             color: active ? color : MUTED,
             border: `1px solid ${active ? color : LINE}44`,
             borderRadius: 999,
@@ -159,7 +159,7 @@ function Card({
         </span>
       </div>
       {children}
-      <span style={{ flex: 'none', fontFamily: mono, fontSize: 10, color: MUTED }}>
+      <span style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED }}>
         {footer}
       </span>
     </div>
@@ -224,51 +224,16 @@ export function VibeCodingScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 44,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 16,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>5.8</span>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, 'Vibe Coding', 'Vibe coding')}
-          </span>
-        </div>
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 11,
-            color: MUTED,
-            flex: 'none',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {tr(locale, 'describe → run → watch', 'describe → run → watch')}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '18px 0' }} />
+      
 
       <div
         style={{
@@ -277,10 +242,9 @@ export function VibeCodingScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 12,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 16,
         }}
       >
@@ -329,7 +293,7 @@ export function VibeCodingScene({ locale = 'zh' }: SceneProps) {
                 flexDirection: 'column',
                 justifyContent: 'center',
                 gap: 6,
-                opacity: vibeIn,
+                opacity:  0.28 + 0.72 * vibeIn,
                 transform: `translateY(${(1 - vibeIn) * 6}px)`,
               }}
             >
@@ -342,7 +306,7 @@ export function VibeCodingScene({ locale = 'zh' }: SceneProps) {
                 style={{
                   textAlign: 'center',
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 11,
                   color: TEAL,
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -361,8 +325,8 @@ export function VibeCodingScene({ locale = 'zh' }: SceneProps) {
             style={{
               flex: 'none',
               fontFamily: mono,
-              fontSize: 10,
-              color: pos < 50 ? MUTED : '#C9D2E0',
+              fontSize: 11,
+              color: pos < 50 ? MUTED : INK,
               whiteSpace: 'nowrap',
             }}
           >
@@ -399,7 +363,7 @@ export function VibeCodingScene({ locale = 'zh' }: SceneProps) {
             style={{
               flex: 'none',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: pos >= 50 ? TEAL : MUTED,
               whiteSpace: 'nowrap',
             }}
@@ -441,11 +405,11 @@ export function VibeCodingScene({ locale = 'zh' }: SceneProps) {
                   opacity: o,
                   transform: `translateY(${(1 - o) * 4}px)`,
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 11,
                   color,
                   border: `1px solid ${color}33`,
                   background: PANEL,
-                  borderRadius: 6,
+                  borderRadius: 4,
                   padding: '3px 7px',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -462,7 +426,7 @@ export function VibeCodingScene({ locale = 'zh' }: SceneProps) {
               marginLeft: 'auto',
               flex: 'none',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: stage === 4 ? ACCENT : MUTED,
               opacity: stage === 4 ? 1 : 0.5,
               whiteSpace: 'nowrap',
@@ -479,7 +443,7 @@ export function VibeCodingScene({ locale = 'zh' }: SceneProps) {
             gap: 10,
             fontSize: 13,
             lineHeight: 1.4,
-            color: '#C9D2E0',
+            color: INK,
             flex: 'none',
           }}
         >

@@ -48,7 +48,19 @@ const DATA = api as unknown as Data;
 
 function Label({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 9, color: color ?? MUTED, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-block',
+        maxWidth: '100%',
+        fontFamily: mono,
+        fontSize: 11,
+        color: color ?? MUTED,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        verticalAlign: 'bottom',
+      }}
+    >
       {children}
     </span>
   );
@@ -59,7 +71,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
     <span
       style={{
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.5,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -85,7 +97,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 14,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '9px 13px',
         opacity: active ? 1 : 0.55,
       }}
@@ -98,11 +110,11 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
 function Header({ title, big, unit, sub }: { title: string; big: string; unit: string; sub: string }) {
   return (
     <div style={{ width: 148, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
       <div style={{ fontFamily: mono, fontSize: 23, color: INK, lineHeight: 1.05 }}>
-        {big} <span style={{ fontSize: 10, color: MUTED }}>{unit}</span>
+        {big} <span style={{ fontSize: 11, color: MUTED }}>{unit}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -167,19 +179,9 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>4.2</span>
-          <span style={{ fontSize: 19, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, 'API / API Key · 模型在别人的服务器上', 'API / API key · the model runs elsewhere')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          OpenAI Chat Completions · SSE · Qwen3.5-9B
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '13px 0' }} />
+      
 
       <div
         style={{
@@ -188,10 +190,9 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 11,
         }}
       >
@@ -204,9 +205,9 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
             sub={DATA.protocol.endpoint}
           />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 8 }}>
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '7px 9px', border: `1px solid ${ACCENT}`, borderRadius: 7, background: '#0A0F16', opacity: p1 }}>
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '7px 9px', border: `1px solid ${ACCENT}`, borderRadius: 4, background: BG, opacity: p1 }}>
               <Label color={ACCENT}>{tr(locale, '客户端', 'client')}</Label>
-              <span style={{ fontFamily: mono, fontSize: 9, color: '#C9D2E0' }}>OpenAI(base_url=…)</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>OpenAI(base_url=…)</span>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                 <Chip text="api_key=env" color={TEAL} filled />
                 <Chip text="stream=true" color={VIOLET} />
@@ -216,9 +217,9 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
               <span style={{ fontFamily: mono, fontSize: 16, color: WARM }}>→</span>
               <Label>HTTPS</Label>
             </div>
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '7px 9px', border: `1px solid ${WARM}`, borderRadius: 7, background: '#0A0F16', opacity: p1 }}>
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '7px 9px', border: `1px solid ${WARM}`, borderRadius: 4, background: BG, opacity: p1 }}>
               <Label color={WARM}>{tr(locale, '服务端', 'server')}</Label>
-              <span style={{ fontFamily: mono, fontSize: 9, color: '#C9D2E0' }}>/v1/chat/completions</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>/v1/chat/completions</span>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                 <Chip text="Bearer $KEY" color={WARM} filled />
                 <Chip text="429 / 5xx" color={PINK} />
@@ -227,7 +228,7 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
           </div>
           <div style={{ width: 154, flex: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>
             <Label color={ACCENT}>{tr(locale, 'key 放哪', 'where the key goes')}</Label>
-            <span style={{ fontFamily: mono, fontSize: 8.5, color: TEAL }}>Authorization: Bearer …</span>
+            <span style={{ fontFamily: mono, fontSize: 11, color: TEAL }}>Authorization: Bearer …</span>
             <Label color={PINK}>{tr(locale, '不进代码 / URL / git', 'not code / URL / git')}</Label>
             <Label>{tr(locale, '换 base_url 即换供应商', 'change base_url')}</Label>
           </div>
@@ -248,19 +249,19 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
               minHeight: 0,
               overflow: 'hidden',
               border: `1px solid ${LINE}`,
-              borderRadius: 7,
-              background: '#080C12',
+              borderRadius: 4,
+              background: BG,
               padding: '6px 9px',
               opacity: p2,
             }}
           >
-            <div style={{ fontFamily: mono, fontSize: 8.6, lineHeight: 1.38, color: '#C9D2E0' }}>
+            <div style={{ fontFamily: mono, fontSize: 11, lineHeight: 1.38, color: INK }}>
               {reqLines.map((line, i) => jsonLine(line, i))}
             </div>
           </div>
           <div style={{ width: 154, flex: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>
             <Label color={WARM}>model</Label>
-            <span style={{ fontFamily: mono, fontSize: 8.5, color: INK }}>{DATA.request.model}</span>
+            <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>{DATA.request.model}</span>
             <Label color={VIOLET}>messages[]</Label>
             <Label>
               {tr(locale, '角色 + 内容', 'role + content')}
@@ -294,7 +295,7 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ flex: 'none' }}>
                   <Chip text={`data: ${i + 1}/${loc.chunks.length}`} color={ACCENT} />
                 </span>
-                <span style={{ fontFamily: mono, fontSize: 8.7, lineHeight: 1.35, color: '#DDE4EE', wordBreak: 'break-word' }}>
+                <span style={{ fontFamily: mono, fontSize: 11, lineHeight: 1.35, color: INK, wordBreak: 'break-word' }}>
                   {c.trim()}
                 </span>
               </div>
@@ -342,7 +343,7 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
                     <Label>{e.reason}</Label>
                   </span>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ height: 8, background: '#182230', borderRadius: 2, overflow: 'hidden' }}>
+                    <div style={{ height: 8, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                       <div style={{ width: `${p4 * 100}%`, height: '100%', background: color, opacity: 0.8 }} />
                     </div>
                   </div>
@@ -361,12 +362,20 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
                 </div>
               );
             })}
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 1 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 1, minWidth: 0 }}>
               <Label>{tr(locale, '退避', 'backoff')}</Label>
               {retrySteps.map((s, i) => (
                 <Chip key={s} text={s} color={i === retrySteps.length - 1 ? TEAL : MUTED} />
               ))}
-              <span style={{ marginLeft: 'auto' }}>
+              <span
+                style={{
+                  marginLeft: 'auto',
+                  minWidth: 0,
+                  display: 'flex',
+                  justifyContent: 'flex-end',
+                  overflow: 'hidden',
+                }}
+              >
                 <Label color={WARM}>{DATA.cost.rule}</Label>
               </span>
             </div>

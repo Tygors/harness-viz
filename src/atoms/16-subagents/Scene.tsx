@@ -74,9 +74,9 @@ function SubCard({
         display: 'flex',
         flexDirection: 'column',
         gap: 6,
-        background: on ? '#121C2E' : PANEL,
+        background: on ? PANEL : PANEL,
         border: `1px dashed ${on ? sub.color : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: 10,
         opacity: on ? 1 : 0.6,
       }}
@@ -106,7 +106,7 @@ function SubCard({
           style={{
             flex: 'none',
             fontFamily: mono,
-            fontSize: 9,
+            fontSize: 11,
             color: MUTED,
             whiteSpace: 'nowrap',
           }}
@@ -117,7 +117,7 @@ function SubCard({
       <div
         style={{
           fontFamily: mono,
-          fontSize: 10,
+          fontSize: 11,
           color: MUTED,
           whiteSpace: 'nowrap',
           overflow: 'hidden',
@@ -129,7 +129,7 @@ function SubCard({
       <div
         style={{
           fontFamily: mono,
-          fontSize: 10,
+          fontSize: 11,
           color: TEAL,
           opacity: 0.7,
           whiteSpace: 'nowrap',
@@ -146,12 +146,12 @@ function SubCard({
           display: 'flex',
           flexDirection: 'column',
           gap: 3,
-          background: '#0B1220',
+          background: PANEL,
           border: `1px solid ${LINE}`,
-          borderRadius: 7,
+          borderRadius: 4,
           padding: '6px 7px',
           fontFamily: mono,
-          fontSize: 9,
+          fontSize: 11,
           color: MUTED,
           overflow: 'hidden',
         }}
@@ -171,12 +171,12 @@ function SubCard({
           marginTop: 'auto',
           opacity: summary,
           transform: `translateY(${(1 - summary) * 4}px)`,
-          background: '#0B1A14',
+          background: PANEL,
           border: `1px solid ${TEAL}55`,
-          borderRadius: 7,
+          borderRadius: 4,
           padding: '5px 7px',
           fontFamily: mono,
-          fontSize: 10,
+          fontSize: 11,
           color: TEAL,
           whiteSpace: 'nowrap',
           overflow: 'hidden',
@@ -237,51 +237,16 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 44,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 16,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>5.7</span>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, '子代理 / 多智能体', 'Subagents / multi-agent')}
-          </span>
-        </div>
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 11,
-            color: MUTED,
-            flex: 'none',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {tr(locale, 'context isolation · A2A agent↔agent', 'context isolation · A2A agent↔agent')}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '18px 0' }} />
+      
 
       <div
         style={{
@@ -290,10 +255,9 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 12,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 16,
         }}
       >
@@ -345,7 +309,7 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
               flex: 'none',
               background: PANEL,
               border: `1px solid ${stage >= 2 ? ACCENT : LINE}`,
-              borderRadius: 10,
+              borderRadius: 4,
               padding: 11,
               boxShadow: stage >= 2 ? `0 0 0 1px ${ACCENT}22, 0 10px 24px ${ACCENT}18` : 'none',
             }}
@@ -363,7 +327,7 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
               </span>
               <span
                 style={{
-                  fontSize: 10,
+                  fontSize: 11,
                   color: MUTED,
                   minWidth: 0,
                   whiteSpace: 'nowrap',
@@ -378,7 +342,7 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
                   marginLeft: 'auto',
                   flex: 'none',
                   fontFamily: mono,
-                  fontSize: 9,
+                  fontSize: 11,
                   color: MUTED,
                   border: `1px solid ${LINE}`,
                   borderRadius: 999,
@@ -398,7 +362,7 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
                 minWidth: 0,
               }}
             >
-              <span style={{ fontFamily: mono, fontSize: 10, color: MUTED, flex: 'none' }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none' }}>
                 main_ctx
               </span>
               <div
@@ -423,7 +387,7 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
                 style={{
                   flex: 'none',
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 11,
                   color: MUTED,
                   whiteSpace: 'nowrap',
                 }}
@@ -445,7 +409,7 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
                     minWidth: 0,
                     textAlign: 'center',
                     fontFamily: mono,
-                    fontSize: 10,
+                    fontSize: 11,
                     color: back ? TEAL : ACCENT,
                     opacity: stage >= 2 ? spawnIn : 0.25,
                     whiteSpace: 'nowrap',
@@ -483,7 +447,7 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
             <span
               style={{
                 fontFamily: mono,
-                fontSize: 10,
+                fontSize: 11,
                 letterSpacing: 1,
                 color: MUTED,
                 flex: 'none',
@@ -496,10 +460,10 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
                 key={p}
                 style={{
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 11,
                   color: MUTED,
                   border: `1px solid ${LINE}`,
-                  borderRadius: 6,
+                  borderRadius: 4,
                   padding: '2px 7px',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -514,7 +478,7 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
               style={{
                 marginLeft: 'auto',
                 fontFamily: mono,
-                fontSize: 10,
+                fontSize: 11,
                 color: stage === 4 ? ACCENT : MUTED,
                 opacity: stage === 4 ? 1 : 0.5,
                 whiteSpace: 'nowrap',
@@ -533,7 +497,7 @@ export function SubagentsScene({ locale = 'zh' }: SceneProps) {
             gap: 10,
             fontSize: 13,
             lineHeight: 1.4,
-            color: '#C9D2E0',
+            color: INK,
             flex: 'none',
           }}
         >

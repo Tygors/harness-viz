@@ -360,7 +360,7 @@ export function AttentionScene({ focus = 'all', locale = 'zh' }: SceneProps) {
                 {ex.barTitle}
               </div>
 
-              <div style={{ opacity: barsIn }}>
+              <div style={{ opacity:  0.28 + 0.72 * barsIn }}>
                 {ex.rows.map((r, i) => {
                   const isMax = r.weight === maxW;
                   return (

@@ -55,7 +55,19 @@ const DATA = hall as unknown as Data;
 
 function Label({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 9, color: color ?? MUTED, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-block',
+        maxWidth: '100%',
+        fontFamily: mono,
+        fontSize: 11,
+        color: color ?? MUTED,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        verticalAlign: 'bottom',
+      }}
+    >
       {children}
     </span>
   );
@@ -66,7 +78,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
     <span
       style={{
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.5,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -92,7 +104,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 14,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '9px 13px',
         opacity: active ? 1 : 0.55,
       }}
@@ -105,11 +117,11 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
 function Header({ title, big, unit, sub }: { title: string; big: string; unit: string; sub: string }) {
   return (
     <div style={{ width: 150, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
       <div style={{ fontFamily: mono, fontSize: 24, color: INK, lineHeight: 1.05 }}>
-        {big} <span style={{ fontSize: 10.5, color: MUTED }}>{unit}</span>
+        {big} <span style={{ fontSize: 11, color: MUTED }}>{unit}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -128,7 +140,7 @@ function Gauge({ value, color, label, top }: { value: number; color: string; lab
       <span style={{ width: 86, flex: 'none' }}>
         <Label color={color}>{label}</Label>
       </span>
-      <div style={{ flex: 1, position: 'relative', height: 8, background: '#182230', borderRadius: 2 }}>
+      <div style={{ flex: 1, position: 'relative', height: 8, background: PANEL, borderRadius: 2 }}>
         <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: `${value * 100}%`, background: color, opacity: 0.65, borderRadius: 2 }} />
         <div style={{ position: 'absolute', left: `${value * 100}%`, top: -2, bottom: -2, width: 2, background: color }} />
       </div>
@@ -166,19 +178,9 @@ export function HallucinationScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>4.5</span>
-          <span style={{ fontSize: 19, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, '幻觉 / 知识截止 · 流利不等于真实', 'Hallucination / cutoff · fluent is not true')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {DATA.model} · 4bit
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '13px 0' }} />
+      
 
       <div
         style={{
@@ -187,10 +189,9 @@ export function HallucinationScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 11,
         }}
       >
@@ -219,7 +220,7 @@ export function HallucinationScene({ locale = 'zh' }: SceneProps) {
                   <span style={{ flex: 'none' }}>
                     <Chip text={kindName(p.kind, locale)} color={color} filled={p.kind !== 'known'} />
                   </span>
-                  <span style={{ flex: 1, minWidth: 0, fontFamily: mono, fontSize: 8.2, color: '#C9D2E0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span style={{ flex: 1, minWidth: 0, fontFamily: mono, fontSize: 11, color: INK, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {p.question}
                   </span>
                   <span style={{ flex: 'none' }}>
@@ -288,13 +289,13 @@ export function HallucinationScene({ locale = 'zh' }: SceneProps) {
             </div>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
               <Chip text={tr(locale, '2027 诺奖', '2027 prize')} color={VIOLET} />
-              <span style={{ fontFamily: mono, fontSize: 8.5, color: '#C9D2E0', lineHeight: 1.35 }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: INK, lineHeight: 1.35 }}>
                 {future.answer}
               </span>
             </div>
-            <Label>
+            <span style={{ fontSize: 12, lineHeight: 1.4, color: MUTED }}>
               {tr(locale, '截止不是可查询日期：未来能拒答，不等于过去都记得。', 'The cutoff is not a date to query: refusing the future does not mean it remembers the past.')}
-            </Label>
+            </span>
           </div>
           <div style={{ width: 150, flex: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>
             <Label color={VIOLET}>{tr(locale, '未来事件', 'future events')}</Label>
@@ -313,21 +314,21 @@ export function HallucinationScene({ locale = 'zh' }: SceneProps) {
             sub={tr(locale, 'claim → check → accept/refuse', 'claim → check → accept/refuse')}
           />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
-            <div style={{ flex: 1, minWidth: 0, padding: '7px 9px', border: `1px solid ${PINK}`, borderRadius: 6, background: '#0A0F16', opacity: p4 }}>
+            <div style={{ flex: 1, minWidth: 0, padding: '7px 9px', border: `1px solid ${PINK}`, borderRadius: 4, background: BG, opacity: p4 }}>
               <Label color={PINK}>{tr(locale, 'claim', 'claim')}</Label>
-              <div style={{ fontFamily: mono, fontSize: 8.2, color: '#C9D2E0', lineHeight: 1.3, marginTop: 2 }}>
+              <div style={{ fontFamily: mono, fontSize: 11, color: INK, lineHeight: 1.3, marginTop: 2 }}>
                 {role.answer.slice(0, 90)}…
               </div>
             </div>
             <span style={{ fontFamily: mono, fontSize: 15, color: WARM }}>→</span>
-            <div style={{ width: 104, flex: 'none', padding: '7px 9px', border: `1px solid ${WARM}`, borderRadius: 6, background: '#0A0F16', opacity: p4 }}>
+            <div style={{ width: 104, flex: 'none', padding: '7px 9px', border: `1px solid ${WARM}`, borderRadius: 4, background: BG, opacity: p4 }}>
               <Label color={WARM}>{tr(locale, '来源', 'source')}</Label>
-              <div style={{ fontFamily: mono, fontSize: 9, color: PINK, marginTop: 3 }}>0 found</div>
+              <div style={{ fontFamily: mono, fontSize: 11, color: PINK, marginTop: 3 }}>0 found</div>
             </div>
             <span style={{ fontFamily: mono, fontSize: 15, color: WARM }}>→</span>
-            <div style={{ width: 112, flex: 'none', padding: '7px 9px', border: `1px solid ${PINK}`, borderRadius: 6, background: '#0A0F16', opacity: p4 }}>
+            <div style={{ width: 112, flex: 'none', padding: '7px 9px', border: `1px solid ${PINK}`, borderRadius: 4, background: BG, opacity: p4 }}>
               <Label color={PINK}>{tr(locale, '结果', 'result')}</Label>
-              <div style={{ fontFamily: mono, fontSize: 9, color: PINK, marginTop: 3 }}>
+              <div style={{ fontFamily: mono, fontSize: 11, color: PINK, marginTop: 3 }}>
                 {tr(locale, '拒答 / 去查', 'refuse / look up')}
               </div>
             </div>

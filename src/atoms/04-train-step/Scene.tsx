@@ -67,38 +67,15 @@ export function TrainStepScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 54,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-          <span
-            style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}
-          >
-            3.5
-          </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>
-            {tr(locale, '训练一步', 'Training step')}
-          </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
-            dense training
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
-          forward → loss → backward → step
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
+      
 
       <div
         style={{
@@ -132,10 +109,9 @@ export function TrainStepScene({ locale = 'zh' }: SceneProps) {
                 minWidth: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-                boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+                background: CARD,
                 border: `1px solid ${LINE}`,
-                borderRadius: 12,
+                borderRadius: 4,
                 padding: 20,
               }}
             >
@@ -166,7 +142,7 @@ export function TrainStepScene({ locale = 'zh' }: SceneProps) {
                       fontFamily: mono,
                       fontSize: 18,
                       padding: '5px 10px',
-                      borderRadius: 7,
+                      borderRadius: 4,
                       background: PANEL,
                       border: `1px solid ${LINE}`,
                       color: INK,
@@ -196,8 +172,8 @@ export function TrainStepScene({ locale = 'zh' }: SceneProps) {
                       fontFamily: mono,
                       fontSize: 18,
                       padding: '5px 10px',
-                      borderRadius: 7,
-                      background: 'rgba(76,125,255,0.10)',
+                      borderRadius: 4,
+                      background: 'rgba(0,122,204,0.10)',
                       border: `1px solid ${ex.color}`,
                       color: ex.color,
                     }}

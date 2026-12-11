@@ -80,38 +80,15 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 54,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-          <span
-            style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}
-          >
-            1.3
-          </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>
-            {tr(locale, '词嵌入', 'Embeddings')}
-          </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
-            Embedding
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
-          id → vector
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
+      
 
       <div
         style={{
@@ -131,10 +108,9 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
               minWidth: 0,
               display: 'flex',
               flexDirection: 'column',
-              background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-                boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+              background: CARD,
               border: `1px solid ${LINE}`,
-              borderRadius: 12,
+              borderRadius: 4,
               padding: 20,
             }}
           >
@@ -163,8 +139,8 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
                       fontFamily: mono,
                       fontSize: 17,
                       padding: '5px 10px',
-                      borderRadius: 7,
-                      background: isPick ? 'rgba(76,125,255,0.14)' : PANEL,
+                      borderRadius: 4,
+                      background: isPick ? 'rgba(0,122,204,0.14)' : PANEL,
                       border: `1px solid ${isPick ? ex.color : LINE}`,
                       color: isPick ? ex.color : INK,
                     }}
@@ -181,7 +157,7 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
                 color: MUTED,
                 letterSpacing: 1,
                 margin: '20px 0 10px',
-                opacity: vecIn,
+                opacity:  0.28 + 0.72 * vecIn,
               }}
             >
               {tr(locale, '查表：取出那一行向量', 'lookup: take that row')}
@@ -192,7 +168,7 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
                 alignItems: 'center',
                 gap: 10,
                 flexWrap: 'wrap',
-                opacity: vecIn,
+                opacity:  0.28 + 0.72 * vecIn,
               }}
             >
               <span
@@ -200,8 +176,8 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
                   fontFamily: mono,
                   fontSize: 17,
                   padding: '5px 10px',
-                  borderRadius: 7,
-                  background: 'rgba(76,125,255,0.14)',
+                  borderRadius: 4,
+                  background: 'rgba(0,122,204,0.14)',
                   border: `1px solid ${ex.color}`,
                   color: ex.color,
                 }}
@@ -227,7 +203,7 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
                 color: MUTED,
                 letterSpacing: 1,
                 margin: '20px 0 10px',
-                opacity: scatterIn,
+                opacity:  0.28 + 0.72 * scatterIn,
               }}
             >
               {tr(locale, '语义空间（相近的聚在一起）', 'embedding space (similar tokens cluster)')}
@@ -236,10 +212,10 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
               style={{
                 position: 'relative',
                 height: 150,
-                borderRadius: 10,
+                borderRadius: 4,
                 border: `1px solid ${LINE}`,
-                background: '#0C1119',
-                opacity: scatterIn,
+                background: PANEL,
+                opacity:  0.28 + 0.72 * scatterIn,
               }}
             >
               {ex.points.map((p) => (
@@ -261,7 +237,7 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
                       width: 10,
                       height: 10,
                       borderRadius: '50%',
-                      background: p.kind === 'a' ? ex.color : '#7B8698',
+                      background: p.kind === 'a' ? ex.color : MUTED,
                     }}
                   />
                   <span style={{ fontFamily: mono, fontSize: 12, color: MUTED }}>
@@ -277,7 +253,7 @@ export function EmbeddingScene({ locale = 'zh' }: SceneProps) {
                 fontSize: 14,
                 lineHeight: 1.5,
                 color: WARM,
-                opacity: scatterIn,
+                opacity:  0.28 + 0.72 * scatterIn,
               }}
             >
               {ex.sim} · {ex.note}

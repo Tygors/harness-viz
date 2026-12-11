@@ -85,38 +85,15 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 54,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-          <span
-            style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}
-          >
-            1.1
-          </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>
-            {tr(locale, '分词', 'Tokenization')}
-          </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
-            {tr(locale, 'Tokenization', 'Tokens')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
-          text → tokens → ids
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
+      
 
       <div
         style={{
@@ -132,10 +109,9 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
             maxWidth: 980,
             display: 'flex',
             flexDirection: 'column',
-            background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-            boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+            background: CARD,
             border: `1px solid ${LINE}`,
-            borderRadius: 12,
+            borderRadius: 4,
             padding: 20,
           }}
         >
@@ -200,7 +176,7 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
                       fontSize: dense ? 17 : 20,
                       background: PANEL,
                       border: `1px solid ${on ? ex.color : LINE}`,
-                      borderRadius: 8,
+                      borderRadius: 4,
                       padding: dense ? '5px 9px' : '7px 12px',
                       color: INK,
                     }}
@@ -214,7 +190,7 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
                       fontFamily: mono,
                       fontSize: 13,
                       color: ex.color,
-                      opacity: idIn,
+                      opacity:  0.28 + 0.72 * idIn,
                     }}
                   >
                     {ex.ids[i]}
@@ -229,14 +205,14 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
               marginTop: 14,
               fontSize: 13,
               color: WARM,
-              opacity: captionIn,
+              opacity:  0.28 + 0.72 * captionIn,
               lineHeight: 1.5,
             }}
           >
             {ex.note}
           </div>
 
-          <div style={{ marginTop: 'auto', paddingTop: 18, opacity: seqIn }}>
+          <div style={{ marginTop: 'auto', paddingTop: 18, opacity:  0.28 + 0.72 * seqIn }}>
             <div
               style={{
                 fontSize: 12,

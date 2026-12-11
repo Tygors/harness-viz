@@ -52,7 +52,7 @@ function Band({
         gap: 16,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '10px 14px',
         opacity: active ? 1 : 0.55,
       }}
@@ -64,7 +64,19 @@ function Band({
 
 function Label({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 9.5, color: color ?? MUTED, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-block',
+        maxWidth: '100%',
+        fontFamily: mono,
+        fontSize: 11,
+        color: color ?? MUTED,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        verticalAlign: 'bottom',
+      }}
+    >
       {children}
     </span>
   );
@@ -73,11 +85,11 @@ function Label({ children, color }: { children: ReactNode; color?: string }) {
 function Header({ title, big, unit, sub }: { title: string; big: string; unit: string; sub: string }) {
   return (
     <div style={{ width: 186, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: 1, color: ACCENT }}>{title}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 1, color: ACCENT }}>{title}</span>
       <div style={{ fontFamily: mono, fontSize: 27, color: INK, lineHeight: 1.05 }}>
         {big} <span style={{ fontSize: 12, color: MUTED }}>{unit}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -155,19 +167,9 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>3.7</span>
-          <span style={{ fontSize: 19, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, '规模与算力 · params × tokens × FLOPs', 'Scale & compute · params × tokens × FLOPs')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {scale.model} · config.json + safetensors
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '14px 0' }} />
+      
 
       <div
         style={{
@@ -176,10 +178,9 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 12,
         }}
       >
@@ -193,7 +194,7 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
               sub={`${A.num_hidden_layers} layers · ${A.full_attention_layers} full / ${A.linear_attention_layers} linear · vocab ${nf(A.vocab_size)}`}
             />
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 7 }}>
-              <div style={{ display: 'flex', height: 28, borderRadius: 4, overflow: 'hidden', background: '#1A2330' }}>
+              <div style={{ display: 'flex', height: 28, borderRadius: 4, overflow: 'hidden', background: PANEL }}>
                 {parts.map((p) => (
                   <div
                     key={p.key}
@@ -211,7 +212,7 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
                   <div key={p.key} style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     <span style={{ width: 7, height: 7, borderRadius: 2, background: p.color, flex: 'none' }} />
                     <Label>{p.label}</Label>
-                    <span style={{ fontFamily: mono, fontSize: 10, color: INK, marginLeft: 'auto' }}>{B(p.v)}</span>
+                    <span style={{ fontFamily: mono, fontSize: 11, color: INK, marginLeft: 'auto' }}>{B(p.v)}</span>
                   </div>
                 ))}
               </div>
@@ -241,7 +242,7 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
                 <Label color={TEAL}>backward 4N</Label>
                 <Label>{tr(locale, '每 token', 'per token')}</Label>
               </div>
-              <div style={{ fontFamily: mono, fontSize: 10.5, color: '#C9D2E0' }}>
+              <div style={{ fontFamily: mono, fontSize: 11, color: INK }}>
                 {nf(Math.round(C.h100_hours))} H100-h @ {Math.round(C.mfu * 100)}% MFU · 512 GPUs ≈{' '}
                 {Math.round(C.gpus_512_hours)} h
               </div>
@@ -281,8 +282,8 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
                 { label: 'AdamW train', v: M.train_adamw_gb, color: WARM },
               ].map((r) => (
                 <div key={r.label} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span style={{ fontFamily: mono, fontSize: 10, color: MUTED, width: 90, flex: 'none' }}>{r.label}</span>
-                  <div style={{ flex: 1, height: 14, background: '#1A2330', borderRadius: 3, overflow: 'hidden' }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, width: 90, flex: 'none' }}>{r.label}</span>
+                  <div style={{ flex: 1, height: 14, background: PANEL, borderRadius: 3, overflow: 'hidden' }}>
                     <div
                       style={{
                         width: `${(r.v / M.train_adamw_gb) * p3 * 100}%`,
@@ -292,7 +293,7 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
                       }}
                     />
                   </div>
-                  <span style={{ fontFamily: mono, fontSize: 10.5, color: INK, width: 62, textAlign: 'right', flex: 'none' }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: INK, width: 62, textAlign: 'right', flex: 'none' }}>
                     {r.v.toFixed(1)} GB
                   </span>
                 </div>
@@ -332,8 +333,8 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
                 { label: '256K', v: K.ctx_gib },
               ].map((r) => (
                 <div key={r.label} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <span style={{ fontFamily: mono, fontSize: 10, color: MUTED, width: 40, flex: 'none' }}>{r.label}</span>
-                  <div style={{ flex: 1, height: 12, background: '#1A2330', borderRadius: 3, overflow: 'hidden' }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, width: 40, flex: 'none' }}>{r.label}</span>
+                  <div style={{ flex: 1, height: 12, background: PANEL, borderRadius: 3, overflow: 'hidden' }}>
                     <div
                       style={{
                         width: `${(r.v / K.ctx_gib) * p4 * 100}%`,
@@ -343,7 +344,7 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
                       }}
                     />
                   </div>
-                  <span style={{ fontFamily: mono, fontSize: 10.5, color: INK, width: 58, textAlign: 'right', flex: 'none' }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: INK, width: 58, textAlign: 'right', flex: 'none' }}>
                     {r.v < 1 ? `${(r.v * 1024).toFixed(0)} MiB` : `${r.v.toFixed(1)} GiB`}
                   </span>
                 </div>
@@ -376,10 +377,10 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
               flex: 'none',
             }}
           />
-          <span style={{ fontSize: 12, lineHeight: 1.4, color: '#C9D2E0', minWidth: 0 }}>{caption}</span>
+          <span style={{ fontSize: 12, lineHeight: 1.4, color: INK, minWidth: 0 }}>{caption}</span>
         </div>
 
-        <div style={{ flex: 'none', fontFamily: mono, fontSize: 8, color: MUTED, opacity: 0.85 }}>
+        <div style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED, opacity: 0.85 }}>
           {tr(
             locale,
             'code: config.json + HF safetensors · 真实 Qwen3.5-9B 数值',

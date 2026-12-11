@@ -59,7 +59,19 @@ const nonWeights = BIG.total_bytes - BIG.weights_bytes;
 
 function Label({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 9, color: color ?? MUTED, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-block',
+        maxWidth: '100%',
+        fontFamily: mono,
+        fontSize: 11,
+        color: color ?? MUTED,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        verticalAlign: 'bottom',
+      }}
+    >
       {children}
     </span>
   );
@@ -70,7 +82,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
     <span
       style={{
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.5,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -96,7 +108,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 14,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '9px 13px',
         opacity: active ? 1 : 0.55,
       }}
@@ -109,11 +121,11 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
 function Header({ title, big, unit, sub }: { title: string; big: string; unit: string; sub: string }) {
   return (
     <div style={{ width: 154, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
       <div style={{ fontFamily: mono, fontSize: 25, color: INK, lineHeight: 1.05 }}>
         {big} <span style={{ fontSize: 11, color: MUTED }}>{unit}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -130,8 +142,8 @@ function ModelCard({ repo, active, progress, locale }: { repo: ModelRepo; active
         gap: 4,
         padding: '7px 9px',
         border: `1px solid ${active ? color : LINE}`,
-        borderRadius: 7,
-        background: '#0A0F16',
+        borderRadius: 4,
+        background: BG,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 6 }}>
@@ -214,19 +226,9 @@ export function OpenWeightsScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>4.1</span>
-          <span style={{ fontSize: 19, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, '开放权重 · 下载、加载、自己跑', 'Open weights · download, load, run')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          HF API · {BIG.files.length} files · {BIG.license}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '13px 0' }} />
+      
 
       <div
         style={{
@@ -235,10 +237,9 @@ export function OpenWeightsScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 11,
         }}
       >
@@ -268,7 +269,7 @@ export function OpenWeightsScene({ locale = 'zh' }: SceneProps) {
               <Chip text="train code ✗" color={PINK} />
               <Chip text="train data ✗" color={PINK} />
             </div>
-            <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, lineHeight: 1.35 }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>
               {tr(locale, '权重 ≠ 源码 ≠ 数据', 'weights ≠ source ≠ data')}
             </span>
           </div>
@@ -283,7 +284,7 @@ export function OpenWeightsScene({ locale = 'zh' }: SceneProps) {
             sub={`${BIG.weight_files} shards · ${MB(nonWeights)} ${tr(locale, '非权重', 'non-weight')}`}
           />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
-            <div style={{ display: 'flex', height: 26, borderRadius: 4, overflow: 'hidden', background: '#16202D' }}>
+            <div style={{ display: 'flex', height: 26, borderRadius: 4, overflow: 'hidden', background: PANEL }}>
               <div style={{ width: `${(BIG.weights_bytes / BIG.total_bytes) * p2 * 100}%`, background: ACCENT }} />
               <div style={{ width: `${(nonWeights / BIG.total_bytes) * p2 * 100}%`, minWidth: p2 > 0.9 ? 2 : 0, background: WARM }} />
             </div>
@@ -303,7 +304,7 @@ export function OpenWeightsScene({ locale = 'zh' }: SceneProps) {
                   <span style={{ width: 104, flex: 'none' }}>
                     <Label color={f.color}>{f.key}</Label>
                   </span>
-                  <div style={{ flex: 1, height: 6, background: '#182230', borderRadius: 2, overflow: 'hidden' }}>
+                  <div style={{ flex: 1, height: 6, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                     <div style={{ width: `${logBar(f.bytes) * p2}%`, height: '100%', background: f.color }} />
                   </div>
                   <span style={{ width: 56, textAlign: 'right', flex: 'none' }}>
@@ -335,7 +336,7 @@ export function OpenWeightsScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ width: 92, flex: 'none' }}>
                   <Label color={r.color}>{r.key}</Label>
                 </span>
-                <div style={{ flex: 1, height: 10, background: '#182230', borderRadius: 2, overflow: 'hidden' }}>
+                <div style={{ flex: 1, height: 10, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                   <div
                     style={{
                       width: `${(r.gb / M.infer_bf16_gb) * 100 * progressAt(frame, 190 + localRows.indexOf(r) * 6)}%`,
@@ -377,17 +378,17 @@ export function OpenWeightsScene({ locale = 'zh' }: SceneProps) {
             sub={tr(locale, '本地服务像 API 一样用', 'local server, API-shaped')}
           />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', gap: 8 }}>
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '7px 9px', border: `1px solid ${TEAL}`, borderRadius: 7, background: '#0A0F16', opacity: p4 }}>
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '7px 9px', border: `1px solid ${TEAL}`, borderRadius: 4, background: BG, opacity: p4 }}>
               <Label color={TEAL}>{tr(locale, '本地 / 自己部署', 'local / self-hosted')}</Label>
-              <span style={{ fontFamily: mono, fontSize: 9, color: '#C9D2E0' }}>vllm serve Qwen/Qwen3.5-9B</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>vllm serve Qwen/Qwen3.5-9B</span>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                 <Chip text={tr(locale, '数据不出门', 'data stays')} color={TEAL} filled />
                 <Chip text={tr(locale, '自己买 GPU', 'you pay GPU')} color={ACCENT} />
               </div>
             </div>
-            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '7px 9px', border: `1px solid ${WARM}`, borderRadius: 7, background: '#0A0F16', opacity: p4 }}>
+            <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '7px 9px', border: `1px solid ${WARM}`, borderRadius: 4, background: BG, opacity: p4 }}>
               <Label color={WARM}>{tr(locale, '托管 API', 'hosted API')}</Label>
-              <span style={{ fontFamily: mono, fontSize: 9, color: '#C9D2E0' }}>client = OpenAI(base_url=…)</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>client = OpenAI(base_url=…)</span>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                 <Chip text={tr(locale, '按 token 付费', 'pay per token')} color={WARM} filled />
                 <Chip text={tr(locale, '数据出本机', 'data leaves')} color={PINK} />
@@ -396,7 +397,7 @@ export function OpenWeightsScene({ locale = 'zh' }: SceneProps) {
           </div>
           <div style={{ width: 150, flex: 'none', display: 'flex', flexDirection: 'column', gap: 5 }}>
             <Label color={ACCENT}>{tr(locale, '只改一个字段', 'one field changes')}</Label>
-            <span style={{ fontFamily: mono, fontSize: 9, color: INK }}>api_key="local"</span>
+            <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>api_key="local"</span>
             <Label>{tr(locale, '客户端代码不变', 'same client code')}</Label>
           </div>
         </Band>

@@ -31,7 +31,7 @@ function Chip({ text, color }: { text: string; color: string }) {
       style={{
         flex: 'none',
         fontFamily: mono,
-        fontSize: 10,
+        fontSize: 11,
         color,
         border: `1px solid ${color}55`,
         background: `${color}10`,
@@ -68,7 +68,7 @@ function Card({
         display: 'flex',
         flexDirection: 'column',
         gap: 8,
-        borderRadius: 12,
+        borderRadius: 4,
         border: `${active ? 2 : 1}px solid ${active ? color : LINE}`,
         background: active ? `${color}0C` : 'rgba(255,255,255,0.018)',
         padding: 12,
@@ -77,7 +77,7 @@ function Card({
     >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 }}>
         <span style={{ fontFamily: mono, fontSize: 14, letterSpacing: 0.8, color }}>{title}</span>
-        <span style={{ fontFamily: mono, fontSize: 10.5, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
       </div>
       {children}
     </div>
@@ -100,7 +100,7 @@ function AxisMap({ locale }: { locale: 'en' | 'zh' }) {
   ];
   return (
     <div style={{ flex: 1, minHeight: 0, width: '100%', display: 'flex', flexDirection: 'column', gap: 4 }}>
-      <span style={{ fontFamily: mono, fontSize: 10.5, color: MUTED }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
         ↑ {t('自主性 / 跨度', 'autonomy / horizon')}
       </span>
       <div style={{ flex: 1, minHeight: 0 }}>
@@ -109,26 +109,26 @@ function AxisMap({ locale }: { locale: 'en' | 'zh' }) {
       <line x1="110" y1="28" x2="110" y2="220" stroke={LINE} />
       <line x1="320" y1="28" x2="320" y2="220" stroke={`${LINE}88`} strokeDasharray="3 5" />
       <line x1="110" y1="124" x2="542" y2="124" stroke={`${LINE}88`} strokeDasharray="3 5" />
-      <text x="326" y="250" textAnchor="middle" fontFamily={mono} fontSize="10.5" fill={MUTED}>
+      <text x="326" y="250" textAnchor="middle" fontFamily={mono} fontSize="11" fill={MUTED}>
         {t('任务广度', 'task breadth')} →
       </text>
-      <text x="112" y="234" fontFamily={mono} fontSize="9" fill={MUTED}>{t('窄', 'narrow')}</text>
-      <text x="536" y="234" textAnchor="end" fontFamily={mono} fontSize="9" fill={MUTED}>{t('广', 'broad')}</text>
-      <text x="116" y="216" fontFamily={mono} fontSize="9" fill={MUTED}>{t('工具', 'tool')}</text>
-      <text x="116" y="36" fontFamily={mono} fontSize="9" fill={MUTED}>{t('自驱', 'self-directed')}</text>
+      <text x="112" y="234" fontFamily={mono} fontSize="11" fill={MUTED}>{t('窄', 'narrow')}</text>
+      <text x="536" y="234" textAnchor="end" fontFamily={mono} fontSize="11" fill={MUTED}>{t('广', 'broad')}</text>
+      <text x="116" y="216" fontFamily={mono} fontSize="11" fill={MUTED}>{t('工具', 'tool')}</text>
+      <text x="116" y="36" fontFamily={mono} fontSize="11" fill={MUTED}>{t('自驱', 'self-directed')}</text>
       <rect x="360" y="42" width="170" height="126" rx="12" fill={`${ACCENT}0C`} stroke={`${ACCENT}88`} strokeDasharray="5 4" />
-      <text x="382" y="61" fontFamily={mono} fontSize="10" fill={ACCENT}>
+      <text x="382" y="61" fontFamily={mono} fontSize="11" fill={ACCENT}>
         {t('AGI? · 定义决定门槛', 'AGI? · bar depends on definition')}
       </text>
       {pts.map(([x, y, , label]) => (
         <g key={label}>
           <circle cx={x} cy={y} r="4.5" fill={ACCENT} />
-          <text x={x + 9} y={y + 4} fontFamily={mono} fontSize="10.5" fill={INK}>
+          <text x={x + 9} y={y + 4} fontFamily={mono} fontSize="11" fill={INK}>
             {label}
           </text>
         </g>
       ))}
-      <text x="110" y="18" fontFamily={mono} fontSize="9.5" fill={MUTED}>
+      <text x="110" y="18" fontFamily={mono} fontSize="11" fill={MUTED}>
         {t('位置是示意，不是测量值', 'positions are illustrative, not measured')}
       </text>
       </svg>
@@ -154,7 +154,7 @@ function Term({ tag, sub, body, color }: { tag: string; sub: string; body: strin
     >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 7 }}>
         <span style={{ fontFamily: mono, fontSize: 14, color }}>{tag}</span>
-        <span style={{ fontFamily: mono, fontSize: 10, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
       </div>
       <span style={{ fontSize: 12, color: INK, lineHeight: 1.35 }}>{body}</span>
     </div>
@@ -171,7 +171,7 @@ function FlowBox({ label, sub, color }: { label: string; sub: string; color: str
         flexDirection: 'column',
         alignItems: 'center',
         gap: 2,
-        borderRadius: 8,
+        borderRadius: 4,
         border: `1px solid ${color}55`,
         background: `${color}10`,
         padding: '8px 6px',
@@ -179,7 +179,7 @@ function FlowBox({ label, sub, color }: { label: string; sub: string; color: str
       }}
     >
       <span style={{ fontFamily: mono, fontSize: 12, color }}>{label}</span>
-      <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
     </div>
   );
 }
@@ -208,19 +208,9 @@ export function AgiWorldScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>7.2</span>
-          <span style={{ fontSize: 22, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {t('AGI、具身与世界模型', 'AGI, embodiment, and world models')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {t('术语 · 闭环 · 证据', 'terms · loops · evidence')}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE }} />
+      
 
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
         {/* terms + axes */}
@@ -281,7 +271,7 @@ export function AgiWorldScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ fontFamily: mono, fontSize: 14, color: MUTED }}>→</span>
                 <FlowBox label={t('执行器', 'actuators')} sub="act" color={MUTED} />
               </div>
-              <div style={{ fontFamily: mono, fontSize: 10, color: MUTED, textAlign: 'center' }}>
+              <div style={{ fontFamily: mono, fontSize: 11, color: MUTED, textAlign: 'center' }}>
                 ↺ {t('行动改变世界，再变成下一次观测', 'actions change the world, then become the next observation')}
               </div>
               <span style={{ fontSize: 12, color: INK, lineHeight: 1.35 }}>
@@ -315,7 +305,7 @@ export function AgiWorldScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ fontFamily: mono, fontSize: 14, color: MUTED }}>→</span>
                 <FlowBox label={t('规划 / 行动', 'plan / act')} sub="do" color={WARM} />
               </div>
-              <div style={{ fontFamily: mono, fontSize: 10, color: MUTED, textAlign: 'center' }}>
+              <div style={{ fontFamily: mono, fontSize: 11, color: MUTED, textAlign: 'center' }}>
                 ↺ {t('在想象里试，再回到真实世界', 'try it in imagination, then return to the world')}
               </div>
               <span style={{ fontSize: 12, color: INK, lineHeight: 1.35 }}>
@@ -356,7 +346,7 @@ export function AgiWorldScene({ locale = 'zh' }: SceneProps) {
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 4,
-                  borderRadius: 8,
+                  borderRadius: 4,
                   border: `1px solid ${LINE}`,
                   background: PANEL,
                   padding: '8px 9px',
@@ -367,7 +357,7 @@ export function AgiWorldScene({ locale = 'zh' }: SceneProps) {
               </div>
             ))}
           </div>
-          <span style={{ fontFamily: mono, fontSize: 10.5, color: MUTED, lineHeight: 1.4 }}>
+          <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.4 }}>
             {t(
               'benchmark 是代理：ARC-AGI / OSWorld / 具身仿真；读分数要带 CI、污染与 harness（7.1）。时间表不是事实。',
               'Benchmarks are proxies: ARC-AGI / OSWorld / embodied sims. Read scores with CI, contamination, and the harness (7.1). Timelines are not facts.',

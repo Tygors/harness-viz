@@ -39,7 +39,7 @@ function Chip({ text, color }: { text: string; color: string }) {
     <span
       style={{
         fontFamily: mono,
-        fontSize: 10,
+        fontSize: 11,
         color,
         border: `1px solid ${color}55`,
         background: `${color}10`,
@@ -76,7 +76,7 @@ function Card({
         display: 'flex',
         flexDirection: 'column',
         gap: 8,
-        borderRadius: 12,
+        borderRadius: 4,
         border: `${active ? 2 : 1}px solid ${active ? color : LINE}`,
         background: active ? `${color}0C` : 'rgba(255,255,255,0.018)',
         padding: 12,
@@ -85,7 +85,7 @@ function Card({
     >
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 }}>
         <span style={{ fontFamily: mono, fontSize: 14, letterSpacing: 0.8, color }}>{title}</span>
-        <span style={{ fontFamily: mono, fontSize: 10.5, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
       </div>
       {children}
     </div>
@@ -114,17 +114,17 @@ function Row({
           height: 20,
           display: 'grid',
           placeItems: 'center',
-          borderRadius: 10,
+          borderRadius: 4,
           border: `1px solid ${color}66`,
           fontFamily: mono,
-          fontSize: 10,
+          fontSize: 11,
           color,
         }}
       >
         {n}
       </span>
       <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 1 }}>
-        <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: 0.6, color }}>{label}</span>
+        <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.6, color }}>{label}</span>
         <span style={{ fontSize: 12, color: hint ? MUTED : INK, lineHeight: 1.35 }}>{body}</span>
       </div>
     </div>
@@ -154,19 +154,9 @@ export function NewTermsScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>7.3</span>
-          <span style={{ fontSize: 22, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, '记新词的方法', 'How to remember new terms')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {tr(locale, '五格卡片 · 一个真实例子', 'five slots · one real example')}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE }} />
+      
 
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
         <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 10 }}>
@@ -185,7 +175,7 @@ export function NewTermsScene({ locale = 'zh' }: SceneProps) {
               <Row n={4} label={tr(locale, '例子', 'ONE REAL EXAMPLE')} color={WARM} hint body={tr(locale, '一个真实模型 / 论文 / 仓库的数字。', 'A number from a real model / paper / repo.')} />
               <Row n={5} label={tr(locale, '失败模式', 'FAILURE MODE')} color={ROSE} hint body={tr(locale, '什么时候坏，边界在哪。', 'When it breaks, and where the boundary is.')} />
             </div>
-            <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '写不出来 = 还没懂', 'cannot write it = not yet known')}
             </span>
           </Card>
@@ -256,7 +246,7 @@ export function NewTermsScene({ locale = 'zh' }: SceneProps) {
                   'Terms drift: the same word can mean different things in different papers. Record the context where the card holds, and keep the primary-source link.',
                 )}
               </span>
-              <span style={{ fontFamily: mono, fontSize: 10.5, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 {tr(locale, '一张卡一个把手；不是收藏夹。', 'one card, one handle; not a bookmark folder.')}
               </span>
             </div>
@@ -274,7 +264,7 @@ export function NewTermsScene({ locale = 'zh' }: SceneProps) {
                   style={{
                     flex: 1,
                     minWidth: 0,
-                    borderRadius: 8,
+                    borderRadius: 4,
                     border: `1px solid ${LINE}`,
                     background: PANEL,
                     padding: '7px 6px',
@@ -283,8 +273,8 @@ export function NewTermsScene({ locale = 'zh' }: SceneProps) {
                     gap: 3,
                   }}
                 >
-                  <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED }}>{layer}</span>
-                  <span style={{ fontFamily: mono, fontSize: 10.5, color: INK, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>{layer}</span>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: INK, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {term}
                   </span>
                 </div>

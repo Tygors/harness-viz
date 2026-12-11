@@ -54,7 +54,7 @@ function Column({
         gap: 8,
         background: PANEL,
         border: `1px solid ${active ? color : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: 10,
         boxShadow: active ? `0 0 0 1px ${color}22, 0 10px 24px ${color}18` : 'none',
         opacity: active ? 1 : 0.72,
@@ -66,7 +66,7 @@ function Column({
         </span>
         <span
           style={{
-            fontSize: 10,
+            fontSize: 11,
             color: MUTED,
             whiteSpace: 'nowrap',
             overflow: 'hidden',
@@ -139,55 +139,16 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 44,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 16,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>5.1</span>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, '工具调用', 'Tool use')}
-          </span>
-        </div>
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 11,
-            color: MUTED,
-            flex: 'none',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {tr(
-            locale,
-            'schema → tool_use → 执行 → observation',
-            'schema → tool_use → execute → observation',
-          )}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '18px 0' }} />
+      
 
       <div
         style={{
@@ -196,10 +157,9 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 12,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 16,
         }}
       >
@@ -263,9 +223,9 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                       justifyContent: 'space-between',
                       gap: 6,
                       minWidth: 0,
-                      background: selected ? '#121C2E' : 'transparent',
+                      background: selected ? PANEL : 'transparent',
                       border: `1px solid ${selected ? ACCENT : LINE}`,
-                      borderRadius: 7,
+                      borderRadius: 4,
                       padding: '6px 8px',
                     }}
                   >
@@ -284,7 +244,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                     <span
                       style={{
                         fontFamily: mono,
-                        fontSize: 10,
+                        fontSize: 11,
                         color: MUTED,
                         flex: 'none',
                         whiteSpace: 'nowrap',
@@ -296,7 +256,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                 );
               })}
             </div>
-            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, 'JSON schema · 不是代码', 'JSON schema · not code')}
             </span>
           </Column>
@@ -342,11 +302,11 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                 <>
                   <div
                     style={{
-                      opacity: callIn,
+                      opacity:  0.28 + 0.72 * callIn,
                       transform: `translateY(${(1 - callIn) * 5}px)`,
-                      background: '#121C2E',
+                      background: PANEL,
                       border: `1px solid ${ACCENT}`,
-                      borderRadius: 8,
+                      borderRadius: 4,
                       padding: '8px 9px',
                       fontFamily: mono,
                       fontSize: 11,
@@ -371,13 +331,13 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                     <div>{'  }'}</div>
                     <div>{'}'}</div>
                   </div>
-                  <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                     stop_reason = <span style={{ color: ACCENT }}>"tool_use"</span>
                   </span>
                 </>
               )}
             </div>
-            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 10, color: WARM }}>
+            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 11, color: WARM }}>
               {tr(locale, '不碰文件 · 不执行命令', 'no files · no commands')}
             </span>
           </Column>
@@ -443,11 +403,11 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
               </div>
               <div
                 style={{
-                  opacity: resultIn,
+                  opacity:  0.28 + 0.72 * resultIn,
                   transform: `translateY(${(1 - resultIn) * 5}px)`,
-                  background: '#1A1508',
+                  background: PANEL,
                   border: `1px solid ${WARM}66`,
-                  borderRadius: 7,
+                  borderRadius: 4,
                   padding: '7px 8px',
                   fontFamily: mono,
                   fontSize: 11,
@@ -468,7 +428,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                 </div>
               </div>
             </div>
-            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '模型不接触执行环境', 'model never touches the runtime')}
             </span>
           </Column>
@@ -503,11 +463,11 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
                 opacity: chip.show,
                 transform: `translateY(${(1 - Math.min(1, chip.show)) * 4}px)`,
                 fontFamily: mono,
-                fontSize: 10,
+                fontSize: 11,
                 color: chip.color,
                 background: PANEL,
                 border: `1px solid ${chip.color}33`,
-                borderRadius: 6,
+                borderRadius: 4,
                 padding: '3px 7px',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
@@ -521,9 +481,9 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
           ))}
           <span
             style={{
-              opacity: finalIn,
+              opacity:  0.28 + 0.72 * finalIn,
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: ACCENT,
               whiteSpace: 'nowrap',
               flex: 'none',
@@ -540,7 +500,7 @@ export function ToolUseScene({ locale = 'zh' }: SceneProps) {
             gap: 10,
             fontSize: 13,
             lineHeight: 1.4,
-            color: '#C9D2E0',
+            color: INK,
             flex: 'none',
           }}
         >

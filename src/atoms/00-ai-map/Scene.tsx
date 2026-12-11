@@ -32,7 +32,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
       style={{
         flex: 'none',
         fontFamily: mono,
-        fontSize: 10.5,
+        fontSize: 11,
         letterSpacing: 0.2,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -168,7 +168,7 @@ function DefCard({
         <span
           style={{
             fontFamily: mono,
-            fontSize: 10.5,
+            fontSize: 11,
             color: MUTED,
             whiteSpace: 'nowrap',
             overflow: 'hidden',
@@ -265,27 +265,9 @@ export function AiMapScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 14, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>0.1</span>
-          <span
-            style={{
-              fontSize: 23,
-              fontWeight: 600,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            {tr(locale, 'AI 是什么 · 一张关系图', 'What is AI · one relationship map')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 12, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          AI ⊃ ML ⊃ DL ⊃ {tr(locale, '生成式', 'generative')} ⊃ LLM
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '12px 0' }} />
+      
 
       <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 16 }}>
         {/* nested sets */}
@@ -301,8 +283,7 @@ export function AiMapScene({ locale = 'zh' }: SceneProps) {
               display: 'flex',
               flexDirection: 'column',
               gap: 8,
-              background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-              boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+              background: CARD,
               border: `1px solid ${LINE}`,
               borderRadius: 14,
               padding: 12,
@@ -356,7 +337,7 @@ export function AiMapScene({ locale = 'zh' }: SceneProps) {
                         display: 'flex',
                         flexDirection: 'column',
                         gap: 6,
-                        borderRadius: 10,
+                        borderRadius: 4,
                         border: `1px solid ${step === 2 ? MUTED : `${MUTED}55`}`,
                         background: 'rgba(255,255,255,0.015)',
                         padding: '10px 12px',
@@ -464,7 +445,7 @@ export function AiMapScene({ locale = 'zh' }: SceneProps) {
               <span style={{ fontFamily: mono, fontSize: 13, color: ACCENT }}>
                 {tr(locale, 'HARNESS · 模型之外', 'HARNESS · beyond the model')}
               </span>
-              <span style={{ fontFamily: mono, fontSize: 10.5, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 {tr(locale, '模型只是引擎', 'the model is an engine')}
               </span>
             </div>

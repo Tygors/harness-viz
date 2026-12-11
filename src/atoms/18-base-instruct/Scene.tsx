@@ -46,7 +46,7 @@ function Node({
       style={{
         flex: '1 1 0',
         minWidth: 0,
-        background: current ? '#121C2E' : PANEL,
+        background: current ? PANEL : PANEL,
         border: `1px solid ${active ? color : LINE}`,
         borderRadius: 9,
         padding: '7px 9px',
@@ -58,7 +58,7 @@ function Node({
         <span
           style={{
             fontFamily: mono,
-            fontSize: 10,
+            fontSize: 11,
             letterSpacing: 1,
             color: active ? color : MUTED,
             flex: 'none',
@@ -71,7 +71,7 @@ function Node({
             marginLeft: 'auto',
             flex: 'none',
             fontFamily: mono,
-            fontSize: 8,
+            fontSize: 11,
             color: active ? color : MUTED,
             border: `1px solid ${active ? color : LINE}44`,
             borderRadius: 999,
@@ -85,7 +85,7 @@ function Node({
       <div
         style={{
           marginTop: 3,
-          fontSize: 9,
+          fontSize: 11,
           color: MUTED,
           whiteSpace: 'nowrap',
           overflow: 'hidden',
@@ -130,9 +130,9 @@ function RunRow({
         display: 'flex',
         flexDirection: 'column',
         gap: 5,
-        background: current ? '#121C2E' : PANEL,
+        background: current ? PANEL : PANEL,
         border: `1px solid ${active ? color : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: compact ? '7px 9px' : '9px 11px',
         opacity: active ? 1 : 0.5,
         boxShadow: current ? `0 0 0 1px ${color}33, 0 10px 24px ${color}1c` : 'none',
@@ -152,7 +152,7 @@ function RunRow({
         </span>
         <span
           style={{
-            fontSize: 9,
+            fontSize: 11,
             color: MUTED,
             minWidth: 0,
             whiteSpace: 'nowrap',
@@ -167,7 +167,7 @@ function RunRow({
             marginLeft: 'auto',
             flex: 'none',
             fontFamily: mono,
-            fontSize: 9,
+            fontSize: 11,
             color: active ? color : MUTED,
             whiteSpace: 'nowrap',
           }}
@@ -179,7 +179,7 @@ function RunRow({
       <div
         style={{
           fontFamily: mono,
-          fontSize: 10,
+          fontSize: 11,
           color: MUTED,
           whiteSpace: 'nowrap',
           overflow: 'hidden',
@@ -206,7 +206,7 @@ function RunRow({
         <span style={{ minWidth: 0 }}>{output}</span>
       </div>
 
-      <div style={{ flex: 'none', fontFamily: mono, fontSize: 9, color: MUTED }}>{note}</div>
+      <div style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED }}>{note}</div>
     </div>
   );
 }
@@ -297,44 +297,9 @@ export function BaseInstructScene({ focus = 'all', locale = 'zh' }: SceneProps) 
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 12,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>3.6</span>
-          <span
-            style={{
-              fontSize: 19,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, '预训练 → 微调 → 对齐', 'Pretrain → SFT → align')}
-          </span>
-        </div>
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 9,
-            color: MUTED,
-            flex: 'none',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {baseName} vs {instName} · {quant}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '14px 0' }} />
+      
 
       <div
         style={{
@@ -343,10 +308,9 @@ export function BaseInstructScene({ focus = 'all', locale = 'zh' }: SceneProps) 
           display: 'flex',
           flexDirection: 'column',
           gap: 10,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 14,
         }}
       >
@@ -359,7 +323,7 @@ export function BaseInstructScene({ focus = 'all', locale = 'zh' }: SceneProps) 
             active={stage >= 1}
             current={stage === 1}
           />
-          <span style={{ flex: 'none', fontFamily: mono, fontSize: 9, color: MUTED }}>+SFT →</span>
+          <span style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED }}>+SFT →</span>
           <Node
             title="SFT"
             sub={tr(locale, '(instruction, response)', '(instruction, response)')}
@@ -368,7 +332,7 @@ export function BaseInstructScene({ focus = 'all', locale = 'zh' }: SceneProps) 
             active={stage >= 2}
             current={stage === 2}
           />
-          <span style={{ flex: 'none', fontFamily: mono, fontSize: 9, color: MUTED }}>+DPO →</span>
+          <span style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED }}>+DPO →</span>
           <Node
             title="ALIGN"
             sub={tr(locale, 'chosen vs rejected', 'chosen vs rejected')}
@@ -401,7 +365,7 @@ export function BaseInstructScene({ focus = 'all', locale = 'zh' }: SceneProps) 
                   <span
                     style={{
                       fontFamily: mono,
-                      fontSize: 10,
+                      fontSize: 11,
                       letterSpacing: 1,
                       color: loc === 'en' ? ACCENT : TEAL,
                     }}
@@ -476,7 +440,7 @@ export function BaseInstructScene({ focus = 'all', locale = 'zh' }: SceneProps) 
           <span
             style={{
               fontFamily: mono,
-              fontSize: 9,
+              fontSize: 11,
               letterSpacing: 1,
               color: MUTED,
               flex: 'none',
@@ -489,11 +453,11 @@ export function BaseInstructScene({ focus = 'all', locale = 'zh' }: SceneProps) 
               key={c}
               style={{
                 fontFamily: mono,
-                fontSize: 9,
+                fontSize: 11,
                 color: strip.color,
                 border: `1px solid ${strip.color}33`,
                 background: PANEL,
-                borderRadius: 6,
+                borderRadius: 4,
                 padding: '2px 6px',
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
@@ -513,7 +477,7 @@ export function BaseInstructScene({ focus = 'all', locale = 'zh' }: SceneProps) 
             gap: 8,
             fontSize: 12,
             lineHeight: 1.4,
-            color: '#C9D2E0',
+            color: INK,
             flex: 'none',
           }}
         >
@@ -527,7 +491,7 @@ export function BaseInstructScene({ focus = 'all', locale = 'zh' }: SceneProps) 
           style={{
             flex: 'none',
             fontFamily: mono,
-            fontSize: 8,
+            fontSize: 11,
             color: MUTED,
             opacity: 0.85,
           }}

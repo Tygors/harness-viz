@@ -146,10 +146,9 @@ function BpeColumn({
         minWidth: 0,
         display: 'flex',
         flexDirection: 'column',
-        background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-        boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+        background: CARD,
         border: `1px solid ${LINE}`,
-        borderRadius: 12,
+        borderRadius: 4,
         padding: 16,
       }}
     >
@@ -183,7 +182,7 @@ function BpeColumn({
                   fontSize: 14,
                   background: PANEL,
                   border: `1px solid ${LINE}`,
-                  borderRadius: 6,
+                  borderRadius: 4,
                   padding: '3px 7px',
                   color: s.length > 1 ? color : INK,
                 }}
@@ -198,7 +197,7 @@ function BpeColumn({
         </div>
       ))}
 
-      <div style={{ opacity: tableIn, marginTop: 12 }}>
+      <div style={{ opacity:  0.28 + 0.72 * tableIn, marginTop: 12 }}>
         <div
           style={{ fontSize: 11, color: MUTED, letterSpacing: 1, marginBottom: 8 }}
         >
@@ -231,8 +230,8 @@ function BpeColumn({
                 <div
                   style={{
                     height: 10,
-                    borderRadius: 5,
-                    background: isWin ? color : '#2B3648',
+                    borderRadius: 3,
+                    background: isWin ? color : LINE,
                     width: `${(p.count / maxCount) * 100}%`,
                     minWidth: 5,
                   }}
@@ -273,10 +272,10 @@ function BpeColumn({
                 style={{
                   fontFamily: mono,
                   fontSize: 14,
-                  background: isNew ? 'rgba(242,184,75,0.15)' : PANEL,
+                  background: isNew ? 'rgba(220,220,170,0.15)' : PANEL,
                   border: `1px solid ${isNew ? WARM : LINE}`,
                   color: isNew ? WARM : INK,
-                  borderRadius: 6,
+                  borderRadius: 4,
                   padding: '4px 9px',
                 }}
               >
@@ -291,7 +290,7 @@ function BpeColumn({
             fontSize: 12,
             lineHeight: 1.5,
             color: round.stop ? WARM : MUTED,
-            opacity: tableIn,
+            opacity:  0.28 + 0.72 * tableIn,
           }}
         >
           {round.caption}
@@ -314,38 +313,15 @@ export function BpeScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 50,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-          <span
-            style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}
-          >
-            1.2
-          </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>
-            {tr(locale, 'BPE 合并', 'BPE merges')}
-          </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
-            Byte-Pair Encoding
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
-          count → merge → repeat
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
+      
 
       <div
         style={{

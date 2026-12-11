@@ -87,7 +87,7 @@ function Card({
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 6 }}>
         <span style={{ fontSize: 11, color }}>{NAME[kind]}</span>
-        <span style={{ fontSize: 9, color: MUTED, whiteSpace: 'nowrap' }}>
+        <span style={{ fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
           {kind === 'adam'
             ? `β ${run.cfg.betas?.[0]}/${run.cfg.betas?.[1]} · lr ${run.cfg.lr}`
             : kind === 'momentum'
@@ -96,7 +96,7 @@ function Card({
         </span>
       </div>
 
-      <div style={{ fontSize: 10, color: '#C9D2E0' }}>
+      <div style={{ fontSize: 11, color: INK }}>
         {kind === 'sgd' && 'p ← p − lr·g'}
         {kind === 'momentum' && 'v ← μv + g · p ← p − lr·v'}
         {kind === 'adam' && 'm̂ = m/(1−β₁ᵗ) · v̂ = v/(1−β₂ᵗ)'}
@@ -109,7 +109,7 @@ function Card({
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {rows.map((r) => (
-            <div key={r.t} style={{ fontSize: 9.5, color: '#C9D2E0', whiteSpace: 'nowrap' }}>
+            <div key={r.t} style={{ fontSize: 11, color: INK, whiteSpace: 'nowrap' }}>
               t{r.t} g {num(r.g)}
               {kind === 'momentum' && r.v !== undefined ? ` · v ${num(r.v)}` : ''}
               {' → Δp '}
@@ -119,7 +119,7 @@ function Card({
         </div>
       )}
 
-      <div style={{ marginTop: 'auto', fontSize: 9, color: MUTED, whiteSpace: 'nowrap' }}>
+      <div style={{ marginTop: 'auto', fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
         final acc {(run.final.acc * 100).toFixed(0)}% · 90% @{' '}
         {run.step_to_90 === null ? '—' : `step ${run.step_to_90}`}
       </div>
@@ -129,8 +129,8 @@ function Card({
 
 function AdamDetail({ row, lr }: { row: AdamRow; lr: number }) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 9.5 }}>
-      <div style={{ color: '#C9D2E0', whiteSpace: 'nowrap' }}>t1 g {num(row.g)}</div>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 11 }}>
+      <div style={{ color: INK, whiteSpace: 'nowrap' }}>t1 g {num(row.g)}</div>
       <div style={{ color: TEAL, whiteSpace: 'nowrap' }}>
         m {num(row.m)} → m̂ {num(row.m_hat)}
       </div>
@@ -207,38 +207,9 @@ export function OptimizersScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 12,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>3.4</span>
-          <span
-            style={{
-              fontSize: 19,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, '优化器 · SGD → Momentum → Adam', 'Optimizers · SGD → Momentum → Adam')}
-          </span>
-        </div>
-        <span
-          style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}
-        >
-          {optData.engine} · {PARAM}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '14px 0' }} />
+      
 
       <div
         style={{
@@ -247,10 +218,9 @@ export function OptimizersScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 12,
         }}
       >
@@ -266,7 +236,7 @@ export function OptimizersScene({ locale = 'zh' }: SceneProps) {
               return (
                 <g key={f}>
                   <line x1={pad.l} y1={y} x2={W - pad.r} y2={y} stroke={LINE} strokeWidth="0.7" opacity="0.55" />
-                  <text x={pad.l - 6} y={y + 3} textAnchor="end" fontFamily={mono} fontSize={9} fill={MUTED}>
+                  <text x={pad.l - 6} y={y + 3} textAnchor="end" fontFamily={mono} fontSize={11} fill={MUTED}>
                     {loss.toFixed(2)}
                   </text>
                 </g>
@@ -279,7 +249,7 @@ export function OptimizersScene({ locale = 'zh' }: SceneProps) {
                 y={H - 8}
                 textAnchor="middle"
                 fontFamily={mono}
-                fontSize={9}
+                fontSize={11}
                 fill={MUTED}
               >
                 {s}
@@ -289,7 +259,7 @@ export function OptimizersScene({ locale = 'zh' }: SceneProps) {
               x={W - pad.r + 10}
               y={pad.t + 10}
               fontFamily={mono}
-              fontSize={10}
+              fontSize={11}
               fill={MUTED}
             >
               eval loss
@@ -329,7 +299,7 @@ export function OptimizersScene({ locale = 'zh' }: SceneProps) {
                     x={xOf(last.step) + 8}
                     y={yOf(last.loss) + (k === 'momentum' ? -12 : k === 'adam' ? 18 : 3)}
                     fontFamily={mono}
-                    fontSize={10}
+                    fontSize={11}
                     fill={COLOR[k]}
                     stroke={CARD}
                     strokeWidth={3}
@@ -369,12 +339,12 @@ export function OptimizersScene({ locale = 'zh' }: SceneProps) {
               flex: 'none',
             }}
           />
-          <span style={{ fontSize: 12, lineHeight: 1.4, color: '#C9D2E0', minWidth: 0 }}>
+          <span style={{ fontSize: 12, lineHeight: 1.4, color: INK, minWidth: 0 }}>
             {caption}
           </span>
         </div>
 
-        <div style={{ flex: 'none', fontFamily: mono, fontSize: 8, color: MUTED, opacity: 0.85 }}>
+        <div style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED, opacity: 0.85 }}>
           {tr(
             locale,
             'code: torch.optim · 同一初始化 / two-moons MLP · 真值来自 CPU 训练 300 步',

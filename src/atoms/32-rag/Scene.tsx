@@ -40,7 +40,19 @@ const q = (id: string) => DATA.queries.find((x) => x.id === id)!;
 
 function Label({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 9, color: color ?? MUTED, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-block',
+        maxWidth: '100%',
+        fontFamily: mono,
+        fontSize: 11,
+        color: color ?? MUTED,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        verticalAlign: 'bottom',
+      }}
+    >
       {children}
     </span>
   );
@@ -51,7 +63,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
     <span
       style={{
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.5,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -77,7 +89,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 14,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '9px 13px',
         opacity: active ? 1 : 0.55,
       }}
@@ -90,11 +102,11 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
 function Header({ title, big, unit, sub }: { title: string; big: string; unit: string; sub: string }) {
   return (
     <div style={{ width: 150, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
       <div style={{ fontFamily: mono, fontSize: 24, color: INK, lineHeight: 1.05 }}>
-        {big} <span style={{ fontSize: 10.5, color: MUTED }}>{unit}</span>
+        {big} <span style={{ fontSize: 11, color: MUTED }}>{unit}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -124,19 +136,9 @@ export function RagScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>4.7</span>
-          <span style={{ fontSize: 19, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, 'RAG · 先检索，再回答', 'RAG · retrieve first, answer second')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {DATA.embedder.split('/').pop()} · {DATA.dim}d
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '13px 0' }} />
+      
 
       <div
         style={{
@@ -145,10 +147,9 @@ export function RagScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 11,
         }}
       >
@@ -171,12 +172,12 @@ export function RagScene({ locale = 'zh' }: SceneProps) {
                   padding: '3px 5px',
                   border: `1px solid ${langColor(d.lang)}44`,
                   borderRadius: 4,
-                  background: '#0A0F16',
+                  background: BG,
                   opacity: progressAt(frame, 8 + i * 2),
                   minWidth: 0,
                 }}
               >
-                <span style={{ flex: 1, minWidth: 0, fontFamily: mono, fontSize: 8, color: '#C9D2E0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                <span style={{ flex: 1, minWidth: 0, fontFamily: mono, fontSize: 11, color: INK, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                   {d.title}
                 </span>
                 <Label color={langColor(d.lang)}>{d.lang.toUpperCase()}</Label>
@@ -205,7 +206,7 @@ export function RagScene({ locale = 'zh' }: SceneProps) {
                   <span style={{ width: 106, flex: 'none' }}>
                     <Label>{d.title}</Label>
                   </span>
-                  <span style={{ fontFamily: mono, fontSize: 8, color: MUTED }}>→</span>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>→</span>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(16, 4px)', gap: 2 }}>
                     {Array.from({ length: 16 }).map((_, j) => (
                       <span
@@ -248,7 +249,7 @@ export function RagScene({ locale = 'zh' }: SceneProps) {
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <Chip text={tr(locale, '查询', 'query')} color={ACCENT} filled />
-              <span style={{ fontFamily: mono, fontSize: 8.8, color: '#C9D2E0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: INK, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {query.query}
               </span>
               <span style={{ marginLeft: 'auto', flex: 'none' }}>
@@ -260,7 +261,7 @@ export function RagScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ width: 104, flex: 'none' }}>
                   <Label color={c.topic === 'context' ? WARM : ACCENT}>{c.title}</Label>
                 </span>
-                <div style={{ flex: 1, height: 9, background: '#182230', borderRadius: 2, overflow: 'hidden' }}>
+                <div style={{ flex: 1, height: 9, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                   <div style={{ width: `${c.score * 100 * p3}%`, height: '100%', background: c.topic === 'context' ? WARM : ACCENT, opacity: 0.85 }} />
                 </div>
                 <span style={{ width: 38, textAlign: 'right', flex: 'none' }}>
@@ -294,7 +295,7 @@ export function RagScene({ locale = 'zh' }: SceneProps) {
             sub={tr(locale, 'chunks + question', 'chunks + question')}
           />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <div style={{ display: 'flex', height: 22, borderRadius: 4, overflow: 'hidden', background: '#182230' }}>
+            <div style={{ display: 'flex', height: 22, borderRadius: 4, overflow: 'hidden', background: PANEL }}>
               {query.top.map((c, i) => (
                 <div
                   key={c.id}

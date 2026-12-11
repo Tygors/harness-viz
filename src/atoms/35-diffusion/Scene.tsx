@@ -40,7 +40,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
       style={{
         flex: 'none',
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.4,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -58,8 +58,8 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
 function SectionHead({ tag, sub, color }: { tag: string; sub: string; color: string }) {
   return (
     <div style={{ width: 108, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: 1, color }}>{tag}</span>
-      <span style={{ fontFamily: mono, fontSize: 7.8, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 1, color }}>{tag}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -75,7 +75,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 11,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '6px 10px',
         opacity: active ? 1 : 0.5,
       }}
@@ -129,9 +129,9 @@ function Thumb({ image, label, color, size = 48, reveal = 1, sub }: {
           }}
         />
       )}
-      <span style={{ fontFamily: mono, fontSize: 6.8, color, whiteSpace: 'nowrap' }}>{label}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color, whiteSpace: 'nowrap' }}>{label}</span>
       {sub ? (
-        <span style={{ fontFamily: mono, fontSize: 6.4, color: MUTED, whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
           {sub}
         </span>
       ) : null}
@@ -149,7 +149,7 @@ function Spark({ values, color, width, height, progress = 1 }: {
   if (!values.length) {
     return (
       <div style={{ width, height, borderBottom: `1px solid ${LINE}` }}>
-        <span style={{ fontFamily: mono, fontSize: 7, color: MUTED }}>—</span>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>—</span>
       </div>
     );
   }
@@ -219,7 +219,7 @@ function Tokens({ tokens, color }: { tokens: string[]; color: string }) {
     (t) => !t.startsWith('<|') && !['[gMASK]', '[eop]', 'sop', '<s>', '</s>'].includes(t),
   );
   if (!visible.length) {
-    return <span style={{ fontFamily: mono, fontSize: 9, color: MUTED }}>—</span>;
+    return <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>—</span>;
   }
   const shown = visible.slice(0, 18);
   return (
@@ -229,7 +229,7 @@ function Tokens({ tokens, color }: { tokens: string[]; color: string }) {
           key={`${t}-${i}`}
           style={{
             fontFamily: mono,
-            fontSize: 8,
+            fontSize: 11,
             color: INK,
             background: `${color}18`,
             border: `1px solid ${color}44`,
@@ -242,7 +242,7 @@ function Tokens({ tokens, color }: { tokens: string[]; color: string }) {
         </span>
       ))}
       {visible.length > shown.length ? (
-        <span style={{ fontFamily: mono, fontSize: 8, color: MUTED }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
           +{visible.length - shown.length}
         </span>
       ) : null}
@@ -346,27 +346,9 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>6.3</span>
-          <span
-            style={{
-              fontSize: 19,
-              fontWeight: 600,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            {tr(locale, '扩散 · 从噪声里雕出图像', 'Diffusion · sculpting images out of noise')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {P.model.family} · {P.model.text_encoder} · {DIFFUSION.gpu}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '11px 0' }} />
+      
 
       <div
         style={{
@@ -375,10 +357,9 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 6,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 9,
         }}
       >
@@ -404,7 +385,7 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
               ))}
             </div>
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
-              <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 ᾱ_t: 1.0 → 0.0 · {DIFFUSION.en.scheduler.train_steps} steps
               </span>
               <AlphaCurve values={ac} markerTimes={markerTimes} color={WARM} />
@@ -438,7 +419,7 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
               ))}
             </div>
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
-              <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 {tr(locale, 'latent L2', 'latent L2')} {latText}
               </span>
               <Spark values={lat} color={TEAL} width={150} height={40} progress={p2} />
@@ -471,7 +452,7 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 9,
+                  fontSize: 11,
                   color: INK,
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -488,7 +469,7 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
               <Tokens tokens={P.text.tokens} color={ACCENT} />
               <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 7, flex: 'none' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                  <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED }}>
+                  <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                     {tr(locale, '文本位置范数', 'text position norms')}
                   </span>
                   <NormBars norms={P.text.position_norms} color={ACCENT} />
@@ -496,7 +477,7 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
                 <div
                   style={{
                     fontFamily: mono,
-                    fontSize: 8,
+                    fontSize: 11,
                     color: ACCENT,
                     border: `1px solid ${ACCENT}55`,
                     borderRadius: 4,
@@ -532,7 +513,7 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
                   label={
                     m.step === gen.steps
                       ? tr(locale, '完成', 'final')
-                      : `${m.step} ${tr(locale, '步', 'steps')}`
+                      : `${m.step}`
                   }
                 />
               ))}
@@ -550,11 +531,11 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
                 image={vidFrames[vidIdx]}
                 size={76}
                 color={VIOLET}
-                label={`${tr(locale, '第', 'frame ')}${vidIdx + 1}/${vid.frames}`}
+                label={`${vidIdx + 1}/${vid.frames}`}
                 reveal={1}
               />
               <div style={{ display: 'flex', flexDirection: 'column', gap: 3, minWidth: 0 }}>
-                <span style={{ fontFamily: mono, fontSize: 8.5, color: VIOLET }}>
+                <span style={{ fontFamily: mono, fontSize: 11, color: VIOLET }}>
                   AnimateDiff-Lightning · {vid.steps} steps
                 </span>
                 <div style={{ display: 'flex', gap: 2 }}>
@@ -571,16 +552,16 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
                     />
                   ))}
                 </div>
-                <span style={{ fontFamily: mono, fontSize: 7.8, color: MUTED, whiteSpace: 'nowrap' }}>
+                <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
                   {vid.frames} frames · {vid.fps} fps · {vid.duration_s.toFixed(1)} s · {vid.size}px
                 </span>
-                <span style={{ fontFamily: mono, fontSize: 7.8, color: MUTED, whiteSpace: 'nowrap' }}>
+                <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
                   {tr(locale, '真跑', 'real')} {f2(vid.wall_s)} s · motion {f2(motionAvg)}
                 </span>
                 <span
                   style={{
                     fontFamily: mono,
-                    fontSize: 7.2,
+                    fontSize: 11,
                     color: MUTED,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',

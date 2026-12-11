@@ -52,7 +52,19 @@ const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 
 function Label({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 9, color: color ?? MUTED, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-block',
+        maxWidth: '100%',
+        fontFamily: mono,
+        fontSize: 11,
+        color: color ?? MUTED,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        verticalAlign: 'bottom',
+      }}
+    >
       {children}
     </span>
   );
@@ -63,7 +75,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
     <span
       style={{
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.5,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -89,7 +101,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 14,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '9px 13px',
         opacity: active ? 1 : 0.55,
       }}
@@ -102,11 +114,11 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
 function Header({ title, big, unit, sub }: { title: string; big: string; unit: string; sub: string }) {
   return (
     <div style={{ width: 150, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.9, color: ACCENT }}>{title}</span>
       <div style={{ fontFamily: mono, fontSize: 24, color: INK, lineHeight: 1.05 }}>
-        {big} <span style={{ fontSize: 10.5, color: MUTED }}>{unit}</span>
+        {big} <span style={{ fontSize: 11, color: MUTED }}>{unit}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -138,19 +150,9 @@ export function MemoryScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>4.6</span>
-          <span style={{ fontSize: 19, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, '记忆 · 模型不记得，harness 替它记', 'Memory · the harness remembers')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {DATA.model} · Qwen tokenizer
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '13px 0' }} />
+      
 
       <div
         style={{
@@ -159,10 +161,9 @@ export function MemoryScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 11,
         }}
       >
@@ -237,8 +238,8 @@ export function MemoryScene({ locale = 'zh' }: SceneProps) {
                     flex: 1,
                     minWidth: 0,
                     fontFamily: mono,
-                    fontSize: 8,
-                    color: f.needle ? INK : '#AEB9C8',
+                    fontSize: 11,
+                    color: f.needle ? INK : MUTED,
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
                     whiteSpace: 'nowrap',
@@ -275,7 +276,7 @@ export function MemoryScene({ locale = 'zh' }: SceneProps) {
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <Chip text={tr(locale, '查询', 'query')} color={ACCENT} filled />
-              <span style={{ fontFamily: mono, fontSize: 8.5, color: '#C9D2E0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: INK, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {b.query.text}
               </span>
               <span style={{ marginLeft: 'auto', flex: 'none' }}>
@@ -287,7 +288,7 @@ export function MemoryScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ width: 74, flex: 'none' }}>
                   <Label color={r.id === 'staging-db' ? WARM : ACCENT}>{r.id}</Label>
                 </span>
-                <div style={{ flex: 1, height: 8, background: '#182230', borderRadius: 2, overflow: 'hidden' }}>
+                <div style={{ flex: 1, height: 8, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                   <div style={{ width: `${(r.score / 3) * 100 * p3}%`, height: '100%', background: r.id === 'staging-db' ? WARM : ACCENT }} />
                 </div>
                 <span style={{ width: 32, textAlign: 'right', flex: 'none' }}>
@@ -324,7 +325,7 @@ export function MemoryScene({ locale = 'zh' }: SceneProps) {
                 <Label color={PINK}>{tr(locale, '重放全部历史', 'replay everything')}</Label>
                 <Label>{fmt(b.without_memory_tokens)} tok</Label>
               </div>
-              <div style={{ height: 12, background: '#182230', borderRadius: 2, overflow: 'hidden' }}>
+              <div style={{ height: 12, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                 <div style={{ width: `${100 * p4}%`, height: '100%', background: PINK, opacity: 0.75 }} />
               </div>
             </div>
@@ -333,7 +334,7 @@ export function MemoryScene({ locale = 'zh' }: SceneProps) {
                 <Label color={TEAL}>{tr(locale, '记忆 + 最近 4 轮', 'memory + last 4 turns')}</Label>
                 <Label>{fmt(b.with_memory_tokens)} tok</Label>
               </div>
-              <div style={{ height: 12, background: '#182230', borderRadius: 2, overflow: 'hidden', display: 'flex' }}>
+              <div style={{ height: 12, background: PANEL, borderRadius: 2, overflow: 'hidden', display: 'flex' }}>
                 <div style={{ width: `${(b.retrieved_tokens / b.without_memory_tokens) * 100 * p4}%`, minWidth: 2, background: WARM }} />
                 <div style={{ width: `${(b.recent_tokens / b.without_memory_tokens) * 100 * p4}%`, background: TEAL, opacity: 0.85 }} />
                 <div style={{ width: `${(b.query.tokens / b.without_memory_tokens) * 100 * p4}%`, minWidth: 1, background: ACCENT }} />

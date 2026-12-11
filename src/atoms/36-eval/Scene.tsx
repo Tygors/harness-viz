@@ -50,7 +50,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
       style={{
         flex: 'none',
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.4,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -68,8 +68,8 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
 function SectionHead({ tag, sub, color }: { tag: string; sub: string; color: string }) {
   return (
     <div style={{ width: 104, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: 1, color }}>{tag}</span>
-      <span style={{ fontFamily: mono, fontSize: 7.8, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 1, color }}>{tag}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -85,7 +85,7 @@ function Band({ active, children }: { active: boolean; children: ReactNode }) {
         gap: 11,
         background: PANEL,
         border: `1px solid ${active ? ACCENT : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: '6px 10px',
         opacity: active ? 1 : 0.5,
       }}
@@ -108,7 +108,7 @@ function RunBar({ run, label, color, width = 148 }: {
   const n = run?.correct.length ?? 0;
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 7, minWidth: 0 }}>
-      <span style={{ width: 48, flex: 'none', fontFamily: mono, fontSize: 8.5, color }}>
+      <span style={{ width: 48, flex: 'none', fontFamily: mono, fontSize: 11, color }}>
         {label}
       </span>
       <div style={{ width, flex: 'none', position: 'relative', height: 16 }}>
@@ -147,7 +147,7 @@ function RunBar({ run, label, color, width = 148 }: {
           }}
         />
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, whiteSpace: 'nowrap' }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
         {n ? `${k}/${n}` : '—'} · {pct(run?.accuracy)} [{pct(lo)}–{pct(hi)}]
       </span>
     </div>
@@ -194,7 +194,7 @@ function FlipMatrix({ runs, n, reveal, locale }: {
           );
         })}
       </div>
-      <span style={{ fontFamily: mono, fontSize: 7.8, color: WARM }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: WARM }}>
         {flips.length} {tr(locale, '题在 5 种条件下翻面', 'items flip across 5 conditions')}
       </span>
     </div>
@@ -273,27 +273,9 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>7.1</span>
-          <span
-            style={{
-              fontSize: 19,
-              fontWeight: 600,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            {tr(locale, '评测 · 一个分数有多少含金量', 'Evaluation · what a score actually says')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          {EVAL.chat_model.split('/').pop()} · {P.benchmark.name} · {EVAL.gpu}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '11px 0' }} />
+      
 
       <div
         style={{
@@ -302,10 +284,9 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 6,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 9,
         }}
       >
@@ -326,7 +307,7 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ fontFamily: mono, fontSize: 27, color: TEAL }}>
                   {greedy ? `${k}/${n}` : '—'}
                 </span>
-                <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>{pct(greedy?.accuracy)}</span>
+                <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>{pct(greedy?.accuracy)}</span>
               </div>
               <div style={{ display: 'flex', gap: 3 }}>
                 {P.items.map((it, i) => {
@@ -342,7 +323,7 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
                         alignItems: 'center',
                         justifyContent: 'center',
                         fontFamily: mono,
-                        fontSize: 8,
+                        fontSize: 11,
                         color: ok == null ? MUTED : BG,
                         background: ok == null ? PANEL : ok ? TEAL : ROSE,
                         border: `1px solid ${ok == null ? LINE : ok ? TEAL : ROSE}`,
@@ -362,7 +343,7 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
                 minWidth: 0,
                 background: `linear-gradient(180deg, ${TEAL}0D, transparent 70%), ${PANEL}`,
                 border: `1px solid ${TEAL}33`,
-                borderRadius: 7,
+                borderRadius: 4,
                 padding: '6px 9px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -370,17 +351,17 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <span style={{ fontFamily: mono, fontSize: 8, color: TEAL }}>
+                <span style={{ fontFamily: mono, fontSize: 11, color: TEAL }}>
                   item {item ? item.i : '—'}
                 </span>
-                <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED }}>
+                <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                   {tr(locale, '真实题目与选项', 'real item + choices')}
                 </span>
-                <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 8, color: correct ? TEAL : ROSE }}>
+                <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 11, color: correct ? TEAL : ROSE }}>
                   pred {pred} · gold {item?.gold ?? '—'} {correct ? '✓' : '✗'}
                 </span>
               </div>
-              <span style={{ fontSize: 9, color: INK, lineHeight: 1.3 }}>
+              <span style={{ fontSize: 11, color: INK, lineHeight: 1.3 }}>
                 {cut(item?.question, 135)}
               </span>
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -393,7 +374,7 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
                       key={L}
                       style={{
                         fontFamily: mono,
-                        fontSize: 7.6,
+                        fontSize: 11,
                         color: isGold ? TEAL : isPred ? ACCENT : MUTED,
                         border: `1px solid ${isGold ? TEAL : isPred ? ACCENT : LINE}`,
                         borderRadius: 3,
@@ -412,7 +393,7 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
               <span
                 style={{
                   fontFamily: mono,
-                  fontSize: 7.2,
+                  fontSize: 11,
                   color: MUTED,
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -454,13 +435,13 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Chip text={tr(locale, '原题', 'original')} color={WARM} filled />
-                <span style={{ fontFamily: mono, fontSize: 9.5, color: WARM }}>
+                <span style={{ fontFamily: mono, fontSize: 11, color: WARM }}>
                   PPL {f1(c?.mean_original_ppl)}
                 </span>
                 <span
                   style={{
                     fontFamily: mono,
-                    fontSize: 7.4,
+                    fontSize: 11,
                     color: MUTED,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
@@ -473,13 +454,13 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <Chip text={tr(locale, '乱序', 'shuffled')} color={VIOLET} filled />
-                <span style={{ fontFamily: mono, fontSize: 9.5, color: VIOLET }}>
+                <span style={{ fontFamily: mono, fontSize: 11, color: VIOLET }}>
                   PPL {f1(c?.mean_shuffled_ppl)}
                 </span>
                 <span
                   style={{
                     fontFamily: mono,
-                    fontSize: 7.4,
+                    fontSize: 11,
                     color: MUTED,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
@@ -490,7 +471,7 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
                   {cut(c?.sample.shuffled_text, 78)}
                 </span>
               </div>
-              <span style={{ fontFamily: mono, fontSize: 8, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 perm [{c?.perm.join(', ') ?? '—'}] · {EVAL.base_model.split('/').pop()} ·{' '}
                 <span style={{ color: c && c.mean_ratio < 1 ? WARM : TEAL }}>
                   ratio {c?.mean_ratio ?? '—'} ·{' '}
@@ -501,7 +482,7 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
               </span>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 3, flex: 'none' }}>
-              <span style={{ fontFamily: mono, fontSize: 7.6, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 {tr(locale, '逐 token loss', 'per-token loss')}
               </span>
               <Spark2
@@ -541,7 +522,7 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
                 gap: 2,
                 background: PANEL,
                 border: `1px solid ${VIOLET}33`,
-                borderRadius: 7,
+                borderRadius: 4,
                 padding: '5px 9px',
               }}
             >
@@ -561,18 +542,18 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
                     .join(' · '),
                 ],
                 [
-                  tr(locale, '污染', 'contamination'),
+                  tr(locale, '污染', 'contam.'),
                   `PPL ratio ${c?.mean_ratio ?? '—'}`,
                 ],
               ].map(([label, value]) => (
                 <div key={label} style={{ display: 'flex', gap: 8, minWidth: 0 }}>
-                  <span style={{ width: 64, flex: 'none', fontFamily: mono, fontSize: 7.6, color: VIOLET }}>
+                  <span style={{ width: 64, flex: 'none', fontFamily: mono, fontSize: 11, color: VIOLET }}>
                     {label}
                   </span>
                   <span
                     style={{
                       fontFamily: mono,
-                      fontSize: 7.8,
+                      fontSize: 11,
                       color: INK,
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
@@ -583,7 +564,7 @@ export function EvalScene({ locale = 'zh' }: SceneProps) {
                   </span>
                 </div>
               ))}
-              <span style={{ fontFamily: mono, fontSize: 7.2, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 lm-evaluation-harness → 7.4 {tr(locale, '总图', 'map')}
               </span>
             </div>

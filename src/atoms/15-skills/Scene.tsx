@@ -89,7 +89,7 @@ function Column({
         gap: 8,
         background: PANEL,
         border: `1px solid ${active ? color : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: 10,
         boxShadow: active ? `0 0 0 1px ${color}22, 0 10px 24px ${color}18` : 'none',
         opacity: active ? 1 : 0.74,
@@ -109,7 +109,7 @@ function Column({
         </span>
         <span
           style={{
-            fontSize: 10,
+            fontSize: 11,
             color: MUTED,
             whiteSpace: 'nowrap',
             overflow: 'hidden',
@@ -187,55 +187,16 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 44,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 16,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>5.6</span>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, 'Skill / 插件', 'Skills / plugins')}
-          </span>
-        </div>
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 11,
-            color: MUTED,
-            flex: 'none',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {tr(
-            locale,
-            'progressive disclosure · 指令 + 脚本 + 资源',
-            'progressive disclosure · instructions + scripts + assets',
-          )}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '18px 0' }} />
+      
 
       <div
         style={{
@@ -244,10 +205,9 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 12,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 16,
         }}
       >
@@ -307,9 +267,9 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                   <div
                     key={skill.name}
                     style={{
-                      background: on ? '#121C2E' : 'transparent',
+                      background: on ? PANEL : 'transparent',
                       border: `1px solid ${on ? skill.color : LINE}`,
-                      borderRadius: 7,
+                      borderRadius: 4,
                       padding: '6px 8px',
                       minWidth: 0,
                     }}
@@ -340,7 +300,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                           style={{
                             flex: 'none',
                             fontFamily: mono,
-                            fontSize: 9,
+                            fontSize: 11,
                             color: skill.color,
                             border: `1px solid ${skill.color}44`,
                             borderRadius: 999,
@@ -354,7 +314,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                     <div
                       style={{
                         marginTop: 2,
-                        fontSize: 10,
+                        fontSize: 11,
                         color: MUTED,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -367,7 +327,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                       style={{
                         marginTop: 3,
                         fontFamily: mono,
-                        fontSize: 9,
+                        fontSize: 11,
                         color: MUTED,
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
@@ -380,7 +340,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                 );
               })}
             </div>
-            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '可版本化 · 可共享', 'versionable · shareable')}
             </span>
           </Column>
@@ -444,7 +404,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                         justifyContent: 'space-between',
                         gap: 8,
                         fontFamily: mono,
-                        fontSize: 9,
+                        fontSize: 11,
                         color: MUTED,
                         marginBottom: 3,
                       }}
@@ -474,7 +434,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                   <div
                     style={{
                       flex: 'none',
-                      opacity: metaIn,
+                      opacity:  0.28 + 0.72 * metaIn,
                       transform: `translateY(${(1 - metaIn) * 4}px)`,
                       display: 'flex',
                       flexDirection: 'column',
@@ -490,7 +450,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                           gap: 6,
                           minWidth: 0,
                           fontFamily: mono,
-                          fontSize: 10,
+                          fontSize: 11,
                           whiteSpace: 'nowrap',
                         }}
                       >
@@ -513,14 +473,14 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                   <div
                     style={{
                       flex: 'none',
-                      opacity: bodyIn,
+                      opacity:  0.28 + 0.72 * bodyIn,
                       transform: `translateY(${(1 - bodyIn) * 4}px)`,
-                      background: '#0B1220',
+                      background: PANEL,
                       border: `1px solid ${ACCENT}55`,
-                      borderRadius: 7,
+                      borderRadius: 4,
                       padding: '6px 8px',
                       fontFamily: mono,
-                      fontSize: 10,
+                      fontSize: 11,
                       lineHeight: 1.45,
                       color: INK,
                       whiteSpace: 'pre',
@@ -536,10 +496,10 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                   <div
                     style={{
                       flex: 'none',
-                      opacity: toolIn,
+                      opacity:  0.28 + 0.72 * toolIn,
                       transform: `translateY(${(1 - toolIn) * 4}px)`,
                       fontFamily: mono,
-                      fontSize: 10,
+                      fontSize: 11,
                       color: MUTED,
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
@@ -553,10 +513,10 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                   <div
                     style={{
                       flex: 'none',
-                      opacity: obsIn,
+                      opacity:  0.28 + 0.72 * obsIn,
                       transform: `translateY(${(1 - obsIn) * 4}px)`,
                       fontFamily: mono,
-                      fontSize: 10,
+                      fontSize: 11,
                       color: TEAL,
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
@@ -568,7 +528,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                 </>
               )}
             </div>
-            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ marginTop: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '按需加载 · 不撑爆上下文', 'load on demand · keeps context lean')}
             </span>
           </Column>
@@ -605,11 +565,11 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
                   opacity: t,
                   transform: `translateY(${(1 - t) * 4}px)`,
                   fontFamily: mono,
-                  fontSize: 10,
+                  fontSize: 11,
                   color: event.color,
                   background: PANEL,
                   border: `1px solid ${event.color}33`,
-                  borderRadius: 6,
+                  borderRadius: 4,
                   padding: '3px 7px',
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -625,7 +585,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
             style={{
               marginLeft: 'auto',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: stage === 4 ? ACCENT : MUTED,
               opacity: stage === 4 ? 1 : 0.5,
               whiteSpace: 'nowrap',
@@ -643,7 +603,7 @@ export function SkillsScene({ locale = 'zh' }: SceneProps) {
             gap: 10,
             fontSize: 13,
             lineHeight: 1.4,
-            color: '#C9D2E0',
+            color: INK,
             flex: 'none',
           }}
         >

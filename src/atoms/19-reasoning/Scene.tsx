@@ -78,7 +78,7 @@ function LaneHead({
         style={{
           flex: 'none',
           fontFamily: mono,
-          fontSize: 10,
+          fontSize: 11,
           letterSpacing: 0.8,
           color: tagColor,
           border: `1px solid ${tagColor}55`,
@@ -163,13 +163,21 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, height: 30, flex: 'none' }}>
-          <span style={{ fontSize: 18, fontWeight: 700 }}>
-            {tr(locale, '推理模型 / 思维链', 'Reasoning models / CoT')}
+          <span
+            style={{
+              fontFamily: mono,
+              fontSize: 11,
+              letterSpacing: '0.12em',
+              color: MUTED,
+              textTransform: 'uppercase',
+            }}
+          >
+            {tr(locale, '推理 · 两种模式', 'reasoning · two modes')}
           </span>
           <span
             style={{
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               letterSpacing: 0.8,
               color: MUTED,
               border: `1px solid ${LINE}`,
@@ -183,7 +191,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
             style={{
               marginLeft: 'auto',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: TEAL,
               border: `1px solid ${TEAL}44`,
               background: `${TEAL}10`,
@@ -204,7 +212,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
             gap: 12,
             background: PANEL,
             border: `1px solid ${LINE}`,
-            borderRadius: 10,
+            borderRadius: 4,
             padding: '9px 12px',
           }}
         >
@@ -334,7 +342,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
                 alignItems: 'center',
                 gap: 8,
                 fontFamily: mono,
-                fontSize: 9.5,
+                fontSize: 11,
                 color: MUTED,
                 letterSpacing: 0.6,
               }}
@@ -354,7 +362,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
                 overflow: 'hidden',
                 background: PANEL,
                 border: `1px solid ${LINE}`,
-                borderRadius: 8,
+                borderRadius: 4,
                 padding: '7px 9px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -366,9 +374,9 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
                   key={i}
                   style={{
                     fontFamily: mono,
-                    fontSize: 10,
+                    fontSize: 11,
                     lineHeight: 1.35,
-                    color: '#B9C6DA',
+                    color: INK,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
@@ -383,7 +391,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
                   style={{
                     marginTop: 'auto',
                     fontFamily: mono,
-                    fontSize: 10,
+                    fontSize: 11,
                     color: RED,
                     opacity: reveal(frame, 220, 8),
                   }}
@@ -393,7 +401,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
               )}
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, flex: 'none' }}>
-              <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 {tr(locale, '答案', 'answer')} →
               </span>
               <span
@@ -424,7 +432,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
             gap: 7,
             background: PANEL,
             border: `1px solid ${frame >= 250 ? ACCENT : LINE}`,
-            borderRadius: 10,
+            borderRadius: 4,
             padding: '8px 12px',
             opacity: 0.6 + 0.4 * reveal(frame, 246, 10),
           }}
@@ -433,10 +441,10 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
             <span style={{ fontSize: 13, fontWeight: 600, color: INK }}>
               {tr(locale, '思考强度 = 思考 token 预算', 'Thinking effort = thinking-token budget')}
             </span>
-            <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
               max_new_tokens
             </span>
-            <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ marginLeft: 'auto', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '真实运行 · 同一问题', 'real runs · same question')}
             </span>
           </div>
@@ -455,7 +463,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
                     flexDirection: 'column',
                     gap: 4,
                     border: `1px solid ${LINE}`,
-                    borderRadius: 8,
+                    borderRadius: 4,
                     background: CARD,
                     padding: '6px 9px',
                     opacity: 0.35 + 0.65 * on,
@@ -465,21 +473,21 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
                     <span style={{ fontFamily: mono, fontSize: 13, color: INK }}>
                       {k(b.max_new)}
                     </span>
-                    <span style={{ fontFamily: mono, fontSize: 9, color: MUTED }}>
+                    <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                       {tr(locale, 'token 预算', 'token budget')}
                     </span>
                     <span
                       style={{
                         marginLeft: 'auto',
                         fontFamily: mono,
-                        fontSize: 9,
+                        fontSize: 11,
                         color: MUTED,
                       }}
                     >
                       {b.seconds}s
                     </span>
                   </div>
-                  <div style={{ height: 5, borderRadius: 3, background: '#1A222E', overflow: 'hidden' }}>
+                  <div style={{ height: 5, borderRadius: 3, background: PANEL, overflow: 'hidden' }}>
                     <div
                       style={{
                         width: `${ratio * 100}%`,
@@ -492,7 +500,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
                   <div
                     style={{
                       fontFamily: mono,
-                      fontSize: 10,
+                      fontSize: 11,
                       color,
                       whiteSpace: 'nowrap',
                       overflow: 'hidden',
@@ -535,7 +543,7 @@ export function ReasoningScene({ locale = 'zh' }: SceneProps) {
             alignItems: 'center',
             gap: 9,
             fontSize: 13,
-            color: '#C9D2E0',
+            color: INK,
             padding: '0 2px',
           }}
         >

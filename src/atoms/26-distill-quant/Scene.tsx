@@ -78,7 +78,19 @@ function softmaxT(logits: number[], T: number) {
 
 function Label({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 9, color: color ?? MUTED, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-block',
+        maxWidth: '100%',
+        fontFamily: mono,
+        fontSize: 11,
+        color: color ?? MUTED,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        verticalAlign: 'bottom',
+      }}
+    >
       {children}
     </span>
   );
@@ -89,7 +101,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
     <span
       style={{
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.6,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -129,11 +141,11 @@ function Panel({ active, accent, children }: { active: boolean; accent: string; 
 function Header({ title, big, unit, sub }: { title: string; big: string; unit: string; sub: string }) {
   return (
     <div style={{ width: 168, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: 0.8, color: ACCENT }}>{title}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.8, color: ACCENT }}>{title}</span>
       <div style={{ fontFamily: mono, fontSize: 24, color: INK, lineHeight: 1.05 }}>
         {big} <span style={{ fontSize: 11, color: MUTED }}>{unit}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -150,7 +162,7 @@ function PixelGrid() {
           padding: 3,
           border: `1px solid ${LINE}`,
           borderRadius: 4,
-          background: '#080B10',
+          background: BG,
         }}
       >
         {EX.pixels.flatMap((row, r) =>
@@ -159,7 +171,7 @@ function PixelGrid() {
               key={`${r}-${c}`}
               style={{
                 borderRadius: 1,
-                background: v <= 3 ? '#151B25' : `rgba(236,234,228,${0.12 + (v / 16) * 0.88})`,
+                background: v <= 3 ? PANEL : `rgba(212,212,212,${0.12 + (v / 16) * 0.88})`,
               }}
             />
           )),
@@ -204,7 +216,7 @@ function ProbRow({
                   background: !vis ? `${MUTED}30` : trueCls ? TEAL : rival ? WARM : `${color}88`,
                 }}
               />
-              <span style={{ fontFamily: mono, fontSize: 6.5, color: MUTED }}>{i}</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>{i}</span>
             </div>
           );
         })}
@@ -239,13 +251,13 @@ function Sparkline({ p }: { p: number }) {
       {[0.2, 0.6, 1.0].map((v) => (
         <g key={v}>
           <line x1={l} x2={W - r} y1={y(v)} y2={y(v)} stroke={LINE} strokeWidth={0.7} />
-          <text x={l - 4} y={y(v) + 2.5} textAnchor="end" fontSize={6.5} fill={MUTED} fontFamily={mono}>
+          <text x={l - 4} y={y(v) + 2.5} textAnchor="end" fontSize={11} fill={MUTED} fontFamily={mono}>
             {v.toFixed(1)}
           </text>
         </g>
       ))}
       {[0, 120, 240].map((e) => (
-        <text key={e} x={x(e)} y={H - 4} textAnchor="middle" fontSize={6.5} fill={MUTED} fontFamily={mono}>
+        <text key={e} x={x(e)} y={H - 4} textAnchor="middle" fontSize={11} fill={MUTED} fontFamily={mono}>
           {e}
         </text>
       ))}
@@ -276,9 +288,9 @@ function ExampleCard({ p }: { p: number }) {
         flexDirection: 'column',
         gap: 3,
         border: `1px solid ${LINE}`,
-        borderRadius: 6,
+        borderRadius: 4,
         padding: '5px 7px',
-        background: '#0A0F16',
+        background: BG,
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
@@ -289,8 +301,8 @@ function ExampleCard({ p }: { p: number }) {
         </Label>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-        <span style={{ fontFamily: mono, fontSize: 8, color: WARM, width: 38 }}>hard</span>
-        <span style={{ flex: 1, height: 7, background: '#1A2330', borderRadius: 2, overflow: 'hidden' }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: WARM, width: 38 }}>hard</span>
+        <span style={{ flex: 1, height: 7, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
           <span
             style={{
               display: 'block',
@@ -300,14 +312,14 @@ function ExampleCard({ p }: { p: number }) {
             }}
           />
         </span>
-        <span style={{ fontFamily: mono, fontSize: 8, color: hardTopCls === EX.label ? TEAL : WARM, width: 92 }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: hardTopCls === EX.label ? TEAL : WARM, width: 92 }}>
           {tr('zh', '选 ', 'picks ')}
           {hardTopCls} · {PCT(hardTop)} {hardTopCls === EX.label ? '✓' : '✗'}
         </span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-        <span style={{ fontFamily: mono, fontSize: 8, color: ACCENT, width: 38 }}>KD</span>
-        <span style={{ flex: 1, height: 7, background: '#1A2330', borderRadius: 2, overflow: 'hidden' }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT, width: 38 }}>KD</span>
+        <span style={{ flex: 1, height: 7, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
           <span
             style={{
               display: 'block',
@@ -317,7 +329,7 @@ function ExampleCard({ p }: { p: number }) {
             }}
           />
         </span>
-        <span style={{ fontFamily: mono, fontSize: 8, color: softTopCls === EX.label ? TEAL : ACCENT, width: 92 }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: softTopCls === EX.label ? TEAL : ACCENT, width: 92 }}>
           {tr('zh', '选 ', 'picks ')}
           {softTopCls} · {PCT(softTop)} {softTopCls === EX.label ? '✓' : '✗'}
         </span>
@@ -333,8 +345,8 @@ function DistillPanel({ active, p, locale }: { active: boolean; p: number; local
     <Panel active={active} accent={TEAL}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
         <Chip text="DISTILL · digits" color={TEAL} filled />
-        <span style={{ fontFamily: mono, fontSize: 10.5, color: INK }}>teacher → soft targets</span>
-        <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>teacher → soft targets</span>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
           {K.teacher.params.toLocaleString()} params · {PCT(K.teacher.val_acc)}
         </span>
       </div>
@@ -364,7 +376,7 @@ function DistillPanel({ active, p, locale }: { active: boolean; p: number; local
         </div>
       </div>
 
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
         {tr(
           locale,
           `softmax(logits / T)：80/20 → 48/34/14（6/1/8）`,
@@ -380,8 +392,8 @@ function StudentPanel({ active, p, locale }: { active: boolean; p: number; local
     <Panel active={active} accent={ACCENT}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
         <Chip text="KD · MLP" color={ACCENT} filled />
-        <span style={{ fontFamily: mono, fontSize: 10.5, color: INK }}>student · hard vs soft</span>
-        <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>student · hard vs soft</span>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
           {K.student_soft.params.toLocaleString()} params · 400 labels
         </span>
       </div>
@@ -389,20 +401,20 @@ function StudentPanel({ active, p, locale }: { active: boolean; p: number; local
       <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 5 }}>
         <Sparkline p={p} />
         <div style={{ display: 'flex', gap: 12 }}>
-          <span style={{ fontFamily: mono, fontSize: 9, color: TEAL }}>
+          <span style={{ fontFamily: mono, fontSize: 11, color: TEAL }}>
             teacher {PCT(K.teacher.val_acc)}
           </span>
-          <span style={{ fontFamily: mono, fontSize: 9, color: WARM }}>
+          <span style={{ fontFamily: mono, fontSize: 11, color: WARM }}>
             hard {PCT(K.student_hard.val_acc)}
           </span>
-          <span style={{ fontFamily: mono, fontSize: 9, color: ACCENT }}>
+          <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT }}>
             KD {PCT(K.student_soft.val_acc)} (+{((K.student_soft.val_acc - K.student_hard.val_acc) * 100).toFixed(1)} pp)
           </span>
         </div>
         <ExampleCard p={p} />
       </div>
 
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
         {tr(
           locale,
           '同初始化、同 400 标签：软目标把 94.2% 推到 96.9%',
@@ -433,20 +445,20 @@ function PplTable({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
         const w = crazy ? 1 : Math.max(0.02, (s.ppl - 14) / 4);
         return (
           <div key={row.name} style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-            <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, width: 100, flex: 'none' }}>{row.name}</span>
-            <div style={{ flex: 1, height: 10, background: '#1A2330', borderRadius: 2, overflow: 'hidden' }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, width: 100, flex: 'none' }}>{row.name}</span>
+            <div style={{ flex: 1, height: 10, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
               <div style={{ width: `${w * p * 100}%`, minWidth: 2, height: '100%', background: crazy ? `${WARM}55` : row.color }} />
             </div>
-            <span style={{ fontFamily: mono, fontSize: 9, color: crazy ? WARM : INK, width: 62, textAlign: 'right', flex: 'none' }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: crazy ? WARM : INK, width: 62, textAlign: 'right', flex: 'none' }}>
               {PPL(s.ppl)}
             </span>
-            <span style={{ fontFamily: mono, fontSize: 8, color: crazy ? WARM : MUTED, width: 46, textAlign: 'right', flex: 'none' }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: crazy ? WARM : MUTED, width: 46, textAlign: 'right', flex: 'none' }}>
               {crazy ? '×245k' : pplDelta(row.name)}
             </span>
           </div>
         );
       })}
-      <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
         {tr(locale, 'int8 基本无损；int4 分组还能用；per-tensor 直接崩', 'int8 is free; group int4 works; per-tensor collapses')}
       </span>
     </div>
@@ -464,22 +476,22 @@ function Coverage({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
       <Label color={ACCENT}>
         {tr(locale, '参数量覆盖 58.3%（仅 LM Linear）', '58.3% of params (LM Linear only)')}
       </Label>
-      <div style={{ display: 'flex', height: 12, borderRadius: 3, overflow: 'hidden', background: '#1A2330' }}>
+      <div style={{ display: 'flex', height: 12, borderRadius: 3, overflow: 'hidden', background: PANEL }}>
         <div style={{ width: `${Q.quantized_share * p * 100}%`, background: TEAL }} />
         <div style={{ flex: 1, background: `${MUTED}44` }} />
       </div>
       {rows.map((r) => (
         <div key={r.label} style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-          <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, width: 72, flex: 'none' }}>{r.label}</span>
-          <div style={{ flex: 1, height: 8, background: '#1A2330', borderRadius: 2, overflow: 'hidden' }}>
+          <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, width: 72, flex: 'none' }}>{r.label}</span>
+          <div style={{ flex: 1, height: 8, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
             <div style={{ width: `${(r.v / memBf16) * p * 100}%`, minWidth: 2, height: '100%', background: r.color }} />
           </div>
-          <span style={{ fontFamily: mono, fontSize: 8, color: INK, width: 46, textAlign: 'right', flex: 'none' }}>
+          <span style={{ fontFamily: mono, fontSize: 11, color: INK, width: 46, textAlign: 'right', flex: 'none' }}>
             {r.v.toFixed(2)} GB
           </span>
         </div>
       ))}
-      <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
         {tr(locale, '* 假设 embedding/head/vision 也 int4（未实测）。', '* assumes embeddings/head/vision are int4 too (not measured).')}
       </span>
     </div>
@@ -501,8 +513,8 @@ function Generations({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
             flex: 1,
             minWidth: 0,
             border: `1px solid ${LINE}`,
-            borderRadius: 6,
-            background: '#0A0F16',
+            borderRadius: 4,
+            background: BG,
             padding: '7px 9px',
             display: 'flex',
             flexDirection: 'column',
@@ -513,7 +525,7 @@ function Generations({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
             <Chip text={g.label} color={g.color} />
             <Label>“The universe is”</Label>
           </div>
-          <span style={{ fontSize: 9.5, lineHeight: 1.45, color: '#C9D2E0', opacity: p }}>
+          <span style={{ fontSize: 11, lineHeight: 1.45, color: INK, opacity: p }}>
             {g.text}
           </span>
         </div>
@@ -569,19 +581,9 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>3.9</span>
-          <span style={{ fontSize: 19, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, '蒸馏与量化 · 软目标与 4-bit 的真实代价', 'distillation & quantization · soft targets and the real cost of 4-bit')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          digits KD + full Qwen3.5-0.8B PTQ
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '14px 0' }} />
+      
 
       <div
         style={{
@@ -590,10 +592,9 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 12,
         }}
       >
@@ -611,7 +612,7 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
             gap: 14,
             background: PANEL,
             border: `1px solid ${stage === 3 ? TEAL : LINE}`,
-            borderRadius: 10,
+            borderRadius: 4,
             padding: '9px 14px',
             opacity: stage === 3 ? 1 : 0.7,
           }}
@@ -635,7 +636,7 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
             gap: 14,
             background: PANEL,
             border: `1px solid ${stage === 4 ? WARM : LINE}`,
-            borderRadius: 10,
+            borderRadius: 4,
             padding: '9px 14px',
             opacity: stage === 4 ? 1 : 0.7,
           }}
@@ -648,19 +649,19 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
           />
           <Generations p={p4} locale={locale} />
           <div style={{ width: 286, flex: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 8.5 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 11 }}>
               <span style={{ color: MUTED }}>int8 g128</span>
               <span style={{ color: ACCENT }}>{pplDelta('int8 group 128')}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 8.5 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 11 }}>
               <span style={{ color: MUTED }}>int4 g64</span>
               <span style={{ color: TEAL }}>{pplDelta('int4 group 64')}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 8.5 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 11 }}>
               <span style={{ color: MUTED }}>int4 per-tensor</span>
               <span style={{ color: WARM }}>×245k</span>
             </div>
-            <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(
                 locale,
                 '分组 scale 是刚需；embedding/head/norm/vision 仍 bf16，所以只缩 1.75×。',
@@ -694,10 +695,10 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
               flex: 'none',
             }}
           />
-          <span style={{ fontSize: 12, lineHeight: 1.4, color: '#C9D2E0', minWidth: 0 }}>{caption}</span>
+          <span style={{ fontSize: 12, lineHeight: 1.4, color: INK, minWidth: 0 }}>{caption}</span>
         </div>
 
-        <div style={{ flex: 'none', fontFamily: mono, fontSize: 8, color: MUTED, opacity: 0.85 }}>
+        <div style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED, opacity: 0.85 }}>
           {tr(
             locale,
             'code: PyTorch KD + full-model PTQ · 真值：digits MLP 蒸馏 + 整模型 Qwen3.5-0.8B-Base perplexity',

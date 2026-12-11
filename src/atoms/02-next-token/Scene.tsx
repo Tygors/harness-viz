@@ -8,6 +8,7 @@ import { fonts, palette } from '../../scene/theme';
 
 
 const mono = fonts.mono;
+const PANEL = palette.surfaceAlt;
 const sans = fonts.sans;
 const BG = palette.bg;
 const CARD = palette.surface;
@@ -76,38 +77,15 @@ export function NextTokenScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 54,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-          <span
-            style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}
-          >
-            0.2
-          </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>
-            {tr(locale, '预测下一个字', 'Predict the next token')}
-          </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>
-            Next-token
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
-          context → probs → pick → append
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
+      
 
       <div style={{ display: 'flex', gap: 22, flex: 1, minHeight: 0 }}>
         {examples.map((ex) => {
@@ -120,10 +98,9 @@ export function NextTokenScene({ locale = 'zh' }: SceneProps) {
                 minWidth: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-                boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+                background: CARD,
                 border: `1px solid ${LINE}`,
-                borderRadius: 12,
+                borderRadius: 4,
                 padding: 20,
               }}
             >
@@ -145,7 +122,7 @@ export function NextTokenScene({ locale = 'zh' }: SceneProps) {
               <div style={{ fontFamily: mono, fontSize: 24, lineHeight: 1.4 }}>
                 {ex.prompt}
                 {appendIn > 0 ? (
-                  <span style={{ color: ex.color, opacity: appendIn }}>
+                  <span style={{ color: ex.color, opacity:  0.28 + 0.72 * appendIn }}>
                     {ex.gap}
                     {ex.append}
                   </span>
@@ -160,13 +137,13 @@ export function NextTokenScene({ locale = 'zh' }: SceneProps) {
                   color: MUTED,
                   letterSpacing: 1,
                   margin: '24px 0 12px',
-                  opacity: barsIn,
+                  opacity:  0.28 + 0.72 * barsIn,
                 }}
               >
                 {tr(locale, '下一个 token 的概率', 'Next-token probabilities')}
               </div>
 
-              <div style={{ opacity: barsIn }}>
+              <div style={{ opacity:  0.28 + 0.72 * barsIn }}>
                 {ex.cands.map((c, i) => {
                   const isTop = i === 0;
                   return (
@@ -193,8 +170,8 @@ export function NextTokenScene({ locale = 'zh' }: SceneProps) {
                         style={{
                           flex: 1,
                           height: 16,
-                          background: '#0C1119',
-                          borderRadius: 8,
+                          background: PANEL,
+                          borderRadius: 4,
                           overflow: 'hidden',
                         }}
                       >
@@ -202,8 +179,8 @@ export function NextTokenScene({ locale = 'zh' }: SceneProps) {
                           style={{
                             height: '100%',
                             width: `${(c.p / maxP) * 100}%`,
-                            background: isTop ? ex.color : '#2B3648',
-                            borderRadius: 8,
+                            background: isTop ? ex.color : LINE,
+                            borderRadius: 4,
                           }}
                         />
                       </div>
@@ -229,7 +206,7 @@ export function NextTokenScene({ locale = 'zh' }: SceneProps) {
                   fontSize: 14,
                   lineHeight: 1.5,
                   color: WARM,
-                  opacity: loopIn,
+                  opacity:  0.28 + 0.72 * loopIn,
                 }}
               >
                 {ex.note}

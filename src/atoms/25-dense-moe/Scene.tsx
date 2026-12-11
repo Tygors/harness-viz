@@ -40,7 +40,19 @@ const GATES = [0.98, 0.91, 0.86, 0.79, 0.72, 0.66, 0.58, 0.51];
 
 function Label({ children, color }: { children: ReactNode; color?: string }) {
   return (
-    <span style={{ fontFamily: mono, fontSize: 9, color: color ?? MUTED, whiteSpace: 'nowrap' }}>
+    <span
+      style={{
+        display: 'inline-block',
+        maxWidth: '100%',
+        fontFamily: mono,
+        fontSize: 11,
+        color: color ?? MUTED,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
+        textOverflow: 'ellipsis',
+        verticalAlign: 'bottom',
+      }}
+    >
       {children}
     </span>
   );
@@ -51,7 +63,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
     <span
       style={{
         fontFamily: mono,
-        fontSize: 8,
+        fontSize: 11,
         letterSpacing: 0.6,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -116,7 +128,7 @@ function FlowNode({
         flex: 'none',
         border: `1px solid ${color}66`,
         background: `${color}12`,
-        borderRadius: 5,
+        borderRadius: 3,
         padding: '3px 8px',
         display: 'flex',
         flexDirection: 'column',
@@ -124,8 +136,8 @@ function FlowNode({
       }}
     >
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 6 }}>
-        <span style={{ fontFamily: mono, fontSize: 10, color, whiteSpace: 'nowrap' }}>{title}</span>
-        {sub && <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>}
+        <span style={{ fontFamily: mono, fontSize: 11, color, whiteSpace: 'nowrap' }}>{title}</span>
+        {sub && <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>}
       </div>
       {children}
     </div>
@@ -136,7 +148,7 @@ function Arrow({ label }: { label?: string }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 5, height: 13 }}>
       <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1 }}>↓</span>
-      {label && <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED }}>{label}</span>}
+      {label && <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>{label}</span>}
     </div>
   );
 }
@@ -144,11 +156,11 @@ function Arrow({ label }: { label?: string }) {
 function Header({ title, big, unit, sub }: { title: string; big: string; unit: string; sub: string }) {
   return (
     <div style={{ width: 168, flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
-      <span style={{ fontFamily: mono, fontSize: 9.5, letterSpacing: 0.8, color: ACCENT }}>{title}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.8, color: ACCENT }}>{title}</span>
       <div style={{ fontFamily: mono, fontSize: 24, color: INK, lineHeight: 1.05 }}>
         {big} <span style={{ fontSize: 11, color: MUTED }}>{unit}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>{sub}</span>
     </div>
   );
 }
@@ -158,8 +170,8 @@ function DensePanel({ active, p, locale }: { active: boolean; p: number; locale:
     <Panel active={active} accent={WARM}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
         <Chip text="DENSE" color={WARM} filled />
-        <span style={{ fontFamily: mono, fontSize: 10.5, color: INK }}>Qwen3.5-9B</span>
-        <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>Qwen3.5-9B</span>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
           {tr(locale, '一个 FFN / 层', 'one FFN / layer')}
         </span>
       </div>
@@ -170,21 +182,21 @@ function DensePanel({ active, p, locale }: { active: boolean; p: number; locale:
         <FlowNode title={tr(locale, 'Attention · dense', 'Attention · dense')} sub={`${B(D.attention)}`} color={TEAL} w={220} />
         <Arrow />
         <FlowNode title={tr(locale, 'FFN', 'FFN')} sub={`${B(D.dense_mlp)}`} color={WARM} w={220}>
-          <div style={{ height: 7, borderRadius: 3, background: '#1A2330', overflow: 'hidden' }}>
+          <div style={{ height: 7, borderRadius: 3, background: PANEL, overflow: 'hidden' }}>
             <div style={{ width: `${100 * p}%`, height: '100%', background: WARM }} />
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-            <span style={{ fontFamily: mono, fontSize: 7.5, color: WARM }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: WARM }}>
               {tr(locale, '每个 token 全跑', 'all active / token')}
             </span>
-            <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED }}>100%</span>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>100%</span>
           </div>
         </FlowNode>
         <Arrow />
         <FlowNode title="y" sub={tr(locale, 'next token', 'next token')} color={MUTED} w={220} />
       </div>
 
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
         {tr(
           locale,
           `text 参数 ${B(D.active)} 全部激活：存多少，算什么`,
@@ -201,8 +213,8 @@ function MoePanel({ active, p, locale }: { active: boolean; p: number; locale: '
     <Panel active={active} accent={ACCENT}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
         <Chip text="MoE" color={ACCENT} filled />
-        <span style={{ fontFamily: mono, fontSize: 10.5, color: INK }}>Qwen3.5-35B-A3B</span>
-        <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>Qwen3.5-35B-A3B</span>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, marginLeft: 'auto', whiteSpace: 'nowrap' }}>
           top-{C.k} / {C.E} {tr(locale, '专家', 'experts')}
         </span>
       </div>
@@ -227,11 +239,11 @@ function MoePanel({ active, p, locale }: { active: boolean; p: number; locale: '
                     width: 6,
                     height: 2 + 18 * g * p,
                     borderRadius: 1,
-                    background: i < litCount ? VIOLET : '#26313F',
+                    background: i < litCount ? VIOLET : LINE,
                   }}
                 />
               ))}
-              <span style={{ fontFamily: mono, fontSize: 7, color: MUTED, marginLeft: 4, alignSelf: 'center' }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, marginLeft: 4, alignSelf: 'center' }}>
                 top-{C.k}
               </span>
             </div>
@@ -244,16 +256,14 @@ function MoePanel({ active, p, locale }: { active: boolean; p: number; locale: '
             w={196}
           >
             <div style={{ display: 'flex', gap: 6, marginTop: 1 }}>
-              <span style={{ fontFamily: mono, fontSize: 7.5, color: ACCENT }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: ACCENT }}>
                 {C.k}/{C.E} = {PCT(C.k / C.E)}
               </span>
-              <span style={{ fontFamily: mono, fontSize: 7.5, color: TEAL }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: TEAL }}>
                 + shared {B(M.shared_expert)}
               </span>
             </div>
           </FlowNode>
-          <Arrow />
-          <FlowNode title="y" sub={tr(locale, 'weighted sum', 'weighted sum')} color={MUTED} w={196} />
         </div>
 
         <div style={{ width: 150, flex: 'none', display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'center' }}>
@@ -273,7 +283,7 @@ function MoePanel({ active, p, locale }: { active: boolean; p: number; locale: '
                   key={i}
                   style={{
                     borderRadius: 1,
-                    background: on ? ACCENT : '#1A2330',
+                    background: on ? ACCENT : PANEL,
                     boxShadow: on ? `0 0 4px ${ACCENT}` : 'none',
                   }}
                 />
@@ -282,8 +292,8 @@ function MoePanel({ active, p, locale }: { active: boolean; p: number; locale: '
           </div>
           <div style={{ display: 'flex', gap: 5 }}>
             <span style={{ width: 6, height: 6, borderRadius: 1, background: ACCENT }} />
-            <span style={{ width: 6, height: 6, borderRadius: 1, background: '#1A2330' }} />
-            <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED }}>
+            <span style={{ width: 6, height: 6, borderRadius: 1, background: PANEL }} />
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '选中 / 闲置', 'picked / idle')}
             </span>
           </div>
@@ -300,14 +310,14 @@ function MoePanel({ active, p, locale }: { active: boolean; p: number; locale: '
             }}
           >
             <span style={{ width: 6, height: 6, borderRadius: 1, background: TEAL, flex: 'none' }} />
-            <span style={{ fontFamily: mono, fontSize: 7.5, color: TEAL, whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: TEAL, whiteSpace: 'nowrap' }}>
               {tr(locale, 'shared expert 常在', 'shared expert always on')}
             </span>
           </div>
         </div>
       </div>
 
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
         {tr(
           locale,
           `专家存 ${B(M.experts_stored)}，每 token 只算 ${B(M.experts_active)}`,
@@ -333,11 +343,11 @@ function BarRow({
 }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
-      <span style={{ fontFamily: mono, fontSize: 8.5, color: MUTED, width: 46, flex: 'none' }}>{label}</span>
-      <div style={{ flex: 1, height: 11, background: '#1A2330', borderRadius: 3, overflow: 'hidden' }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, width: 46, flex: 'none' }}>{label}</span>
+      <div style={{ flex: 1, height: 11, background: PANEL, borderRadius: 3, overflow: 'hidden' }}>
         <div style={{ width: `${ratio * p * 100}%`, minWidth: 2, height: '100%', background: color }} />
       </div>
-      <span style={{ fontFamily: mono, fontSize: 9, color: INK, width: 50, textAlign: 'right', flex: 'none' }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: INK, width: 50, textAlign: 'right', flex: 'none' }}>
         {value}
       </span>
     </div>
@@ -358,8 +368,8 @@ function ModelBars({
   return (
     <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-        <span style={{ fontFamily: mono, fontSize: 9.5, color, whiteSpace: 'nowrap' }}>{model.id}</span>
-        <span style={{ fontFamily: mono, fontSize: 7.5, color: MUTED, whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: mono, fontSize: 11, color, whiteSpace: 'nowrap' }}>{model.id}</span>
+        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
           {model.kind === 'dense' ? tr(locale, '全激活', 'all active') : `top-${C.k}`}
         </span>
         <span style={{ fontFamily: mono, fontSize: 13, color, marginLeft: 'auto' }}>{PCT(model.active_ratio)}</span>
@@ -380,7 +390,7 @@ function Ladder({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
           gridTemplateColumns: cols,
           gap: 8,
           fontFamily: mono,
-          fontSize: 7.5,
+          fontSize: 11,
           color: MUTED,
           padding: '0 2px',
         }}
@@ -405,7 +415,7 @@ function Ladder({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
               gap: 8,
               alignItems: 'center',
               fontFamily: mono,
-              fontSize: 9,
+              fontSize: 11,
               padding: '1px 2px',
               borderTop: `1px solid ${LINE}`,
               opacity: i === 0 ? 1 : 0.55 + 0.45 * rp,
@@ -418,7 +428,7 @@ function Ladder({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
             <span style={{ color: MUTED, textAlign: 'right' }}>{B(m.total)}</span>
             <span style={{ color, textAlign: 'right' }}>{B(m.active)}</span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
-              <span style={{ flex: 1, height: 7, background: '#1A2330', borderRadius: 2, overflow: 'hidden' }}>
+              <span style={{ flex: 1, height: 7, background: PANEL, borderRadius: 2, overflow: 'hidden' }}>
                 <span
                   style={{
                     display: 'block',
@@ -487,19 +497,9 @@ export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flex: 'none' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>3.8</span>
-          <span style={{ fontSize: 19, fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-            {tr(locale, 'dense vs MoE · 存储 ≠ 每 token 计算', 'dense vs MoE · storage ≠ per-token compute')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
-          Qwen3.5 · dense 9B ↔ MoE 35B-A3B
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '14px 0' }} />
+      
 
       <div
         style={{
@@ -508,10 +508,9 @@ export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 12,
         }}
       >
@@ -529,7 +528,7 @@ export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
             gap: 14,
             background: PANEL,
             border: `1px solid ${stage === 3 ? ACCENT : LINE}`,
-            borderRadius: 10,
+            borderRadius: 4,
             padding: '9px 14px',
             opacity: stage === 3 ? 1 : 0.7,
           }}
@@ -550,14 +549,14 @@ export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
               { k: tr(locale, '训练 / token', 'train / token'), a: `${(D.train_flops_per_token / 1e9).toFixed(1)} G`, b: `${(M.train_flops_per_token / 1e9).toFixed(1)} G` },
               { k: 'AdamW', a: `${D.train_adamw_gb.toFixed(0)} GB`, b: `${M.train_adamw_gb.toFixed(0)} GB` },
             ].map((r) => (
-              <div key={r.k} style={{ display: 'flex', alignItems: 'baseline', gap: 6, fontFamily: mono, fontSize: 9 }}>
+              <div key={r.k} style={{ display: 'flex', alignItems: 'baseline', gap: 6, fontFamily: mono, fontSize: 11 }}>
                 <span style={{ color: MUTED, width: 88, flex: 'none', whiteSpace: 'nowrap' }}>{r.k}</span>
                 <span style={{ color: WARM }}>{r.a}</span>
                 <span style={{ color: MUTED, marginLeft: 'auto' }}>→</span>
                 <span style={{ color: ACCENT, width: 52, textAlign: 'right' }}>{r.b}</span>
               </div>
             ))}
-            <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, lineHeight: 1.35 }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, lineHeight: 1.35 }}>
               {(M.total / D.active).toFixed(1)}× capacity ·{' '}
               {(D.train_flops_per_token / M.train_flops_per_token).toFixed(1)}× less compute ·{' '}
               {(M.mem_bf16_gb / D.mem_bf16_gb).toFixed(1)}× memory
@@ -574,7 +573,7 @@ export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
             gap: 14,
             background: PANEL,
             border: `1px solid ${stage === 4 ? ACCENT : LINE}`,
-            borderRadius: 10,
+            borderRadius: 4,
             padding: '9px 14px',
             opacity: stage === 4 ? 1 : 0.7,
           }}
@@ -587,7 +586,7 @@ export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
           />
           <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4 }}>
             <Ladder p={p4} locale={locale} />
-            <span style={{ fontFamily: mono, fontSize: 8, color: MUTED, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {tr(
                 locale,
                 'MoE 不省显存：额外账是 all-to-all 通信、专家并行与负载均衡（aux 0.001）。',
@@ -616,10 +615,10 @@ export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
               flex: 'none',
             }}
           />
-          <span style={{ fontSize: 12, lineHeight: 1.4, color: '#C9D2E0', minWidth: 0 }}>{caption}</span>
+          <span style={{ fontSize: 12, lineHeight: 1.4, color: INK, minWidth: 0 }}>{caption}</span>
         </div>
 
-        <div style={{ flex: 'none', fontFamily: mono, fontSize: 8, color: MUTED, opacity: 0.85 }}>
+        <div style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED, opacity: 0.85 }}>
           {tr(
             locale,
             'code: config.json + safetensors headers · 真实 Qwen3.5 家族 · active 已扣除 vision / MTP',

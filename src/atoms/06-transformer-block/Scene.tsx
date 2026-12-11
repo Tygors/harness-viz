@@ -40,7 +40,7 @@ function DimChip({
         alignItems: 'baseline',
         gap: 8,
         padding: '6px 10px',
-        borderRadius: 8,
+        borderRadius: 4,
         background: PANEL,
         border: `1px solid ${LINE}`,
       }}
@@ -69,9 +69,9 @@ function Node({
         transform: `translateY(${(1 - opacity) * 6}px)`,
         minWidth: 285,
         padding: '10px 18px',
-        borderRadius: 10,
-        background: amber ? 'rgba(242,184,75,0.08)' : 'rgba(76,125,255,0.07)',
-        border: `1px solid ${amber ? 'rgba(242,184,75,0.5)' : 'rgba(76,125,255,0.45)'}`,
+        borderRadius: 4,
+        background: amber ? 'rgba(220,220,170,0.08)' : 'rgba(0,122,204,0.07)',
+        border: `1px solid ${amber ? 'rgba(220,220,170,0.5)' : 'rgba(0,122,204,0.45)'}`,
         display: 'flex',
         alignItems: 'center',
         gap: 10,
@@ -120,8 +120,8 @@ function Head({ index, opacity }: { index: number; opacity: number }) {
           gridTemplateColumns: 'repeat(4, 9px)',
           gap: 2,
           padding: 6,
-          borderRadius: 7,
-          background: '#0C1119',
+          borderRadius: 4,
+          background: PANEL,
           border: `1px solid ${LINE}`,
         }}
       >
@@ -136,14 +136,14 @@ function Head({ index, opacity }: { index: number; opacity: number }) {
                 width: 9,
                 height: 6,
                 borderRadius: 2,
-                background: on ? ACCENT : '#1A2330',
+                background: on ? ACCENT : PANEL,
                 opacity: on ? 0.35 + 0.6 * opacity : 0.5,
               }}
             />
           );
         })}
       </div>
-      <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>h{index + 1}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>h{index + 1}</span>
     </div>
   );
 }
@@ -201,28 +201,15 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 54,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>
-            2.2
-          </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>
-            {tr(locale, '结构块', 'Transformer block')}
-          </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>Transformer Block</span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
-          LN → MHA → ⊕ → LN → FFN → ⊕
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '22px 0 26px' }} />
+      
 
       <div
         style={{
@@ -230,10 +217,9 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
           minHeight: 0,
           display: 'flex',
           gap: 20,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 20,
         }}
       >
@@ -291,7 +277,7 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
 
             <Conn opacity={mhaIn} />
 
-            <div style={{ opacity: mhaIn, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ opacity:  0.28 + 0.72 * mhaIn, display: 'flex', flexDirection: 'column', gap: 8 }}>
               <div style={{ fontSize: 13, color: MUTED, letterSpacing: 0.6, textAlign: 'center' }}>
                 {tr(
                   locale,
@@ -307,7 +293,7 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
                 </div>
                 <div
                   style={{
-                    opacity: concatIn,
+                    opacity:  0.28 + 0.72 * concatIn,
                     display: 'flex',
                     alignItems: 'center',
                     gap: 8,
@@ -341,14 +327,14 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
 
             <div
               style={{
-                opacity: ffnIn,
+                opacity:  0.28 + 0.72 * ffnIn,
                 display: 'flex',
                 alignItems: 'center',
                 gap: 10,
                 padding: '8px 16px',
-                borderRadius: 10,
-                background: 'rgba(76,125,255,0.07)',
-                border: `1px solid rgba(76,125,255,0.45)`,
+                borderRadius: 4,
+                background: 'rgba(0,122,204,0.07)',
+                border: `1px solid rgba(0,122,204,0.45)`,
               }}
             >
               <span style={{ fontSize: 18, fontWeight: 600 }}>FFN</span>
@@ -370,8 +356,8 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
                     width: 54,
                     height: 26,
                     border: `1px solid ${LINE}`,
-                    borderRadius: 5,
-                    background: '#0C1119',
+                    borderRadius: 3,
+                    background: PANEL,
                   }}
                 >
                   d
@@ -385,8 +371,8 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
                     width: 54,
                     height: 52,
                     border: `1px solid ${ACCENT}`,
-                    borderRadius: 5,
-                    background: 'rgba(76,125,255,0.16)',
+                    borderRadius: 3,
+                    background: 'rgba(0,122,204,0.16)',
                     color: ACCENT,
                   }}
                 >
@@ -401,8 +387,8 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
                     width: 54,
                     height: 26,
                     border: `1px solid ${LINE}`,
-                    borderRadius: 5,
-                    background: '#0C1119',
+                    borderRadius: 3,
+                    background: PANEL,
                   }}
                 >
                   d
@@ -429,7 +415,7 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
                   inset: 0,
                   transform: 'translate(10px, 10px)',
                   border: `1px solid ${LINE}`,
-                  borderRadius: 10,
+                  borderRadius: 4,
                   opacity: stackIn * 0.45,
                 }}
               />
@@ -439,7 +425,7 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
                   inset: 0,
                   transform: 'translate(5px, 5px)',
                   border: `1px solid ${LINE}`,
-                  borderRadius: 10,
+                  borderRadius: 4,
                   opacity: stackIn * 0.7,
                 }}
               />
@@ -454,7 +440,7 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
                     fontFamily: mono,
                     fontSize: 12,
                     color: ACCENT,
-                    opacity: stackIn,
+                    opacity:  0.28 + 0.72 * stackIn,
                     border: `1px solid ${ACCENT}`,
                     borderRadius: 999,
                     padding: '2px 8px',
@@ -475,7 +461,7 @@ export function TransformerBlockScene({ locale = 'zh' }: SceneProps) {
               alignItems: 'center',
               gap: 10,
               fontSize: 15,
-              color: '#C9D2E0',
+              color: INK,
             }}
           >
             <span

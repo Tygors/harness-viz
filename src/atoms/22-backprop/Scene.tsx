@@ -102,7 +102,7 @@ function GradTable({ compact }: { compact: boolean }) {
           gridTemplateColumns: compact ? '24px 118px 150px' : '32px 156px 196px',
           columnGap: 10,
           rowGap: 2,
-          fontSize: compact ? 9 : 10,
+          fontSize: compact ? 11 : 11,
         }}
       >
         <span style={{ color: MUTED }}>leaf</span>
@@ -112,7 +112,7 @@ function GradTable({ compact }: { compact: boolean }) {
           <div key={k} style={{ display: 'contents' }}>
             <span style={{ color: INK }}>{k}</span>
             <span style={{ color: TEAL }}>{fmt(GRAD[k])}</span>
-            <span style={{ color: '#C9D2E0' }}>{fmt(DIFF[k])}</span>
+            <span style={{ color: INK }}>{fmt(DIFF[k])}</span>
           </div>
         ))}
       </div>
@@ -163,38 +163,9 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 12,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>3.3</span>
-          <span
-            style={{
-              fontSize: 19,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, '反向传播 · 链式法则', 'Backpropagation · chain rule')}
-          </span>
-        </div>
-        <span
-          style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}
-        >
-          micrograd @ {micrograd.commit.slice(0, 7)}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '14px 0' }} />
+      
 
       <div
         style={{
@@ -203,10 +174,9 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 12,
         }}
       >
@@ -245,7 +215,7 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
                       y={lp.y}
                       textAnchor={lp.anchor}
                       fontFamily={mono}
-                      fontSize={10}
+                      fontSize={11}
                       fill={WARM}
                       stroke={CARD}
                       strokeWidth={3}
@@ -261,7 +231,7 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
                       y={lp.y}
                       textAnchor={lp.anchor}
                       fontFamily={mono}
-                      fontSize={10}
+                      fontSize={11}
                       fill={TEAL}
                       stroke={CARD}
                       strokeWidth={3}
@@ -288,7 +258,7 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
                     width={92}
                     height={58}
                     rx={9}
-                    fill={isL ? 'rgba(95,208,168,0.10)' : PANEL}
+                    fill={isL ? 'rgba(78,201,176,0.10)' : PANEL}
                     stroke={stage >= 3 && grad !== null ? TEAL : isL ? TEAL : LINE}
                     strokeWidth={isL || (stage >= 3 && grad !== null) ? 1.4 : 1}
                   />
@@ -297,7 +267,7 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
                     y={n.y - 12}
                     textAnchor="middle"
                     fontFamily={mono}
-                    fontSize={10}
+                    fontSize={11}
                     fill={MUTED}
                   >
                     {n.label}
@@ -318,7 +288,7 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
                       y={n.y + 24}
                       textAnchor="middle"
                       fontFamily={mono}
-                      fontSize={10}
+                      fontSize={11}
                       fill={TEAL}
                     >
                       grad {fmt(grad)}
@@ -370,7 +340,7 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ color: MUTED }}> · </span>
                 <span style={{ color: WARM }}>∂L/∂f = d = 4</span>
               </div>
-              <div style={{ fontSize: 10, color: MUTED }}>
+              <div style={{ fontSize: 11, color: MUTED }}>
                 {tr(
                   locale,
                   '乘法改一边的梯度要×另一边；加法把梯度原样分给两个输入',
@@ -389,7 +359,7 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
                 a.grad = {fmt(GRAD.a)} · b.grad = {fmt(GRAD.b)} · c.grad = {fmt(GRAD.c)} · f.grad ={' '}
                 {fmt(GRAD.f)}
               </div>
-              <div style={{ fontSize: 10, color: MUTED }}>
+              <div style={{ fontSize: 11, color: MUTED }}>
                 {tr(
                   locale,
                   '每个节点的 grad 是「∂L/∂该节点」；叶子拿到梯度，中间节点只负责转发',
@@ -401,7 +371,7 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
           {stage >= 4 && (
             <>
               <GradTable compact={false} />
-              <div style={{ fontSize: 10, color: '#C9D2E0' }}>
+              <div style={{ fontSize: 11, color: INK }}>
                 SGD: a ← 2.0 − 0.1×6.0 = {fmt(EX.sgd.a_after)} · L: {fmtInt(EX.sgd.L_before)} →{' '}
                 {fmt(EX.sgd.L_after)}
               </div>
@@ -428,12 +398,12 @@ export function BackpropScene({ locale = 'zh' }: SceneProps) {
               flex: 'none',
             }}
           />
-          <span style={{ fontSize: 12, lineHeight: 1.4, color: '#C9D2E0', minWidth: 0 }}>
+          <span style={{ fontSize: 12, lineHeight: 1.4, color: INK, minWidth: 0 }}>
             {caption}
           </span>
         </div>
 
-        <div style={{ flex: 'none', fontFamily: mono, fontSize: 8, color: MUTED, opacity: 0.85 }}>
+        <div style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED, opacity: 0.85 }}>
           {tr(
             locale,
             'code: micrograd engine.py · 真跑梯度与中心差分校验',

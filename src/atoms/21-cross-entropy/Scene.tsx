@@ -44,7 +44,7 @@ const EXAMPLES: Record<'en' | 'zh', Example> = {
     label: 'EN',
     sub: 'nanoGPT · char-level',
     color: ACCENT,
-    tint: 'rgba(76,125,255,0.16)',
+    tint: 'rgba(0,122,204,0.16)',
     prompt: enData.nextToken.prompt,
     candidates: enData.nextToken.candidates,
     vocab: enData.config.vocabSize,
@@ -55,7 +55,7 @@ const EXAMPLES: Record<'en' | 'zh', Example> = {
     label: '中文',
     sub: 'MiniMind 768 · word/subword',
     color: WARM,
-    tint: 'rgba(242,184,75,0.16)',
+    tint: 'rgba(220,220,170,0.16)',
     prompt: zhData.nextToken.prompt,
     candidates: zhData.nextToken.candidates,
     vocab: zhData.config.vocabSize,
@@ -70,11 +70,11 @@ function Badge({ color, children }: { color: string; children: string }) {
     <span
       style={{
         fontFamily: mono,
-        fontSize: 9,
+        fontSize: 11,
         color,
         border: `1px solid ${color}33`,
         background: PANEL,
-        borderRadius: 6,
+        borderRadius: 4,
         padding: '2px 6px',
         whiteSpace: 'nowrap',
       }}
@@ -129,18 +129,18 @@ function Column({
         gap: compact ? 5 : 7,
         background: PANEL,
         border: `1px solid ${LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: compact ? 9 : 12,
       }}
     >
       <div style={{ flex: 'none', display: 'flex', alignItems: 'baseline', gap: 6 }}>
-        <span style={{ fontFamily: mono, fontSize: 10, letterSpacing: 1, color: ex.color }}>
+        <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 1, color: ex.color }}>
           {ex.label}
         </span>
         <span
           style={{
             fontFamily: mono,
-            fontSize: 9,
+            fontSize: 11,
             color: MUTED,
             whiteSpace: 'nowrap',
             overflow: 'hidden',
@@ -159,14 +159,14 @@ function Column({
           alignItems: 'center',
           gap: 5,
           fontFamily: mono,
-          fontSize: compact ? 10 : 12,
+          fontSize: compact ? 11 : 12,
           minWidth: 0,
         }}
       >
         <span style={{ color: MUTED, flex: 'none' }}>x</span>
         <span
           style={{
-            color: '#C9D2E0',
+            color: INK,
             whiteSpace: 'nowrap',
             overflow: 'hidden',
             textOverflow: 'ellipsis',
@@ -179,7 +179,7 @@ function Column({
           style={{
             flex: 'none',
             padding: '2px 6px',
-            borderRadius: 5,
+            borderRadius: 3,
             border: `1px solid ${stage >= 2 ? TEAL : ex.color}`,
             background: stage >= 2 ? `${TEAL}1c` : 'transparent',
             color: stage >= 2 ? TEAL : MUTED,
@@ -203,7 +203,7 @@ function Column({
                   flex: 'none',
                   width: compact ? 46 : 56,
                   fontFamily: mono,
-                  fontSize: compact ? 9 : 10,
+                  fontSize: compact ? 11 : 11,
                   color: isTarget && stage >= 2 ? TEAL : INK,
                   whiteSpace: 'nowrap',
                   overflow: 'hidden',
@@ -237,7 +237,7 @@ function Column({
                   width: compact ? 48 : 54,
                   textAlign: 'right',
                   fontFamily: mono,
-                  fontSize: compact ? 9 : 10,
+                  fontSize: compact ? 11 : 11,
                   color: isTarget && stage >= 2 ? TEAL : MUTED,
                 }}
               >
@@ -253,7 +253,7 @@ function Column({
         style={{
           flex: 'none',
           fontFamily: mono,
-          fontSize: compact ? 10 : 12,
+          fontSize: compact ? 11 : 12,
           lineHeight: 1.55,
           minHeight: compact ? 34 : 40,
         }}
@@ -265,7 +265,7 @@ function Column({
           </>
         ) : (
           <>
-            <div style={{ color: '#C9D2E0' }}>
+            <div style={{ color: INK }}>
               y = {target.display} · p(y) = {target.prob.toFixed(4)}
             </div>
             <div style={{ color: MUTED }}>
@@ -286,7 +286,7 @@ function Column({
         }}
       >
         {stage <= 2 && (
-          <div style={{ fontSize: 10, lineHeight: 1.4, color: MUTED }}>
+          <div style={{ fontSize: 11, lineHeight: 1.4, color: MUTED }}>
             {tr(
               ex.key,
               'one-hot 标签让其它 token 的项全为 0——loss 只看正确那一格。',
@@ -296,12 +296,12 @@ function Column({
         )}
 
         {stage === 3 && (
-          <div style={{ width: '100%', opacity: gaugeIn, fontFamily: mono }}>
+          <div style={{ width: '100%', opacity:  0.28 + 0.72 * gaugeIn, fontFamily: mono }}>
             <div
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                fontSize: 8,
+                fontSize: 11,
                 color: MUTED,
                 marginBottom: 3,
               }}
@@ -313,7 +313,7 @@ function Column({
               style={{
                 position: 'relative',
                 height: 12,
-                background: '#1A2330',
+                background: PANEL,
                 border: `1px solid ${LINE}`,
                 borderRadius: 3,
                 overflow: 'hidden',
@@ -348,20 +348,20 @@ function Column({
                 marginTop: 5,
               }}
             >
-              <span style={{ fontSize: 9, color: TEAL }}>CE {ce.toFixed(4)}</span>
+              <span style={{ fontSize: 11, color: TEAL }}>CE {ce.toFixed(4)}</span>
               <Badge color={TEAL}>{`ppl = e^CE = ${ppl.toFixed(2)}`}</Badge>
             </div>
           </div>
         )}
 
         {stage >= 4 && (
-          <div style={{ width: '100%', opacity: chartIn, fontFamily: mono }}>
+          <div style={{ width: '100%', opacity:  0.28 + 0.72 * chartIn, fontFamily: mono }}>
             <div
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'baseline',
-                fontSize: 8,
+                fontSize: 11,
                 color: MUTED,
                 marginBottom: 2,
               }}
@@ -384,7 +384,7 @@ function Column({
               })}
               <polyline points={pts} fill="none" stroke={TEAL} strokeWidth="1.4" />
             </svg>
-            <div style={{ fontSize: 8, color: MUTED, marginTop: 1 }}>
+            <div style={{ fontSize: 11, color: MUTED, marginTop: 1 }}>
               loss = mean CE over B×T positions
             </div>
           </div>
@@ -439,38 +439,9 @@ export function CrossEntropyScene({ focus = 'all', locale = 'zh' }: SceneProps) 
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 12,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 18, color: ACCENT, letterSpacing: 2 }}>3.2</span>
-          <span
-            style={{
-              fontSize: 19,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, '交叉熵损失 · CE = −ln p(y)', 'Cross-entropy · CE = −ln p(y)')}
-          </span>
-        </div>
-        <span
-          style={{ fontFamily: mono, fontSize: 9, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}
-        >
-          loss = mean over B×T positions
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '14px 0' }} />
+      
 
       <div
         style={{
@@ -479,10 +450,9 @@ export function CrossEntropyScene({ focus = 'all', locale = 'zh' }: SceneProps) 
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 12,
         }}
       >
@@ -511,12 +481,12 @@ export function CrossEntropyScene({ focus = 'all', locale = 'zh' }: SceneProps) 
               flex: 'none',
             }}
           />
-          <span style={{ fontSize: 12, lineHeight: 1.4, color: '#C9D2E0', minWidth: 0 }}>
+          <span style={{ fontSize: 12, lineHeight: 1.4, color: INK, minWidth: 0 }}>
             {caption}
           </span>
         </div>
 
-        <div style={{ flex: 'none', fontFamily: mono, fontSize: 8, color: MUTED, opacity: 0.85 }}>
+        <div style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED, opacity: 0.85 }}>
           {tr(
             locale,
             'code: F.cross_entropy · 真值 EN nanoGPT 字符级 / 中文 MiniMind 768',

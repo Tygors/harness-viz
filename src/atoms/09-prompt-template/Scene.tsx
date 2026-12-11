@@ -55,7 +55,7 @@ function RoleCard({
         opacity,
         transform: `translateY(${(1 - opacity) * 8}px)`,
         padding: '12px 14px',
-        borderRadius: 10,
+        borderRadius: 4,
         background: PANEL,
         border: `1px ${dashed ? 'dashed' : 'solid'} ${color}`,
       }}
@@ -127,28 +127,15 @@ export function PromptTemplateScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 50,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>
-            4.3
-          </span>
-          <span style={{ fontSize: 26, fontWeight: 600 }}>
-            {tr(locale, '提示词与对话模板', 'Prompts & chat templates')}
-          </span>
-          <span style={{ fontSize: 22, color: MUTED, letterSpacing: 1 }}>Chat template</span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 15, color: MUTED }}>
-          messages → template → ids
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '20px 0 22px' }} />
+      
 
       <div
         style={{
@@ -157,10 +144,9 @@ export function PromptTemplateScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 14,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 20,
         }}
       >
@@ -186,7 +172,7 @@ export function PromptTemplateScene({ locale = 'zh' }: SceneProps) {
             opacity={rolesIn}
           />
         </div>
-        <div style={{ fontSize: 11, color: MUTED, lineHeight: 1.5, opacity: rolesIn }}>
+        <div style={{ fontSize: 11, color: MUTED, lineHeight: 1.5, opacity:  0.28 + 0.72 * rolesIn }}>
           {tr(
             locale,
             '本例只传了 user；加 system 会在最前面多一段 <|im_start|>system … <|im_end|>。',
@@ -194,7 +180,7 @@ export function PromptTemplateScene({ locale = 'zh' }: SceneProps) {
           )}
         </div>
 
-        <div style={{ opacity: fmtIn, transform: `translateY(${(1 - fmtIn) * 8}px)` }}>
+        <div style={{ opacity:  0.28 + 0.72 * fmtIn, transform: `translateY(${(1 - fmtIn) * 8}px)` }}>
           <div
             style={{
               display: 'flex',
@@ -217,7 +203,7 @@ export function PromptTemplateScene({ locale = 'zh' }: SceneProps) {
               lineHeight: 1.6,
               background: PANEL,
               border: `1px solid ${LINE}`,
-              borderRadius: 10,
+              borderRadius: 4,
               padding: '14px 16px',
               whiteSpace: 'pre-wrap',
               wordBreak: 'break-word',
@@ -245,7 +231,7 @@ export function PromptTemplateScene({ locale = 'zh' }: SceneProps) {
 
         <div
           style={{
-            opacity: idsIn,
+            opacity:  0.28 + 0.72 * idsIn,
             transform: `translateY(${(1 - idsIn) * 8}px)`,
             display: 'flex',
             alignItems: 'center',
@@ -263,7 +249,7 @@ export function PromptTemplateScene({ locale = 'zh' }: SceneProps) {
                 color: i < 5 ? ACCENT : INK,
                 background: PANEL,
                 border: `1px solid ${LINE}`,
-                borderRadius: 5,
+                borderRadius: 3,
                 padding: '3px 7px',
               }}
             >
@@ -277,7 +263,7 @@ export function PromptTemplateScene({ locale = 'zh' }: SceneProps) {
 
         <div
           style={{
-            opacity: nextIn,
+            opacity:  0.28 + 0.72 * nextIn,
             transform: `translateY(${(1 - nextIn) * 8}px)`,
             display: 'flex',
             alignItems: 'baseline',
@@ -312,7 +298,7 @@ export function PromptTemplateScene({ locale = 'zh' }: SceneProps) {
             alignItems: 'center',
             gap: 10,
             fontSize: 15,
-            color: '#C9D2E0',
+            color: INK,
           }}
         >
           <span

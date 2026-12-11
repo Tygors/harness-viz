@@ -50,7 +50,7 @@ function Pill({ children, color }: { children: ReactNode; color: string }) {
         minWidth: 0,
         border: `1px solid ${color}55`,
         background: `${color}14`,
-        borderRadius: 7,
+        borderRadius: 4,
         padding: '5px 9px',
         fontFamily: mono,
         fontSize: 11,
@@ -82,7 +82,7 @@ function Arr({ label, up = false, color = MUTED }: { label?: string; up?: boolea
       }}
     >
       {up ? '↑' : '↓'}
-      {label ? <span style={{ fontSize: 9, marginLeft: 4, color: MUTED }}>{label}</span> : null}
+      {label ? <span style={{ fontSize: 11, marginLeft: 4, color: MUTED }}>{label}</span> : null}
     </div>
   );
 }
@@ -113,7 +113,7 @@ function Card({
         gap: 8,
         background: PANEL,
         border: `1px solid ${active ? color : LINE}`,
-        borderRadius: 10,
+        borderRadius: 4,
         padding: 12,
         boxShadow: active ? `0 0 0 1px ${color}22, 0 12px 28px ${color}1c` : 'none',
         opacity: active ? 1 : 0.7,
@@ -133,7 +133,7 @@ function Card({
         </span>
         <span
           style={{
-            fontSize: 10,
+            fontSize: 11,
             color: MUTED,
             minWidth: 0,
             whiteSpace: 'nowrap',
@@ -148,7 +148,7 @@ function Card({
             marginLeft: 'auto',
             flex: 'none',
             fontFamily: mono,
-            fontSize: 9,
+            fontSize: 11,
             color: active ? color : MUTED,
             border: `1px solid ${active ? color : LINE}44`,
             borderRadius: 999,
@@ -207,51 +207,16 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
         isolation: 'isolate',
         color: INK,
         fontFamily: sans,
-        padding: 44,
+        padding: 24,
         display: 'flex',
         flexDirection: 'column',
       }}
     >
       <Backdrop />
 
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          justifyContent: 'space-between',
-          gap: 16,
-          flex: 'none',
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, minWidth: 0, flex: 1 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>5.2</span>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              minWidth: 0,
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {tr(locale, '工作流 vs Agent', 'Workflow vs agent')}
-          </span>
-        </div>
-        <span
-          style={{
-            fontFamily: mono,
-            fontSize: 11,
-            color: MUTED,
-            flex: 'none',
-            whiteSpace: 'nowrap',
-          }}
-        >
-          {tr(locale, '谁掌握控制流 · code ↔ model', 'who owns the control flow · code ↔ model')}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE, margin: '18px 0' }} />
+      
 
       <div
         style={{
@@ -260,10 +225,9 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
           display: 'flex',
           flexDirection: 'column',
           gap: 12,
-          background: `linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0) 42%), ${CARD}`,
-          boxShadow: '0 22px 50px rgba(0,0,0,0.26), inset 0 1px 0 rgba(255,255,255,0.05)',
+          background: CARD,
           border: `1px solid ${LINE}`,
-          borderRadius: 12,
+          borderRadius: 4,
           padding: 16,
         }}
       >
@@ -284,7 +248,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
                 flexDirection: 'column',
                 justifyContent: 'center',
                 gap: 5,
-                opacity: workflowIn,
+                opacity:  0.28 + 0.72 * workflowIn,
                 transform: `translateY(${(1 - workflowIn) * 6}px)`,
               }}
             >
@@ -306,7 +270,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
               <Arr />
               <Pill color={TEAL}>output</Pill>
             </div>
-            <span style={{ flex: 'none', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '可测试 · 可缓存 · 可审计', 'testable · cacheable · auditable')}
             </span>
           </Card>
@@ -346,7 +310,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
                   flexDirection: 'column',
                   justifyContent: 'center',
                   gap: 5,
-                  opacity: agentIn,
+                  opacity:  0.28 + 0.72 * agentIn,
                   transform: `translateY(${(1 - agentIn) * 6}px)`,
                 }}
               >
@@ -357,7 +321,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
                     justifyContent: 'space-between',
                     gap: 8,
                     fontFamily: mono,
-                    fontSize: 9,
+                    fontSize: 11,
                     color: MUTED,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
@@ -372,7 +336,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
                   style={{
                     textAlign: 'center',
                     fontFamily: mono,
-                    fontSize: 10,
+                    fontSize: 11,
                     color: TEAL,
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
@@ -394,7 +358,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
                       key={tag}
                       style={{
                         fontFamily: mono,
-                        fontSize: 9,
+                        fontSize: 11,
                         color: MUTED,
                         border: `1px solid ${LINE}`,
                         borderRadius: 999,
@@ -410,7 +374,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
                 </div>
               </div>
             </div>
-            <span style={{ flex: 'none', fontFamily: mono, fontSize: 10, color: MUTED }}>
+            <span style={{ flex: 'none', fontFamily: mono, fontSize: 11, color: MUTED }}>
               {tr(locale, '需要 5.4 harness 兜底', 'needs the 5.4 harness')}
             </span>
           </Card>
@@ -430,7 +394,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
             style={{
               flex: 'none',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: pos < 50 ? ACCENT : MUTED,
               whiteSpace: 'nowrap',
             }}
@@ -468,7 +432,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
             style={{
               flex: 'none',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: pos > 50 ? WARM : MUTED,
               whiteSpace: 'nowrap',
             }}
@@ -485,7 +449,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
             gap: 10,
             fontSize: 13,
             lineHeight: 1.4,
-            color: '#C9D2E0',
+            color: INK,
           }}
         >
           <span
@@ -503,7 +467,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
               marginLeft: 'auto',
               flex: 'none',
               fontFamily: mono,
-              fontSize: 10,
+              fontSize: 11,
               color: stage === 4 ? TEAL : MUTED,
               opacity: stage === 4 ? 1 : 0.5,
               whiteSpace: 'nowrap',

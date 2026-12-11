@@ -2538,7 +2538,7 @@ a {
   .workbench .viz {
     flex: none;
     width: 100%;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 1 / 1;
   }
 
   .wb-editor {
@@ -2590,7 +2590,7 @@ a {
   .workbench .viz {
     flex: none;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1 / 2;
   }
 
   .wb-editor {

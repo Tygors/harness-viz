@@ -42,7 +42,7 @@ function Chip({ text, color, filled }: { text: string; color: string; filled?: b
       style={{
         flex: 'none',
         fontFamily: mono,
-        fontSize: 10,
+        fontSize: 11,
         letterSpacing: 0.2,
         color: filled ? BG : color,
         background: filled ? color : 'transparent',
@@ -81,7 +81,7 @@ function Matrix({ values, color, label }: { values: number[][]; color: string; l
           </span>
         ))}
       </div>
-      <span style={{ fontFamily: mono, fontSize: 10, color: MUTED }}>{label}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>{label}</span>
     </div>
   );
 }
@@ -108,7 +108,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
     display: 'flex',
     flexDirection: 'column' as const,
     gap: 8,
-    borderRadius: 12,
+    borderRadius: 4,
     border: `${active ? 2 : 1}px solid ${active ? color : LINE}`,
     background: active ? `${color}0E` : 'rgba(255,255,255,0.018)',
     padding: 12,
@@ -119,7 +119,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
   const head = (tag: string, sub: string, color: string, active: boolean) => (
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, minWidth: 0 }}>
       <span style={{ fontFamily: mono, fontSize: 14, letterSpacing: 0.8, color }}>{tag}</span>
-      <span style={{ fontFamily: mono, fontSize: 10.5, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>{sub}</span>
       {active ? (
         <span style={{ marginLeft: 'auto', display: 'flex', gap: 4 }}>
           <Chip text={tr(locale, '当前', 'active')} color={color} filled />
@@ -143,27 +143,9 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
     >
       <Backdrop />
 
-      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, minWidth: 0 }}>
-          <span style={{ fontFamily: mono, fontSize: 20, color: ACCENT, letterSpacing: 2 }}>1.4</span>
-          <span
-            style={{
-              fontSize: 22,
-              fontWeight: 600,
-              whiteSpace: 'nowrap',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-            }}
-          >
-            {tr(locale, '位置编码', 'Positional encoding')}
-          </span>
-        </div>
-        <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none' }}>
-          {tr(locale, '顺序 → 注意力', 'order → attention')}
-        </span>
-      </div>
+      
 
-      <div style={{ height: 1, background: LINE }} />
+      
 
       {/* 1 · order-blind */}
       <div style={{ ...card(step === 0, ACCENT), flex: 'none', opacity: ghost(p1) * (step === 0 ? 1 : 0.8) }}>
@@ -189,7 +171,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
                   fontFamily: mono,
                   fontSize: 15,
                   padding: '3px 9px',
-                  borderRadius: 6,
+                  borderRadius: 4,
                   border: `1px solid ${ACCENT}66`,
                   background: `${ACCENT}12`,
                 }}
@@ -205,7 +187,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
                   fontFamily: mono,
                   fontSize: 15,
                   padding: '3px 9px',
-                  borderRadius: 6,
+                  borderRadius: 4,
                   border: `1px solid ${WARM}66`,
                   background: `${WARM}12`,
                   color: WARM,
@@ -258,7 +240,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
           {head(tr(locale, '学习式 wpe', 'LEARNED wpe'), 'nanoGPT · absolute', TEAL, step === 1)}
           <div style={{ flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
             <div style={{ flex: 1.2, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
-              <div style={{ display: 'grid', gridTemplateColumns: `34px repeat(10, 1fr)`, gap: 2 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: `34px repeat(10, 1fr)`, gap: 1 }}>
                 {Array.from({ length: 8 }).flatMap((_, pos) => {
                   const hot = pos === 3;
                   return [
@@ -266,11 +248,11 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
                       key={`p${pos}`}
                       style={{
                         fontFamily: mono,
-                        fontSize: 9,
+                        fontSize: 11,
                         color: hot ? TEAL : MUTED,
                         display: 'grid',
                         placeItems: 'center',
-                        height: 16,
+                        height: 10,
                       }}
                     >
                       p{pos}
@@ -281,7 +263,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
                         <span
                           key={`c${pos}-${d}`}
                           style={{
-                            height: 16,
+                            height: 10,
                             borderRadius: 2,
                             background: TEAL,
                             opacity: (hot ? 0.32 : 0.08) + a * (hot ? 0.55 : 0.3),
@@ -292,7 +274,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
                   ];
                 })}
               </div>
-              <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 {tr(locale, 'wpe 48 × 128（示意 8 × 10；数值是学出来的，不是公式）', 'wpe 48 × 128 (8 × 10 shown; values are learned, not a formula)')}
               </span>
             </div>
@@ -331,7 +313,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
             step === 2,
           )}
           <div style={{ flex: 1, minHeight: 0, display: 'flex', gap: 12, alignItems: 'center', minWidth: 0 }}>
-            <svg width={150} height={150} viewBox="0 0 160 160" style={{ flex: 'none' }}>
+            <svg width={112} height={112} viewBox="0 0 160 160" style={{ flex: 'none' }}>
               <circle cx="80" cy="80" r="56" fill="none" stroke={LINE} />
               <line x1="24" y1="80" x2="136" y2="80" stroke={`${LINE}88`} />
               <line x1="80" y1="24" x2="80" y2="136" stroke={`${LINE}88`} />
@@ -339,11 +321,11 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
               <circle cx={fastX} cy={fastY} r="4" fill={ACCENT} />
               <line x1="80" y1="80" x2={slowX} y2={slowY} stroke={WARM} strokeWidth="2.5" />
               <circle cx={slowX} cy={slowY} r="4" fill={WARM} />
-              <text x="80" y="18" textAnchor="middle" fontFamily={mono} fontSize="10" fill={MUTED}>
+              <text x="80" y="18" textAnchor="middle" fontFamily={mono} fontSize="11" fill={MUTED}>
                 pos {pIndex}
               </text>
             </svg>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
               <span style={{ fontFamily: mono, fontSize: 12, color: VIOLET }}>
                 q_rot = R(p·ω) · q
               </span>
@@ -357,7 +339,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
                 <span style={{ width: '25%', background: VIOLET }} />
                 <span style={{ flex: 1, background: `${MUTED}44` }} />
               </div>
-              <span style={{ fontFamily: mono, fontSize: 9.5, color: MUTED }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: MUTED }}>
                 {tr(locale, '64 维旋转 · 192 维直通', '64 dims rotate · 192 pass through')}
               </span>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginTop: 2 }}>
@@ -382,7 +364,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
         )}
         <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontFamily: mono }}>
-            <div style={{ display: 'flex', gap: 8, fontSize: 9.5, color: MUTED, paddingBottom: 1 }}>
+            <div style={{ display: 'flex', gap: 8, fontSize: 11, color: MUTED, paddingBottom: 1 }}>
               <span style={{ width: 40 }}>pair</span>
               <span style={{ width: 76, textAlign: 'right' }}>inv_freq</span>
               <span style={{ width: 72, textAlign: 'right' }}>@1K</span>
@@ -392,7 +374,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
             {F.pairs.map((pair, i) => {
               const hot = pair === 0 || pair === 31;
               return (
-                <div key={pair} style={{ display: 'flex', gap: 8, fontSize: 10.5, color: hot ? INK : MUTED }}>
+                <div key={pair} style={{ display: 'flex', gap: 8, fontSize: 11, color: hot ? INK : MUTED }}>
                   <span style={{ width: 40, color: hot ? WARM : MUTED }}>i{pair}</span>
                   <span style={{ width: 76, textAlign: 'right' }}>{sci(F.inv_freq[i])}</span>
                   <span style={{ width: 72, textAlign: 'right' }}>{sci(F.angle_at_1024[i])}</span>
@@ -428,9 +410,9 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
               stroke={ACCENT}
               strokeWidth="2"
             />
-            <text x="26" y="92" fontFamily={mono} fontSize="9" fill={MUTED}>distance d →</text>
-            <text x="250" y="16" textAnchor="end" fontFamily={mono} fontSize="9" fill={WARM}>slow i31 ≈ 1</text>
-            <text x="250" y="30" textAnchor="end" fontFamily={mono} fontSize="9" fill={ACCENT}>fast i0</text>
+            <text x="26" y="92" fontFamily={mono} fontSize="11" fill={MUTED}>distance d →</text>
+            <text x="250" y="16" textAnchor="end" fontFamily={mono} fontSize="11" fill={WARM}>slow i31 ≈ 1</text>
+            <text x="250" y="30" textAnchor="end" fontFamily={mono} fontSize="11" fill={ACCENT}>fast i0</text>
           </svg>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 0, flex: 1 }}>
             <span style={{ fontSize: 12.5, color: INK, lineHeight: 1.4 }}>
