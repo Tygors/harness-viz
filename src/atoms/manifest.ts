@@ -41,6 +41,8 @@ import { def as diffusionDef } from './35-diffusion/meta';
 import { def as evalDef } from './36-eval/meta';
 import { def as mapDef } from './37-map/meta';
 import { def as deepseekDef } from './38-deepseek/meta';
+import { def as agiWorldDef } from './39-agi-world/meta';
+import { def as newTermsDef } from './40-new-terms/meta';
 import type { Atom, SceneProps } from './types';
 
 /** Load a scene only when its route/home preview actually mounts it. */
@@ -90,6 +92,8 @@ export const atoms: Atom[] = [
   { def: evalDef, Scene: scene(() => import('./36-eval/Scene'), (m) => m.EvalScene) },
   { def: mapDef, Scene: scene(() => import('./37-map/Scene'), (m) => m.MapScene) },
   { def: deepseekDef, Scene: scene(() => import('./38-deepseek/Scene'), (m) => m.DeepSeekScene) },
+  { def: agiWorldDef, Scene: scene(() => import('./39-agi-world/Scene'), (m) => m.AgiWorldScene) },
+  { def: newTermsDef, Scene: scene(() => import('./40-new-terms/Scene'), (m) => m.NewTermsScene) },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));

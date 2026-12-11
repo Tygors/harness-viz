@@ -66,6 +66,8 @@ const ALL_ATOMS = [
   'eval',
   'map',
   'deepseek',
+  'agi-world',
+  'new-terms',
 ];
 const ATOMS = process.env.AUDIT_ATOMS
   ? process.env.AUDIT_ATOMS.split(',').map((s) => s.trim()).filter(Boolean)

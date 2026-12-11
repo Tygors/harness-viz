@@ -411,7 +411,7 @@ export function MapScene({ locale = 'zh' }: SceneProps) {
         {
           num: '7.2–7.3',
           label: tr(locale, '延伸：AGI / 记新词', 'extras: AGI / new terms'),
-          stat: tr(locale, '延伸阅读', 'further reading'),
+          stat: tr(locale, 'AGI · 术语卡', 'AGI · term cards'),
         },
       ],
     },
