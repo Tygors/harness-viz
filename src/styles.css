@@ -533,6 +533,7 @@ a {
   color: inherit;
   font: inherit;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -1174,6 +1175,63 @@ a {
   border-right: none;
 }
 
+/* Figure poster mode: use the whole viewport and keep the step foot. */
+.stage.is-zoomed {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: auto;
+  border: 0;
+  border-radius: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'viz'
+    'foot';
+}
+
+.stage.is-zoomed::after {
+  display: none;
+}
+
+.stage.is-zoomed .viz {
+  border-right: none;
+}
+
+.stage.is-zoomed .rail,
+.stage.is-zoomed .code {
+  display: none;
+}
+
+.zoom-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--dline);
+  border-radius: 50%;
+  background: rgba(14, 17, 22, 0.82);
+  color: #eceae4;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.zoom-close:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-zoom {
+  font-size: 17px;
+}
+
 .viz {
   grid-area: viz;
   position: relative;
@@ -1811,5 +1869,25 @@ a {
   .code {
     height: 46vh;
     border-top: 1px solid var(--dline);
+  }
+}
+
+@media (max-width: 880px) {
+  .atom-page .stage.is-zoomed {
+    display: grid;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'viz'
+      'foot';
+  }
+
+  .atom-page .stage.is-zoomed .viz {
+    aspect-ratio: auto;
+    border-right: none;
   }
 }

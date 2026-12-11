@@ -220,11 +220,13 @@ function ChapterList({
           if (e.done && e.slug) {
             const current = e.num === selected;
             return (
-              <button
+              <Link
                 key={e.num}
-                type="button"
+                to={atomPath(locale, e.slug)}
                 className={`atom-row${current ? ' is-current' : ''}`}
-                onClick={() => onSelect(e.num)}
+                onMouseEnter={() => onSelect(e.num)}
+                onFocus={() => onSelect(e.num)}
+                aria-current={current ? 'page' : undefined}
               >
                 <span className="row-num">{e.num}</span>
                 <span className="row-text">
@@ -234,7 +236,7 @@ function ChapterList({
                   </span>
                 </span>
                 <span className="row-go">{current ? '●' : '↗'}</span>
-              </button>
+              </Link>
             );
           }
           return (

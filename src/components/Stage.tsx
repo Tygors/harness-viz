@@ -36,9 +36,11 @@ function useSize(ref: RefObject<HTMLDivElement | null>) {
 export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }) {
   const locale = useLocale();
   const playerRef = useRef<PlayerRef>(null);
+  const initialFrame = useRef(meta.steps[0]?.at ?? 0).current;
   const [playerReady, setPlayerReady] = useState(false);
-  const [frame, setFrame] = useState(0);
+  const [frame, setFrame] = useState(initialFrame);
   const [playing, setPlaying] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
   const bindPlayer = useCallback((ref: PlayerRef | null) => {
     playerRef.current = ref;
     setPlayerReady(!!ref);
@@ -138,6 +140,20 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
     return () => window.removeEventListener('keydown', onKey);
   }, [activeIndex, playing, steps]);
 
+  useEffect(() => {
+    if (!zoomed) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setZoomed(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [zoomed]);
+
   const activeLines = steps[activeIndex]?.lines ?? [];
   const activeCells = meta.cellsByFocus?.[focus] ?? meta.cells;
   const isFigure = meta.layout === 'figure';
@@ -161,7 +177,16 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
 
   return (
     <section className="stage-wrap">
-      <div className={`stage${isFigure ? ' is-figure' : ''}`}>
+      <div className={`stage${isFigure ? ' is-figure' : ''}${zoomed ? ' is-zoomed' : ''}`}>
+        {zoomed && (
+          <button
+            className="zoom-close"
+            onClick={() => setZoomed(false)}
+            aria-label={tr(locale, '关闭放大', 'Close zoom')}
+          >
+            ✕
+          </button>
+        )}
         <div className="viz" ref={vizRef}>
           <Suspense
             fallback={
@@ -182,6 +207,7 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
               fps={meta.fps}
               compositionWidth={compW}
               compositionHeight={compH}
+              initialFrame={initialFrame}
               style={{ width: '100%', height: '100%' }}
               controls={false}
               loop
@@ -241,6 +267,16 @@ export function Stage({ meta, Scene }: { meta: AtomMeta; Scene: FC<SceneProps> }
               />
             ))}
           </div>
+
+          {isFigure && (
+            <button
+              className="btn btn-zoom"
+              onClick={() => setZoomed(true)}
+              aria-label={tr(locale, '放大这张图', 'Zoom this figure')}
+            >
+              ⤢
+            </button>
+          )}
         </div>
 
         {!isFigure && (
