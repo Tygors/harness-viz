@@ -5,7 +5,6 @@ import { Gallery } from './components/Gallery';
 import { Stage } from './components/Stage';
 import { Credits } from './components/Credits';
 import { Directory } from './components/Directory';
-import { LangSwitch } from './components/LangSwitch';
 import { ATOM_BY_SLUG } from './atoms/manifest';
 import { buildMeta } from './atoms/types';
 import { LocaleGate, LocaleRedirect, useLocale } from './i18n/LocaleContext';
@@ -40,46 +39,15 @@ function AtomPage() {
   }
 
   return (
-    <main className="page atom-page">
-      <header className="page-head">
-        <Link to={homePath(locale)} className="back">
-          {UI.backAll[locale]}
-        </Link>
-        <div className="atom-title">
-          <span className="num">{meta.num}</span>
-          <h1>{meta.title}</h1>
-        </div>
-        <p className="sub">{meta.subtitle}</p>
-        <LangSwitch />
-        <button
-          ref={dirBtnRef}
-          className="dir-btn"
-          onClick={() => setDirOpen(true)}
-          aria-haspopup="dialog"
-          aria-expanded={dirOpen}
-        >
-          {UI.catalog[locale]}
-        </button>
-        {meta.refs && meta.refs.length > 0 && (
-          <div className="refs">
-            <span className="refs-label">{UI.refs[locale]}</span>
-            {meta.refs.map((r) => (
-              <a
-                key={r.href}
-                className="ref-link"
-                href={r.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {r.label} ↗
-              </a>
-            ))}
-          </div>
-        )}
-      </header>
-      <div className="stage-shell">
-        <Stage key={meta.slug} meta={meta} Scene={atom.Scene} />
-      </div>
+    <main className="workbench-page">
+      <Stage
+        key={meta.slug}
+        meta={meta}
+        Scene={atom.Scene}
+        catalogOpen={dirOpen}
+        onOpenCatalog={() => setDirOpen(true)}
+        catalogRef={dirBtnRef}
+      />
       <Directory open={dirOpen} currentSlug={meta.slug} onClose={closeDir} />
     </main>
   );

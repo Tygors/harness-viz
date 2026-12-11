@@ -6,22 +6,22 @@ import { DEEPSEEK } from '../../data/deepseek';
 import type { DSClaim } from '../../data/deepseek';
 import { tr } from '../../i18n/ui';
 import type { SceneProps } from '../types';
+import { fonts, palette } from '../../scene/theme';
 
-const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-const sans =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
 
-const BG = '#0E1116';
-const CARD = '#11161D';
-const PANEL = '#0C1119';
-const LINE = '#26313F';
-const INK = '#ECEAE4';
-const MUTED = '#8B96A8';
-const ACCENT = '#4C7DFF';
-const WARM = '#F2B84B';
-const TEAL = '#5FD0A8';
-const VIOLET = '#A78BFA';
-const ROSE = '#F27A7A';
+const mono = fonts.mono;
+const sans = fonts.sans;
+const BG = palette.bg;
+const CARD = palette.surface;
+const PANEL = palette.surfaceAlt;
+const LINE = palette.border;
+const INK = palette.ink;
+const MUTED = palette.muted;
+const ACCENT = palette.accent;
+const WARM = palette.warm;
+const TEAL = palette.teal;
+const VIOLET = palette.violet;
+const ROSE = palette.rose;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);

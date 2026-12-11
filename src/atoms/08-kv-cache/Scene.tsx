@@ -5,20 +5,20 @@ import zhData from '../../data/groundtruth/zh.json';
 import { tr } from '../../i18n/ui';
 import type { Locale } from '../../i18n/types';
 import type { SceneProps } from '../types';
+import { fonts, palette } from '../../scene/theme';
 
-const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-const sans =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
 
-const BG = '#0E1116';
-const CARD = '#11161D';
-const PANEL = '#0C1119';
-const LINE = '#26313F';
-const INK = '#ECEAE4';
-const MUTED = '#8B96A8';
-const ACCENT = '#4C7DFF';
-const WARM = '#F2B84B';
-const TEAL = '#5FD0A8';
+const mono = fonts.mono;
+const sans = fonts.sans;
+const BG = palette.bg;
+const CARD = palette.surface;
+const PANEL = palette.surfaceAlt;
+const LINE = palette.border;
+const INK = palette.ink;
+const MUTED = palette.muted;
+const ACCENT = palette.accent;
+const WARM = palette.warm;
+const TEAL = palette.teal;
 
 const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 const reveal = (frame: number, start: number, dur = 14) => clamp01((frame - start) / dur);

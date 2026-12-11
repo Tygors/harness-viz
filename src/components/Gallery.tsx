@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Player, type PlayerRef } from '@remotion/player';
 
@@ -16,25 +16,11 @@ import { atomPath, creditsPath } from '../i18n/links';
 import { UI, tr } from '../i18n/ui';
 import { CommandPalette } from './CommandPalette';
 import { LangSwitch } from './LangSwitch';
+import { useSize } from './useSize';
 
 const CHAPTERS_IN_USE = [...new Set(ROADMAP.map((r) => chapterOf(r.num)))].sort(
   (a, b) => Number(a) - Number(b),
 );
-
-function useSize(ref: RefObject<HTMLDivElement | null>) {
-  const [size, setSize] = useState({ w: 0, h: 0 });
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver((entries) => {
-      const r = entries[0].contentRect;
-      setSize({ w: Math.round(r.width), h: Math.round(r.height) });
-    });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return size;
-}
 
 function MiniPreview({
   atom,
@@ -55,11 +41,9 @@ function MiniPreview({
     setReady(!!p);
   }, []);
   const lastFrame = meta.posterFrame ?? meta.steps[meta.steps.length - 1]?.at ?? 0;
-  const compH = 1000;
-  const compW =
-    size.h > 0
-      ? Math.max(640, Math.min(1800, Math.round((compH * size.w) / size.h)))
-      : 1400;
+  const mounted = size.w >= 120 && size.h >= 120;
+  const compW = Math.max(120, Math.round(size.w));
+  const compH = Math.max(120, Math.round(size.h));
 
   useEffect(() => {
     const p = ref.current;
@@ -75,25 +59,27 @@ function MiniPreview({
 
   return (
     <div ref={boxRef} style={{ width: '100%', height: '100%' }}>
-      <Suspense fallback={null}>
-        <Player
-          ref={bindPlayer}
-          component={atom.Scene}
-          durationInFrames={meta.durationInFrames}
-          fps={meta.fps}
-          compositionWidth={compW}
-          compositionHeight={compH}
-          initialFrame={lastFrame}
-          inputProps={{ locale, focus: defaultFocusFor(meta, locale) }}
-          style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
-          controls={false}
-          loop={true}
-          clickToPlay={false}
-          doubleClickToFullscreen={false}
-          spaceKeyToPlayOrPause={false}
-          acknowledgeRemotionLicense
-        />
-      </Suspense>
+      {mounted && (
+        <Suspense fallback={null}>
+          <Player
+            ref={bindPlayer}
+            component={atom.Scene}
+            durationInFrames={meta.durationInFrames}
+            fps={meta.fps}
+            compositionWidth={compW}
+            compositionHeight={compH}
+            initialFrame={lastFrame}
+            inputProps={{ locale, focus: defaultFocusFor(meta, locale) }}
+            style={{ width: '100%', height: '100%', pointerEvents: 'none' }}
+            controls={false}
+            loop={true}
+            clickToPlay={false}
+            doubleClickToFullscreen={false}
+            spaceKeyToPlayOrPause={false}
+            acknowledgeRemotionLicense
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
@@ -117,8 +103,10 @@ function Rail({
   return (
     <aside className="console-rail">
       <div className="rail-brand">
-        <span className="rail-logo">harness-viz</span>
-        <span className="rail-tag">LLM → AGENT</span>
+        <span className="rail-logo">{tr(locale, '章节', 'Explorer')}</span>
+        <span className="rail-tag">
+          {doneEntries.length}/{catalog.length}
+        </span>
       </div>
 
       <nav className="rail-chapters" aria-label={UI.chaptersAria[locale]}>
@@ -150,7 +138,6 @@ function Rail({
         <span>
           {doneEntries.length} / {catalog.length} {UI.atomsOnline[locale]}
         </span>
-        <Link to={creditsPath(locale)}>{UI.credits[locale]}</Link>
       </div>
     </aside>
   );
@@ -181,16 +168,17 @@ function FeatureCard({ entry, atom }: { entry: CatalogEntry; atom: Atom }) {
           <span className="feature-tag">{meta.tags?.[0] ?? 'lesson'}</span>
         </div>
 
-        <div className="feature-overlay">
-          <div className="feature-copy">
-            <div className="feature-num">
-              {entry.num} · {entry.steps} {tr(locale, '步', 'steps')} · {entry.seconds}s
-            </div>
-            <div className="feature-title">{entry.title}</div>
-            <div className="feature-sub">{entry.subtitle}</div>
+      </div>
+
+      <div className="feature-overlay">
+        <div className="feature-copy">
+          <div className="feature-num">
+            {entry.num} · {entry.steps} {tr(locale, '步', 'steps')} · {entry.seconds}s
           </div>
-          <span className="feature-open">{UI.open[locale]}</span>
+          <div className="feature-title">{entry.title}</div>
+          <div className="feature-sub">{entry.subtitle}</div>
         </div>
+        <span className="feature-open">{UI.open[locale]}</span>
       </div>
     </Link>
   );
@@ -302,60 +290,96 @@ export function Gallery() {
     setSelected(null);
   };
 
+  const doneTotal = catalog.filter((e) => e.done).length;
+
   return (
-    <main className="console-page">
-      <Rail active={active} onSelect={pickChapter} />
-
-      <section className="console-main">
-        <header className="console-top">
-          <div className="console-heading">
-            <div className="console-kicker">
-              {tr(locale, `第 ${active} 章`, `Chapter ${active}`)} <span>/ 08</span>
-            </div>
-            <h1>{CHAPTERS[locale][active]}</h1>
-            <div className="console-sub">
-              {done.length} {tr(locale, '个已上线', 'live')} ·{' '}
-              {entries.length - done.length} {tr(locale, '个待补', 'planned')}
-            </div>
-          </div>
-
-          <div className="console-actions">
-            {next && (
-              <span className="console-next" title={next.title}>
-                {UI.next[locale]} <b>{next.num}</b>
-              </span>
-            )}
-            <LangSwitch />
-            <button className="console-search" onClick={() => setPaletteOpen(true)}>
-              {UI.search[locale]} <kbd>⌘K</kbd>
-            </button>
-          </div>
-        </header>
-
-        <div className="console-body" key={active}>
-          <div className="console-left">
-            {selectedEntry && selectedAtom ? (
-              <FeatureCard entry={selectedEntry} atom={selectedAtom} />
-            ) : (
-              <div className="console-empty">
-                <span className="empty-num">Ch{active}</span>
-                <span className="empty-title">
-                  {tr(locale, '本章还在规划中', 'This chapter is still planned')}
-                </span>
-                <span className="empty-sub">
-                  {tr(
-                    locale,
-                    `右侧是本章 ${entries.length} 个知识点的计划。`,
-                    `${entries.length} planned lessons are listed on the right.`,
-                  )}
-                </span>
-              </div>
-            )}
-          </div>
-
-          <ChapterList entries={entries} selected={selectedEntry?.num} onSelect={setSelected} />
+    <main className="console-page home-workbench">
+      <header className="wb-titlebar">
+        <div className="wb-title-left">
+          <span className="wb-brand">harness-viz</span>
+          <span className="home-tag">{tr(locale, '工作区', 'workspace')}</span>
         </div>
-      </section>
+        <div className="wb-path">
+          <span className="wb-path-ch">Ch{active}</span>
+          <span className="wb-path-name">{CHAPTERS[locale][active]}</span>
+        </div>
+        <div className="wb-actions">
+          {next && (
+            <span className="console-next" title={next.title}>
+              {UI.next[locale]} <b>{next.num}</b>
+            </span>
+          )}
+          <button className="console-search" onClick={() => setPaletteOpen(true)}>
+            {UI.search[locale]} <kbd>⌘K</kbd>
+          </button>
+          <LangSwitch />
+        </div>
+      </header>
+
+      <div className="wb-tabs">
+        <div className="wb-tab is-active">
+          <span className="wb-tab-dot" />
+          <span className="wb-tab-title">
+            {tr(locale, `工作区 · ${catalog.length} 个知识点`, `Workspace · ${catalog.length} lessons`)}
+          </span>
+        </div>
+        <div className="wb-tab is-code">Ch{active}</div>
+      </div>
+
+      <div className="wb-crumbs home-crumbs">
+        <span className="wb-crumb">{tr(locale, '工作区', 'workspace')}</span>
+        <span className="wb-crumb-sep">›</span>
+        <span className="wb-crumb is-lesson">Ch{active}</span>
+        <span className="wb-crumb-sep">›</span>
+        <span className="wb-crumb">{CHAPTERS[locale][active]}</span>
+        <span className="wb-crumb-sub">
+          {done.length} {tr(locale, '个已上线', 'live')} · {entries.length - done.length}{' '}
+          {tr(locale, '个待补', 'planned')}
+        </span>
+      </div>
+
+      <div className="home-body">
+        <Rail active={active} onSelect={pickChapter} />
+
+        <section className="console-main">
+          <div className="console-body" key={active}>
+            <div className="console-left">
+              {selectedEntry && selectedAtom ? (
+                <FeatureCard entry={selectedEntry} atom={selectedAtom} />
+              ) : (
+                <div className="console-empty">
+                  <span className="empty-num">Ch{active}</span>
+                  <span className="empty-title">
+                    {tr(locale, '本章还在规划中', 'This chapter is still planned')}
+                  </span>
+                  <span className="empty-sub">
+                    {tr(
+                      locale,
+                      `右侧是本章 ${entries.length} 个知识点的计划。`,
+                      `${entries.length} planned lessons are listed on the right.`,
+                    )}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <ChapterList entries={entries} selected={selectedEntry?.num} onSelect={setSelected} />
+          </div>
+        </section>
+      </div>
+
+      <footer className="wb-status">
+        <span className="wb-status-step">
+          <b>
+            {doneTotal}/{catalog.length}
+          </b>
+          <span className="wb-status-note">{UI.atomsOnline[locale]}</span>
+        </span>
+        <span className="wb-status-right">
+          <Link to={creditsPath(locale)}>{UI.creditsShort[locale]}</Link>
+          <span>{locale === 'zh' ? '中文' : 'EN'}</span>
+        </span>
+      </footer>
 
       <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </main>

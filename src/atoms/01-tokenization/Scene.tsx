@@ -11,19 +11,19 @@ import { tr } from '../../i18n/ui';
 import type { Locale } from '../../i18n/types';
 import type { SceneProps } from '../types';
 import { enIds, enTokens, zhIds, zhTokens } from './meta';
+import { fonts, palette } from '../../scene/theme';
 
-const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-const sans =
-  '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif';
 
-const BG = '#0E1116';
-const CARD = '#11161D';
-const PANEL = '#141B25';
-const LINE = '#26313F';
-const INK = '#ECEAE4';
-const MUTED = '#8B96A8';
-const ACCENT = '#4C7DFF';
-const WARM = '#F2B84B';
+const mono = fonts.mono;
+const sans = fonts.sans;
+const BG = palette.bg;
+const CARD = palette.surface;
+const PANEL = palette.surfaceAlt;
+const LINE = palette.border;
+const INK = palette.ink;
+const MUTED = palette.muted;
+const ACCENT = palette.accent;
+const WARM = palette.warm;
 
 type Example = {
   label: string;

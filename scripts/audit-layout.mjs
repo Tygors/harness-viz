@@ -1,23 +1,29 @@
 /**
- * Layout audit for every atom × locale × step × width.
+ * Layout + readability audit for every atom × locale × step × width.
  *
- * Checks:
+ * Errors:
  *  - horizontal document overflow
- *  - desktop page scroll (atom pages are meant to be 100vh at >=1024)
- *  - overlap between stage panes (.viz / .rail / .code / .foot)
+ *  - desktop page scroll
+ *  - overlap between workbench panes
  *  - text leaving the scene viewport
- *  - overlapping text leaves inside the scene (ignores full-cover overlays)
+ *  - overlapping text leaves
  *  - clipped non-ellipsis text
  *
+ * Warnings (printed, do not fail the run):
+ *  - visible text below 11px
+ *  - content fill ratio below 0.55 (split) / 0.60 (figure)
+ *  - scene title duplicating the active tab title
+ *  - near-misaligned major block left edges (1–5px)
+ *
  * Usage: node scripts/audit-layout.mjs
- * Env: AUDIT_BASE, AUDIT_WIDTHS=1440,1366,1024,800, AUDIT_OUT=/tmp/hv-audit
+ * Env: AUDIT_BASE, AUDIT_WIDTHS, AUDIT_ATOMS, AUDIT_OUT
  */
 
 import { spawn } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const BASE = process.env.AUDIT_BASE ?? 'http://localhost:4173/harness-viz';
-const WIDTHS = (process.env.AUDIT_WIDTHS ?? '1440,1366,1024,800')
+const WIDTHS = (process.env.AUDIT_WIDTHS ?? '1440,1366,1180,1024,800')
   .split(',')
   .map(Number)
   .filter(Boolean);
@@ -77,20 +83,22 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const AUDIT = `(() => {
   const issues = [];
+  const warnings = [];
   const rect = (el) => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height, right: r.right, bottom: r.bottom }; };
   const inter = (a, b) => { const w = Math.min(a.right, b.right) - Math.max(a.x, b.x); const h = Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y); return w > 0 && h > 0 ? w * h : 0; };
   const visible = (el) => { const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.05; };
   const q = (s) => document.querySelector(s);
+  const norm = (s) => (s || '').toLowerCase().replace(/[^a-z0-9一-鿿]/g, '');
 
   const doc = document.documentElement;
   if (doc.scrollWidth > doc.clientWidth + 2) {
     issues.push({ type: 'h-overflow', detail: doc.scrollWidth + ' > ' + doc.clientWidth });
   }
-  if (innerWidth >= 1024 && doc.scrollHeight > doc.clientHeight + 2) {
+  if (innerWidth > 1180 && doc.scrollHeight > doc.clientHeight + 2) {
     issues.push({ type: 'page-scroll', detail: doc.scrollHeight + ' > ' + doc.clientHeight });
   }
 
-  const parts = ['.viz', '.rail', '.code', '.foot']
+  const parts = ['.viz', '.wb-editor', '.wb-preview-bar', '.wb-status']
     .map((s) => [s, q(s)])
     .filter(([, el]) => el && visible(el))
     .map(([name, el]) => ({ name, r: rect(el) }));
@@ -104,14 +112,14 @@ const AUDIT = `(() => {
   }
 
   const viz = q('.viz');
-  if (!viz) return { issues: [{ type: 'no-viz' }] };
+  if (!viz) return { issues: [{ type: 'no-viz' }], warnings: [] };
   const vizR = rect(viz);
-  const stage = q('.stage');
-  if (stage && (stage.scrollWidth > stage.clientWidth + 2 || stage.scrollHeight > stage.clientHeight + 2)) {
-    issues.push({ type: 'stage-scroll', detail: stage.scrollWidth + 'x' + stage.scrollHeight + ' vs ' + stage.clientWidth + 'x' + stage.clientHeight });
+  const wb = q('.workbench');
+  if (wb && (wb.scrollWidth > wb.clientWidth + 2 || wb.scrollHeight > wb.clientHeight + 2)) {
+    issues.push({ type: 'stage-scroll', detail: wb.scrollWidth + 'x' + wb.scrollHeight + ' vs ' + wb.clientWidth + 'x' + wb.clientHeight });
   }
 
-  // 2.4 has an opaque mid-scene overlay; audit only the topmost overlay contents.
+  // Some scenes draw an opaque mid-scene overlay; audit only the topmost one.
   let root = viz;
   let overlay = null;
   for (const el of viz.querySelectorAll('*')) {
@@ -124,7 +132,6 @@ const AUDIT = `(() => {
     overlay = el;
   }
   if (overlay) root = overlay;
-  const rootR = rect(root);
 
   const texts = [...root.querySelectorAll('*')]
     .filter((el) => {
@@ -135,15 +142,17 @@ const AUDIT = `(() => {
       if (el.closest('input, textarea, select')) return false;
       const r = rect(el);
       if (r.w < 2 || r.h < 2) return false;
-      const cs = getComputedStyle(el);
-      if (parseFloat(cs.fontSize) < 8) return false;
       return true;
     })
-    .map((el) => ({
-      text: (el.textContent || '').trim().slice(0, 48),
-      r: rect(el),
-      clip: el.scrollWidth > el.clientWidth + 2 && el.clientHeight > 0 && getComputedStyle(el).textOverflow !== 'ellipsis',
-    }));
+    .map((el) => {
+      const cs = getComputedStyle(el);
+      return {
+        text: (el.textContent || '').trim().slice(0, 48),
+        r: rect(el),
+        fs: parseFloat(cs.fontSize),
+        clip: el.scrollWidth > el.clientWidth + 2 && el.clientHeight > 0 && cs.textOverflow !== 'ellipsis',
+      };
+    });
 
   for (const t of texts) {
     if (t.r.x < vizR.x - 4 || t.r.right > vizR.right + 4 || t.r.y < vizR.y - 4 || t.r.bottom > vizR.bottom + 4) {
@@ -164,16 +173,83 @@ const AUDIT = `(() => {
     }
   }
 
-  const note = q('.foot .note');
-  if (note && note.scrollWidth > note.clientWidth + 2) {
-    issues.push({ type: 'note-clip', detail: note.scrollWidth + ' > ' + note.clientWidth });
+  const small = [...new Set(texts.filter((t) => t.fs < 11).map((t) => t.text))];
+  if (small.length) {
+    warnings.push({
+      type: 'small-text',
+      detail: small.length + ' leaves <11px',
+      text: small.slice(0, 4).join(' | '),
+    });
   }
 
+  if (!overlay) {
+    const cells = new Uint8Array(12 * 8);
+    const mark = (r) => {
+      const x0 = Math.max(0, Math.floor(((r.x - vizR.x) / vizR.w) * 12));
+      const x1 = Math.min(11, Math.floor(((r.right - vizR.x) / vizR.w) * 12));
+      const y0 = Math.max(0, Math.floor(((r.y - vizR.y) / vizR.h) * 8));
+      const y1 = Math.min(7, Math.floor(((r.bottom - vizR.y) / vizR.h) * 8));
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) cells[y * 12 + x] = 1;
+    };
+    for (const t of texts) mark(t.r);
+    for (const el of root.querySelectorAll('*')) {
+      if (el === root || !visible(el)) continue;
+      if (el.closest('svg')) continue;
+      const cs = getComputedStyle(el);
+      const r = rect(el);
+      if (r.w < 4 || r.h < 4) continue;
+      const cover = (r.w * r.h) / Math.max(1, vizR.w * vizR.h);
+      if (cover > 0.9) continue;
+      const hasBg = cs.backgroundColor && cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none';
+      const hasBorder = parseFloat(cs.borderTopWidth) > 0;
+      if (hasBg || hasBorder) mark(r);
+    }
+    const fill = cells.reduce((a, b) => a + b, 0) / cells.length;
+    const isFigure = wb && wb.classList.contains('is-figure');
+    const threshold = isFigure ? 0.6 : 0.55;
+    if (fill < threshold) {
+      warnings.push({ type: 'low-fill', detail: fill.toFixed(2) + ' < ' + threshold });
+    }
+  }
+
+  const tabTitle = q('.wb-tab.is-active .wb-tab-title')?.textContent ?? '';
+  const tn = norm(tabTitle);
+  if (tn.length >= 6) {
+    for (const t of texts) {
+      const sn = norm(t.text);
+      if (sn.length < 6 || sn.length < tn.length * 0.85) continue;
+      if (sn === tn || sn.includes(tn) || tn.includes(sn)) {
+        warnings.push({ type: 'duplicate-title', text: t.text, detail: tabTitle.trim() });
+        break;
+      }
+    }
+  }
+
+  const majors = [...root.querySelectorAll('*')].filter((el) => {
+    if (el === root || !visible(el) || el.closest('svg')) return false;
+    const r = rect(el);
+    return r.w >= vizR.w * 0.25 && r.h >= 24;
+  });
+  const lefts = [...new Set(majors.map((el) => Math.round(rect(el).x)))].sort((a, b) => a - b);
+  for (let i = 0; i < lefts.length; i++) {
+    for (let j = i + 1; j < lefts.length; j++) {
+      const d = lefts[j] - lefts[i];
+      if (d > 0 && d <= 5) {
+        warnings.push({ type: 'near-align', detail: 'left ' + lefts[i] + ' vs ' + lefts[j] });
+        i = lefts.length;
+        break;
+      }
+    }
+  }
+
+  const stepText = q('.wb-status-step b')?.textContent ?? '';
   return {
     title: document.title,
-    step: Number(document.querySelector('.foot .note-index')?.textContent?.split('/')[0] || 0),
+    step: Number(stepText.split('/')[0] || 0),
     width: innerWidth,
+    layout: wb && wb.classList.contains('is-figure') ? 'figure' : 'split',
     issues,
+    warnings,
   };
 })()`;
 
@@ -252,6 +328,7 @@ async function main() {
 
   const report = [];
   const failures = [];
+  let warningStates = 0;
 
   for (const width of WIDTHS) {
     await send('Emulation.setDeviceMetricsOverride', {
@@ -269,17 +346,18 @@ async function main() {
           await sleep(150);
         }
         for (let i = 0; i < 80; i++) {
-          if (await evalJS('!!document.querySelector(".stage")')) break;
+          if (await evalJS('!!document.querySelector(".viz")')) break;
           await sleep(100);
         }
         await sleep(700);
-        const steps = await evalJS('document.querySelectorAll(".rail .dots .dot").length');
+        const steps = await evalJS('document.querySelectorAll(".wb-steps .wb-step").length');
         for (let step = 0; step < steps; step++) {
-          await evalJS(`document.querySelectorAll('.rail .dots .dot')[${step}]?.click()`);
+          await evalJS(`document.querySelectorAll('.wb-steps .wb-step')[${step}]?.click()`);
           await sleep(420);
           const res = await evalJS(AUDIT);
           const row = { width, locale, slug, step: step + 1, ...res };
           report.push(row);
+          if (res.warnings?.length) warningStates++;
           if (res.issues.length) {
             failures.push(row);
             const key = `${width}-${locale}-${slug}-${step + 1}`;
@@ -293,7 +371,7 @@ async function main() {
   }
 
   writeFileSync(`${OUT}/report.json`, JSON.stringify(report, null, 2));
-  console.log(`\nAudited ${report.length} page-states, ${failures.length} flagged.`);
+  console.log(`\nAudited ${report.length} page-states, ${failures.length} flagged, ${warningStates} with warnings.`);
   for (const f of failures.slice(0, 120)) {
     console.log(
       `[${f.width}px ${f.locale} ${f.slug} step ${f.step}] ` +
