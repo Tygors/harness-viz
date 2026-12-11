@@ -552,7 +552,7 @@ export function DiffusionScene({ locale = 'zh' }: SceneProps) {
                     />
                   ))}
                 </div>
-                <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
+                <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {vid.frames} frames · {vid.fps} fps · {vid.duration_s.toFixed(1)} s · {vid.size}px
                 </span>
                 <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>

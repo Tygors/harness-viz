@@ -322,8 +322,8 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
         <span style={{ width: 5, height: 5, borderRadius: 2, background: color, flex: 'none' }} />
         <span style={{ fontFamily: mono, fontSize: 11, letterSpacing: 0.7, color }}>{title}</span>
       </div>
-      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>{front}</span>
-      <span style={{ fontFamily: mono, fontSize: 11, color: INK, whiteSpace: 'nowrap' }}>{pos}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>{front}</span>
+      <span style={{ fontFamily: mono, fontSize: 11, color: INK, whiteSpace: 'nowrap', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>{pos}</span>
     </div>
   );
 
@@ -416,7 +416,7 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
           />
           <div style={{ flex: 'none', display: 'flex', flexDirection: 'column', gap: 3 }}>
             <Mel rows={MULTIMODAL.asr.mel} color={WARM} reveal={0.3 + 0.7 * melReveal} />
-            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
               log-mel · {cfg.chunk_length_s}s = {cfg.max_source_positions}{' '}
               {tr(locale, '位置', 'positions')}
             </span>
@@ -425,7 +425,7 @@ export function MultimodalScene({ locale = 'zh' }: SceneProps) {
             <RunRow run={human} color={WARM} show={p2} locale={locale} />
             <RunRow run={asrZh} color={TEAL} show={p2} locale={locale} />
             <RunRow run={asrEn} color={TEAL} show={p2} locale={locale} />
-            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap', marginTop: 1 }}>
+            <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, whiteSpace: 'nowrap', marginTop: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
               {tr(locale, '真人 + 合成语音都真跑 · 语言 ID 由模型自己判断', 'real human + synthetic clips · model picks the language')}
             </span>
           </div>

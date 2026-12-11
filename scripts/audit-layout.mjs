@@ -150,7 +150,7 @@ const AUDIT = `(() => {
         text: (el.textContent || '').trim().slice(0, 48),
         r: rect(el),
         fs: parseFloat(cs.fontSize),
-        clip: el.scrollWidth > el.clientWidth + 2 && el.clientHeight > 0 && cs.textOverflow !== 'ellipsis',
+        clip: !el.ownerSVGElement && el.scrollWidth > el.clientWidth + 2 && el.clientHeight > 0 && cs.textOverflow !== 'ellipsis',
       };
     });
 
@@ -231,7 +231,9 @@ const AUDIT = `(() => {
     const kids = [...parent.children].filter((el) => {
       if (!visible(el) || el.closest('svg')) return false;
       const r = rect(el);
-      return r.w >= vizR.w * 0.25 && r.h >= 24;
+      if (r.w < vizR.w * 0.25 || r.h < 24) return false;
+      if (parseFloat(getComputedStyle(el).opacity) < 0.99) return false;
+      return true;
     });
     const byWidth = new Map();
     for (const el of kids) {

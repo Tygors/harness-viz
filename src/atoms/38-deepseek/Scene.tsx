@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
 import { DEEPSEEK } from '../../data/deepseek';
@@ -125,6 +125,8 @@ function StackBar({ experts, total, color, label }: {
 
 export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
+  const { width } = useVideoConfig();
+  const narrow = width < 900;
   const D = DEEPSEEK;
   const P = D.models.pro;
   const F = D.models.flash;
@@ -282,6 +284,7 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
                 <Chip text={`${F.config.num_hidden_layers}L · ${F.config.n_routed_experts}+1 · top-${F.config.num_experts_per_tok}`} color={MUTED} />
               </div>
             </div>
+            {!narrow && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               <StackBar experts={P.recompute.stored_experts} total={P.hf_total} color={TEAL} label="V4-Pro" />
               <StackBar experts={F.recompute.stored_experts} total={F.hf_total} color={TEAL} label="V4-Flash" />
@@ -289,6 +292,7 @@ export function DeepSeekScene({ locale = 'zh' }: SceneProps) {
                 {tr(locale, '专家占参数 97.0% / 95.6%', 'experts are 97.0% / 95.6% of params')}
               </span>
             </div>
+            )}
           </div>
         </Band>
 

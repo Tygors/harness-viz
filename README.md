@@ -25,26 +25,25 @@ A static teaching-visualization site that deploys to GitHub Pages and walks the 
 
 Instead of "look at a diagram, then go find the code," every animation step is anchored to a line of code. Pause, step frame by frame, scrub the timeline, and read along.
 
-One lesson = one page. The home console is a gallery of lessons ordered along the main storyline.
+One lesson = one page. The home workspace is a gallery of lessons ordered along the main storyline.
 
 ## Layout
 
 ```
-┌──────────────────────────────────────────────────────────┐
-│  16:9 stage                                              │
-│ ┌───────────────────────────┬──────────────────────────┐ │
-│ │ LEFT · visualization       │ RIGHT · code (Python)    │ │
-│ │ Remotion <Player>          │  01 def encode(text):    │ │
-│ │                            │  02   tokens = ...       │ │
-│ │   ○───────────────●        │ ▸03   ids = vocab[t] ←   │ │
-│ │   ▶ ⏸ ◀| |▶   3.2s / 8s    │  04 return ids           │ │
-│ └───────────────────────────┴──────────────────────────┘ │
-└──────────────────────────────────────────────────────────┘
+┌ title bar · tabs · breadcrumb ────────────────────────────┐
+│ ┌ PREVIEW ──────────────────┬ harness.py ───────────────┐ │
+│ │ Remotion <Player>         │ 01 def encode(text):      │ │
+│ │                           │ 02   tokens = ...         │ │
+│ │  ○──────────────●         │ 03   ids = vocab[t] ←     │ │
+│ │                           │ 04 return ids             │ │
+│ └───────────────────────────┴───────────────────────────┘ │
+│ status bar · step 2/4 · progress · split · Python          │
+└───────────────────────────────────────────────────────────┘
 ```
 
-The home page is a dark product console (chapter rail + live preview + ⌘K search):
+The home page is a VS Code-style workspace (chapter explorer + live preview + ⌘K search):
 
-![home console](docs/screenshot.en.png)
+![home workspace](docs/screenshot.en.png)
 
 - **Left**: `@remotion/player` plays the lesson's composition; play/pause/frame-step/scrub.
 - **Right**: syntax highlighting + line numbers; current frame → highlighted line range (declared in `meta.ts`).
@@ -179,7 +178,7 @@ Push to `main`; GitHub Actions builds and publishes `dist/` to Pages. Set **Sett
 
 ## Visual conventions
 
-**Neo-Swiss grid + dark product window + warm paper + one electric/Klein-blue anchor**; big numbers, hairline rules, minimal text. See [SOURCES.md](SOURCES.md) (Chinese).
+**VS Code Dark+ workbench**: `#1e1e1e` editor surface, one VS Code blue anchor, real-pixel type scale (body 14 / label 11–12), tab + breadcrumb + status-bar chrome, and no decorative glow. See [SOURCES.md](SOURCES.md) (Chinese).
 
 ## Progress
 

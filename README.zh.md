@@ -30,21 +30,20 @@ npm run dev      # http://localhost:5173/harness-viz/
 ## 形态
 
 ```
-┌──────────────────────────────────────────────────────────┐
-│  16:9 stage                                              │
-│ ┌───────────────────────────┬──────────────────────────┐ │
-│ │ LEFT · 可视化              │ RIGHT · 代码 (Python)     │ │
-│ │ Remotion <Player>          │  01 def encode(text):     │ │
-│ │                            │  02   tokens = ...        │ │
-│ │   ○───────────────●        │ ▸03   ids = vocab[t] ←    │ │
-│ │   ▶ ⏸ ◀| |▶   3.2s / 8s    │  04 return ids            │ │
-│ └───────────────────────────┴──────────────────────────┘ │
-└──────────────────────────────────────────────────────────┘
+┌ 标题栏 · tab · 面包屑 ───────────────────────────────────┐
+│ ┌ PREVIEW ──────────────────┬ harness.py ───────────────┐ │
+│ │ Remotion <Player>         │ 01 def encode(text):      │ │
+│ │                           │ 02   tokens = ...         │ │
+│ │  ○──────────────●         │ 03   ids = vocab[t] ←     │ │
+│ │                           │ 04 return ids             │ │
+│ └───────────────────────────┴───────────────────────────┘ │
+│ 状态栏 · step 2/4 · 进度 · split · Python                  │
+└───────────────────────────────────────────────────────────┘
 ```
 
-首页是深色产品控制台（章节轨 + 实时预览 + ⌘K 搜索）：
+首页是 VS Code 式工作区（章节 Explorer + 实时预览 + ⌘K 搜索）：
 
-![首页控制台](docs/screenshot.zh.png)
+![首页工作区](docs/screenshot.zh.png)
 
 - **左**：`@remotion/player` 播放该知识点的 composition；可播放/暂停/逐帧/拖帧。
 - **右**：语法高亮 + 行号；当前帧 → 对应代码行区间高亮（映射在 `meta.ts` 中声明）。
@@ -131,9 +130,9 @@ harness-viz/
       11-tool-use/ … 17-vibe-coding/  # 5.1–5.8 agent / harness 章
       19-reasoning/          # 6.1 推理模型 / 思考预算
     components/
-      Stage.tsx              # 16:9 分屏：左 Player + 右 CodePanel
+      Stage.tsx              # 工作台：tab/面包屑/状态栏 + 左 Player + 右 CodePanel
       CodePanel.tsx          # 按当前帧高亮代码行
-      Gallery.tsx            # 首页知识点画廊
+      Gallery.tsx            # 首页工作区：章节 Explorer + 预览 + 列表
     remotion/
       Root.tsx  index.ts     # 可选：registerRoot，供 CLI 导出 MP4/GIF
   .github/workflows/deploy.yml
@@ -181,7 +180,7 @@ Push 到 `main`，GitHub Actions 构建并发布 `dist/` 到 Pages。需在仓�
 
 ## 视觉约定
 
-**Neo-Swiss 栅格 + 深色产品窗口 + 暖纸底 + 一个电光/Klein 蓝锚点**；大数字、发丝线、少文字。视觉参考见 [SOURCES.md](SOURCES.md)。
+**VS Code Dark+ 工作台**：`#1e1e1e` 编辑器表面、单一 VS Code 蓝锚点、真实像素字阶（正文 14 / 标签 11–12）、tab + 面包屑 + 状态栏；不用装饰性辉光。视觉参考见 [SOURCES.md](SOURCES.md)。
 
 ## 进度
 
