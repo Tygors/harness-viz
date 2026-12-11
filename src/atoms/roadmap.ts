@@ -52,4 +52,4 @@ export const ROADMAP: RoadmapEntry[] = [
 ];
 
 /** 当前主线的下一步（用于高亮）。 */
-export const NEXT_NUM = '5.8';
+export const NEXT_NUM = '7.2';
