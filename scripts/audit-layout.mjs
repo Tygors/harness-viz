@@ -25,6 +25,7 @@ const OUT = process.env.AUDIT_OUT ?? '/tmp/hv-audit';
 const HEIGHT = 900;
 
 const ALL_ATOMS = [
+  'ai-map',
   'next-token',
   'tokenization',
   'bpe',

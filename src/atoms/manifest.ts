@@ -1,3 +1,5 @@
+import { def as aiMapDef } from './00-ai-map/meta';
+import { AiMapScene } from './00-ai-map/Scene';
 import { def as nextTokenDef } from './02-next-token/meta';
 import { NextTokenScene } from './02-next-token/Scene';
 import { def as tokenizationDef } from './01-tokenization/meta';
@@ -79,6 +81,7 @@ import { DeepSeekScene } from './38-deepseek/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
+  { def: aiMapDef, Scene: AiMapScene },
   { def: nextTokenDef, Scene: NextTokenScene },
   { def: tokenizationDef, Scene: TokenizationScene },
   { def: bpeDef, Scene: BpeScene },
