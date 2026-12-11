@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
 import scale from '../../data/scale.json';
@@ -68,6 +68,7 @@ function Label({ children, color }: { children: ReactNode; color?: string }) {
       style={{
         display: 'inline-block',
         maxWidth: '100%',
+        minWidth: 0,
         fontFamily: mono,
         fontSize: 11,
         color: color ?? MUTED,
@@ -115,6 +116,8 @@ function LayerStrip() {
 
 export function ScaleScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
+  const { width } = useVideoConfig();
+  const narrow = width < 900;
   const stage = frame < 90 ? 1 : frame < 180 ? 2 : frame < 250 ? 3 : 4;
   const p1 = progressAt(frame, 6);
   const p2 = progressAt(frame, 96);
@@ -217,11 +220,13 @@ export function ScaleScene({ locale = 'zh' }: SceneProps) {
                 ))}
               </div>
             </div>
+            {!narrow && (
             <div style={{ width: 250, flex: 'none', display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-start' }}>
               <Label>{tr(locale, '32 层 = 8 full + 24 linear', '32 layers = 8 full + 24 linear')}</Label>
               <LayerStrip />
               <Label>V·d + L·3·d·F + …</Label>
             </div>
+            )}
           </Band>
 
           {/* 2 · compute */}

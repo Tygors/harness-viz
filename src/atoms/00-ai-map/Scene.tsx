@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
 import { tr } from '../../i18n/ui';
@@ -190,6 +190,8 @@ function DefCard({
 
 export function AiMapScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
+  const { width } = useVideoConfig();
+  const narrow = width < 900;
   const step = frame >= 250 ? 3 : frame >= 180 ? 2 : frame >= 90 ? 1 : 0;
   const p1 = easeOut(clamp01((frame - 6) / 42));
   const p2 = easeOut(clamp01((frame - 96) / 42));
@@ -344,13 +346,13 @@ export function AiMapScene({ locale = 'zh' }: SceneProps) {
                         opacity: ghost(p3),
                       }}
                     >
-                      <span style={{ fontFamily: mono, fontSize: 12, color: MUTED }}>
+                      <span style={{ fontFamily: mono, fontSize: 12, color: MUTED, minWidth: 0, overflowWrap: 'anywhere' }}>
                         {tr(locale, '判别式 DL', 'discriminative DL')}
                       </span>
-                      <span style={{ fontSize: 13, color: INK, lineHeight: 1.35 }}>
+                      <span style={{ fontSize: 13, color: INK, lineHeight: 1.35, minWidth: 0, overflowWrap: 'anywhere' }}>
                         {tr(locale, '分类 / 检测 / 识别；不生成新内容', 'classify / detect / recognize; does not generate')}
                       </span>
-                      <span style={{ fontFamily: mono, fontSize: 11.5, color: MUTED }}>
+                      <span style={{ fontFamily: mono, fontSize: 11.5, color: MUTED, minWidth: 0, overflowWrap: 'anywhere' }}>
                         · CNN · {tr(locale, '检测', 'detection')}
                       </span>
                       <span style={{ fontFamily: mono, fontSize: 11.5, color: MUTED }}>
@@ -413,7 +415,8 @@ export function AiMapScene({ locale = 'zh' }: SceneProps) {
         </div>
 
         {/* definitions + harness */}
-        <div style={{ width: 410, flex: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
+        {!narrow && (
+<div style={{ width: 410, flex: 'none', display: 'flex', flexDirection: 'column', gap: 8 }}>
           {defs.map((d) => (
             <DefCard
               key={d.title}
@@ -462,8 +465,10 @@ export function AiMapScene({ locale = 'zh' }: SceneProps) {
             </span>
           </div>
         </div>
+)}
       </div>
 
+{!narrow && (
       <div
         style={{
           flex: 'none',
@@ -485,6 +490,7 @@ export function AiMapScene({ locale = 'zh' }: SceneProps) {
           {tr(locale, '往下：0.2 预测下一个字', 'next: 0.2 predict the next token')}
         </span>
       </div>
+)}
     </AbsoluteFill>
   );
 }

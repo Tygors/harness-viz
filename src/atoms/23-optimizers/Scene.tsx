@@ -109,7 +109,7 @@ function Card({
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {rows.map((r) => (
-            <div key={r.t} style={{ fontSize: 11, color: INK, whiteSpace: 'nowrap' }}>
+            <div key={r.t} style={{ fontSize: 11, color: INK, lineHeight: 1.3 }}>
               t{r.t} g {num(r.g)}
               {kind === 'momentum' && r.v !== undefined ? ` · v ${num(r.v)}` : ''}
               {' → Δp '}
@@ -130,7 +130,7 @@ function Card({
 function AdamDetail({ row, lr }: { row: AdamRow; lr: number }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontSize: 11 }}>
-      <div style={{ color: INK, whiteSpace: 'nowrap' }}>t1 g {num(row.g)}</div>
+      <div style={{ color: INK, lineHeight: 1.3 }}>t1 g {num(row.g)}</div>
       <div style={{ color: TEAL, whiteSpace: 'nowrap' }}>
         m {num(row.m)} → m̂ {num(row.m_hat)}
       </div>

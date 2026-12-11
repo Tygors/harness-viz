@@ -59,6 +59,7 @@ function Label({ children, color }: { children: ReactNode; color?: string }) {
       style={{
         display: 'inline-block',
         maxWidth: '100%',
+        minWidth: 0,
         fontFamily: mono,
         fontSize: 11,
         color: color ?? MUTED,
@@ -289,7 +290,7 @@ export function HallucinationScene({ locale = 'zh' }: SceneProps) {
             </div>
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
               <Chip text={tr(locale, '2027 诺奖', '2027 prize')} color={VIOLET} />
-              <span style={{ fontFamily: mono, fontSize: 11, color: INK, lineHeight: 1.35 }}>
+              <span style={{ fontFamily: mono, fontSize: 11, color: INK, lineHeight: 1.35, minWidth: 0, overflowWrap: 'anywhere' }}>
                 {future.answer}
               </span>
             </div>
@@ -316,7 +317,7 @@ export function HallucinationScene({ locale = 'zh' }: SceneProps) {
           <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', gap: 6 }}>
             <div style={{ flex: 1, minWidth: 0, padding: '7px 9px', border: `1px solid ${PINK}`, borderRadius: 4, background: BG, opacity: p4 }}>
               <Label color={PINK}>{tr(locale, 'claim', 'claim')}</Label>
-              <div style={{ fontFamily: mono, fontSize: 11, color: INK, lineHeight: 1.3, marginTop: 2 }}>
+              <div style={{ fontFamily: mono, fontSize: 11, color: INK, lineHeight: 1.3, marginTop: 2, minWidth: 0, overflowWrap: 'anywhere' }}>
                 {role.answer.slice(0, 90)}…
               </div>
             </div>

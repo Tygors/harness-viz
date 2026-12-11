@@ -170,7 +170,6 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
   const stage = frame < 90 ? 1 : frame < 180 ? 2 : frame < 250 ? 3 : 4;
   const workflowIn = reveal(frame, 12, 18);
   const agentIn = reveal(frame, 186, 20);
-  const agentOn = frame >= 186;
   const pos = knobPos(frame);
 
   const caption =
@@ -246,7 +245,7 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
                 minHeight: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'center',
+                justifyContent: 'space-evenly',
                 gap: 5,
                 opacity:  0.28 + 0.72 * workflowIn,
                 transform: `translateY(${(1 - workflowIn) * 6}px)`,
@@ -286,29 +285,11 @@ export function WorkflowVsAgentScene({ locale = 'zh' }: SceneProps) {
             <div style={{ position: 'relative', flex: 1, minHeight: 0, display: 'flex' }}>
               <div
                 style={{
-                  position: 'absolute',
-                  inset: 0,
-                  display: agentOn ? 'none' : 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  textAlign: 'center',
-                  fontFamily: mono,
-                  fontSize: 11,
-                  lineHeight: 1.5,
-                  color: MUTED,
-                  opacity: 1 - agentIn,
-                }}
-              >
-                {tr(locale, '↺ 循环，运行时决定', '↺ a loop, decided at runtime')}
-              </div>
-
-              <div
-                style={{
                   flex: 1,
                   minWidth: 0,
-                  display: agentOn ? 'flex' : 'none',
+                  display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'center',
+                  justifyContent: 'space-evenly',
                   gap: 5,
                   opacity:  0.28 + 0.72 * agentIn,
                   transform: `translateY(${(1 - agentIn) * 6}px)`,

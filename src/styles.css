@@ -2593,6 +2593,10 @@ a {
     aspect-ratio: 1 / 2;
   }
 
+  .workbench.is-figure .viz {
+    aspect-ratio: 2 / 3;
+  }
+
   .wb-editor {
     height: 52vh;
   }

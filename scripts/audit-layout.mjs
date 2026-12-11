@@ -13,7 +13,7 @@
  *  - visible text below 11px
  *  - content fill ratio below 0.55 (split) / 0.60 (figure)
  *  - scene title duplicating the active tab title
- *  - near-misaligned major block left edges (1–5px)
+ *  - near-misaligned same-width siblings (3–5px)
  *
  * Usage: node scripts/audit-layout.mjs
  * Env: AUDIT_BASE, AUDIT_WIDTHS, AUDIT_ATOMS, AUDIT_OUT

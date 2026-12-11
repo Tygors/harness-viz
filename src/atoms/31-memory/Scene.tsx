@@ -56,6 +56,7 @@ function Label({ children, color }: { children: ReactNode; color?: string }) {
       style={{
         display: 'inline-block',
         maxWidth: '100%',
+        minWidth: 0,
         fontFamily: mono,
         fontSize: 11,
         color: color ?? MUTED,

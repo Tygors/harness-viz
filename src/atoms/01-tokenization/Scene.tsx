@@ -109,10 +109,11 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
             maxWidth: 980,
             display: 'flex',
             flexDirection: 'column',
+            justifyContent: 'center',
             background: CARD,
             border: `1px solid ${LINE}`,
             borderRadius: 4,
-            padding: 20,
+            padding: 24,
           }}
         >
           <div
@@ -133,7 +134,7 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
           <div
             style={{
               fontFamily: mono,
-              fontSize: 22,
+              fontSize: 26,
               lineHeight: 1.35,
               opacity: rawDim,
             }}
@@ -173,11 +174,11 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
                   <div
                     style={{
                       fontFamily: mono,
-                      fontSize: dense ? 17 : 20,
+                      fontSize: dense ? 22 : 26,
                       background: PANEL,
                       border: `1px solid ${on ? ex.color : LINE}`,
                       borderRadius: 4,
-                      padding: dense ? '5px 9px' : '7px 12px',
+                      padding: dense ? '7px 10px' : '9px 14px',
                       color: INK,
                     }}
                   >
@@ -188,7 +189,7 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
                       marginTop: 5,
                       textAlign: 'center',
                       fontFamily: mono,
-                      fontSize: 13,
+                      fontSize: 15,
                       color: ex.color,
                       opacity:  0.28 + 0.72 * idIn,
                     }}
@@ -212,7 +213,7 @@ export function TokenizationScene({ locale = 'zh' }: SceneProps) {
             {ex.note}
           </div>
 
-          <div style={{ marginTop: 'auto', paddingTop: 18, opacity:  0.28 + 0.72 * seqIn }}>
+          <div style={{ marginTop: 24, opacity: 0.28 + 0.72 * seqIn }}>
             <div
               style={{
                 fontSize: 12,

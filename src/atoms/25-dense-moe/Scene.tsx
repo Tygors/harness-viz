@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
 import moeData from '../../data/moe.json';
@@ -44,6 +44,7 @@ function Label({ children, color }: { children: ReactNode; color?: string }) {
       style={{
         display: 'inline-block',
         maxWidth: '100%',
+        minWidth: 0,
         fontFamily: mono,
         fontSize: 11,
         color: color ?? MUTED,
@@ -381,7 +382,11 @@ function ModelBars({
 }
 
 function Ladder({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
-  const cols = `116px 52px 66px 66px minmax(120px, 1fr) 86px 58px`;
+  const { width } = useVideoConfig();
+  const narrow = width < 900;
+  const cols = narrow
+    ? '112px 56px 56px minmax(60px, 1fr) 48px'
+    : `116px 52px 66px 66px minmax(120px, 1fr) 86px 58px`;
   return (
     <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 3 }}>
       <div
@@ -396,11 +401,11 @@ function Ladder({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
         }}
       >
         <span>model</span>
-        <span>kind</span>
+        {!narrow && <span>kind</span>}
         <span style={{ textAlign: 'right' }}>{tr(locale, '存储', 'stored')}</span>
         <span style={{ textAlign: 'right' }}>{tr(locale, '激活', 'active')}</span>
         <span>active / stored</span>
-        <span style={{ textAlign: 'right' }}>{tr(locale, '训练/ token', 'train / token')}</span>
+        {!narrow && <span style={{ textAlign: 'right' }}>{tr(locale, '训练/ token', 'train / token')}</span>}
         <span style={{ textAlign: 'right' }}>bf16</span>
       </div>
       {MODELS.map((m, i) => {
@@ -421,10 +426,12 @@ function Ladder({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
               opacity: i === 0 ? 1 : 0.55 + 0.45 * rp,
             }}
           >
-            <span style={{ color: INK, whiteSpace: 'nowrap' }}>{m.id}</span>
-            <span>
-              <Chip text={m.kind === 'dense' ? 'dense' : 'MoE'} color={color} />
-            </span>
+            <span style={{ color: INK, whiteSpace: 'nowrap', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.id}</span>
+            {!narrow && (
+              <span>
+                <Chip text={m.kind === 'dense' ? 'dense' : 'MoE'} color={color} />
+              </span>
+            )}
             <span style={{ color: MUTED, textAlign: 'right' }}>{B(m.total)}</span>
             <span style={{ color, textAlign: 'right' }}>{B(m.active)}</span>
             <span style={{ display: 'flex', alignItems: 'center', gap: 6, minWidth: 0 }}>
@@ -441,7 +448,9 @@ function Ladder({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
               </span>
               <span style={{ color, width: 38, textAlign: 'right', flex: 'none' }}>{PCT(m.active_ratio)}</span>
             </span>
-            <span style={{ color: MUTED, textAlign: 'right' }}>{(m.train_flops_per_token / 1e9).toFixed(1)} G</span>
+            {!narrow && (
+              <span style={{ color: MUTED, textAlign: 'right' }}>{(m.train_flops_per_token / 1e9).toFixed(1)} G</span>
+            )}
             <span style={{ color: MUTED, textAlign: 'right' }}>{m.mem_bf16_gb.toFixed(0)} GB</span>
           </div>
         );
@@ -452,6 +461,8 @@ function Ladder({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
 
 export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
+  const { width } = useVideoConfig();
+  const narrow = width < 900;
   const stage = frame < 90 ? 1 : frame < 180 ? 2 : frame < 250 ? 3 : 4;
   const p1 = progressAt(frame, 6);
   const p2 = progressAt(frame, 96);
@@ -543,6 +554,7 @@ export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
             <ModelBars model={D} color={WARM} p={p3} locale={locale} />
             <ModelBars model={M} color={ACCENT} p={p3} locale={locale} />
           </div>
+          {!narrow && (
           <div style={{ width: 216, flex: 'none', display: 'flex', flexDirection: 'column', gap: 4 }}>
             {[
               { k: tr(locale, '显存 bf16', 'bf16 memory'), a: `${D.mem_bf16_gb.toFixed(1)} GB`, b: `${M.mem_bf16_gb.toFixed(1)} GB` },
@@ -562,6 +574,7 @@ export function DenseMoeScene({ locale = 'zh' }: SceneProps) {
               {(M.mem_bf16_gb / D.mem_bf16_gb).toFixed(1)}× memory
             </span>
           </div>
+          )}
         </div>
 
         <div

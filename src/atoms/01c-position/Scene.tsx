@@ -89,7 +89,7 @@ function Matrix({ values, color, label }: { values: number[][]; color: string; l
 export function PositionScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
   const { width } = useVideoConfig();
-  const narrow = width < 1200;
+  const narrow = width < 1400;
   const step = frame >= 250 ? 3 : frame >= 180 ? 2 : frame >= 90 ? 1 : 0;
   const p1 = easeOut(clamp01((frame - 6) / 42));
   const p2 = easeOut(clamp01((frame - 96) / 42));
@@ -363,6 +363,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
           step === 3,
         )}
         <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap' }}>
+          {!narrow && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 2, fontFamily: mono }}>
             <div style={{ display: 'flex', gap: 8, fontSize: 11, color: MUTED, paddingBottom: 1 }}>
               <span style={{ width: 40 }}>pair</span>
@@ -386,6 +387,7 @@ export function PositionScene({ locale = 'zh' }: SceneProps) {
               );
             })}
           </div>
+          )}
           <svg width={260} height={96} viewBox="0 0 260 96" style={{ flex: 'none' }}>
             <line x1="26" y1="48" x2="250" y2="48" stroke={LINE} />
             {RC.distances.map((d, i) => {

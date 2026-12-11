@@ -323,7 +323,6 @@ export function Gallery() {
             {tr(locale, `工作区 · ${catalog.length} 个知识点`, `Workspace · ${catalog.length} lessons`)}
           </span>
         </div>
-        <div className="wb-tab is-code">Ch{active}</div>
       </div>
 
       <div className="wb-crumbs home-crumbs">

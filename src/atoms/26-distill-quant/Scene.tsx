@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { AbsoluteFill, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 
 import { Backdrop } from '../../components/Backdrop';
 import dq from '../../data/distill-quant.json';
@@ -82,6 +82,7 @@ function Label({ children, color }: { children: ReactNode; color?: string }) {
       style={{
         display: 'inline-block',
         maxWidth: '100%',
+        minWidth: 0,
         fontFamily: mono,
         fontSize: 11,
         color: color ?? MUTED,
@@ -414,11 +415,11 @@ function StudentPanel({ active, p, locale }: { active: boolean; p: number; local
         <ExampleCard p={p} />
       </div>
 
-      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', whiteSpace: 'nowrap' }}>
+      <span style={{ fontFamily: mono, fontSize: 11, color: MUTED, flex: 'none', lineHeight: 1.4 }}>
         {tr(
           locale,
           '同初始化、同 400 标签：软目标把 94.2% 推到 96.9%',
-          'same init, same 400 labels: soft targets lift 94.2% → 96.9%',
+          'same init/labels: soft targets lift 94.2% → 96.9%',
         )}
       </span>
     </Panel>
@@ -536,6 +537,8 @@ function Generations({ p, locale }: { p: number; locale: 'zh' | 'en' }) {
 
 export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
   const frame = useCurrentFrame();
+  const { width } = useVideoConfig();
+  const narrow = width < 900;
   const stage = frame < 90 ? 1 : frame < 180 ? 2 : frame < 250 ? 3 : 4;
   const p1 = progressAt(frame, 6);
   const p2 = progressAt(frame, 96);
@@ -624,7 +627,7 @@ export function DistillQuantScene({ locale = 'zh' }: SceneProps) {
             sub="Qwen3.5-0.8B-Base · 4K tokens"
           />
           <PplTable p={p3} locale={locale} />
-          <Coverage p={p3} locale={locale} />
+          {!narrow && <Coverage p={p3} locale={locale} />}
         </div>
 
         <div

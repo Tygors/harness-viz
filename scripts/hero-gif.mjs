@@ -95,7 +95,7 @@ async function main() {
   };
   const seek = async (frame) => {
     const ok = await evalJS(`(() => {
-      const el = document.querySelector('input.progress');
+      const el = document.querySelector('input.wb-progress');
       if (!el) return false;
       const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
       setter.call(el, ${JSON.stringify(String(frame))});
@@ -120,7 +120,7 @@ async function main() {
     const dir = `${TMP}/${locale}`;
     mkdirSync(dir, { recursive: true });
     await send('Page.navigate', { url: `${BASE}/#/${locale}/a/harness` });
-    await waitFor('.stage');
+    await waitFor('.workbench');
     await sleep(1400);
 
     let n = 0;

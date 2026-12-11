@@ -52,6 +52,7 @@ function Label({ children, color }: { children: ReactNode; color?: string }) {
       style={{
         display: 'inline-block',
         maxWidth: '100%',
+        minWidth: 0,
         fontFamily: mono,
         fontSize: 11,
         color: color ?? MUTED,
@@ -219,7 +220,7 @@ export function ApiScene({ locale = 'zh' }: SceneProps) {
             </div>
             <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: 4, padding: '7px 9px', border: `1px solid ${WARM}`, borderRadius: 4, background: BG, opacity: p1 }}>
               <Label color={WARM}>{tr(locale, '服务端', 'server')}</Label>
-              <span style={{ fontFamily: mono, fontSize: 11, color: INK }}>/v1/chat/completions</span>
+              <span style={{ fontFamily: mono, fontSize: 11, color: INK, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>/v1/chat/completions</span>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                 <Chip text="Bearer $KEY" color={WARM} filled />
                 <Chip text="429 / 5xx" color={PINK} />

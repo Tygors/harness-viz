@@ -105,9 +105,9 @@ async function main() {
 
     await resize(STAGE.width, STAGE.height);
     await send('Page.navigate', { url: `${BASE}/#/${locale}/a/attention` });
-    await waitFor('.stage');
+    await waitFor('.workbench');
     await sleep(800);
-    await evalJS("document.querySelectorAll('.rail .dots .dot')[1]?.click()");
+    await evalJS("document.querySelectorAll('.wb-steps .wb-step')[1]?.click()");
     await sleep(1200);
     await shoot(`stage.${locale}.png`);
   }
