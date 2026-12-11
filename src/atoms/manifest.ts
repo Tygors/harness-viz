@@ -72,6 +72,8 @@ import { def as diffusionDef } from './35-diffusion/meta';
 import { DiffusionScene } from './35-diffusion/Scene';
 import { def as evalDef } from './36-eval/meta';
 import { EvalScene } from './36-eval/Scene';
+import { def as mapDef } from './37-map/meta';
+import { MapScene } from './37-map/Scene';
 import type { Atom } from './types';
 
 export const atoms: Atom[] = [
@@ -112,6 +114,7 @@ export const atoms: Atom[] = [
   { def: multimodalDef, Scene: MultimodalScene },
   { def: diffusionDef, Scene: DiffusionScene },
   { def: evalDef, Scene: EvalScene },
+  { def: mapDef, Scene: MapScene },
 ];
 
 export const ATOM_BY_SLUG = new Map(atoms.map((a) => [a.def.slug, a]));

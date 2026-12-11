@@ -62,6 +62,7 @@ const ALL_ATOMS = [
   'multimodal',
   'diffusion',
   'eval',
+  'map',
 ];
 const ATOMS = process.env.AUDIT_ATOMS
   ? process.env.AUDIT_ATOMS.split(',').map((s) => s.trim()).filter(Boolean)
