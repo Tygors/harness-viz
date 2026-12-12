@@ -107,7 +107,7 @@ async function main() {
     await send('Page.navigate', { url: `${BASE}/#/${locale}/a/attention` });
     await waitFor('.workbench');
     await sleep(800);
-    await evalJS("document.querySelectorAll('.wb-steps .wb-step')[1]?.click()");
+    await evalJS("(() => { const s = document.querySelector('.wb-step-select'); if (!s) return false; s.value = '1'; s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()");
     await sleep(1200);
     await shoot(`stage.${locale}.png`);
   }

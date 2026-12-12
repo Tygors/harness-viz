@@ -26,10 +26,16 @@ function CodeBlock({
   code,
   activeLines = [],
   showLineNumbers = true,
+  fontSize,
+  wrap,
+  onLineClick,
 }: {
   code: string;
   activeLines?: number[];
   showLineNumbers?: boolean;
+  fontSize: number;
+  wrap: boolean;
+  onLineClick?: (line: number) => void;
 }) {
   const active = new Set(activeLines);
   const firstActive = activeLines.length ? Math.min(...activeLines) : -1;
@@ -39,18 +45,33 @@ function CodeBlock({
   return (
     <Highlight theme={themes.vsDark} code={code.trimEnd()} language="python">
       {({ tokens, getLineProps, getTokenProps }) => (
-        <pre className="code-pre">
+        <pre className={`code-pre${wrap ? ' is-wrap' : ''}`} style={{ fontSize }}>
           {tokens.map((line, i) => {
             const n = i + 1;
             const lineProps = getLineProps({ line });
+            const click = onLineClick ? () => onLineClick(n) : undefined;
             return (
               <div
                 key={n}
                 ref={n === firstActive ? activeRef : undefined}
                 {...lineProps}
-                className={`code-line${
-                  active.has(n) ? ' is-active' : ''
+                className={`code-line${active.has(n) ? ' is-active' : ''}${
+                  onLineClick ? ' is-clickable' : ''
                 } ${lineProps.className ?? ''}`}
+                onClick={click}
+                onKeyDown={
+                  click
+                    ? (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          click();
+                        }
+                      }
+                    : undefined
+                }
+                role={click ? 'button' : undefined}
+                tabIndex={click ? 0 : undefined}
+                title={click ? '跳转到这一步' : undefined}
               >
                 {showLineNumbers && <span className="code-ln">{n}</span>}
                 <span className="code-content">
@@ -70,9 +91,15 @@ function CodeBlock({
 function NotebookCells({
   cells,
   activeIndex,
+  fontSize,
+  wrap,
+  onSelectCell,
 }: {
   cells: Cell[];
   activeIndex: number;
+  fontSize: number;
+  wrap: boolean;
+  onSelectCell?: (index: number) => void;
 }) {
   const activeRef = useRef<HTMLDivElement>(null);
   useRevealInPanel(activeRef, String(activeIndex));
@@ -81,21 +108,40 @@ function NotebookCells({
     <div className="code-panel nb">
       {cells.map((c, i) => {
         const isActive = i === activeIndex;
+        const select = !isActive && onSelectCell ? () => onSelectCell(i) : undefined;
         return (
           <div
             key={i}
             ref={isActive ? activeRef : undefined}
-            className={`nb-cell${isActive ? ' is-active' : ''}`}
+            className={`nb-cell${isActive ? ' is-active' : ''}${
+              select ? ' is-clickable' : ''
+            }`}
+            onClick={select}
+            role={select ? 'button' : undefined}
+            tabIndex={select ? 0 : undefined}
+            onKeyDown={
+              select
+                ? (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      select();
+                    }
+                  }
+                : undefined
+            }
+            title={select ? '跳到这一步' : undefined}
           >
             <div className="nb-in">
               <span className="nb-prompt">In&nbsp;[{i + 1}]:</span>
               <div className="nb-code-wrap">
-                <CodeBlock code={c.code} showLineNumbers={false} />
+                <CodeBlock code={c.code} showLineNumbers={false} fontSize={fontSize} wrap={wrap} />
               </div>
             </div>
             <div className="nb-out">
               <span className="nb-out-prompt">Out&nbsp;[{i + 1}]:</span>
-              <pre className="nb-out-text">{c.output}</pre>
+              <pre className="nb-out-text" style={{ fontSize, paddingLeft: 12 }}>
+                {c.output}
+              </pre>
             </div>
           </div>
         );
@@ -111,6 +157,10 @@ export function CodePanel({
   step,
   cells,
   activeIndex,
+  fontSize,
+  wrap,
+  onLineClick,
+  onSelectCell,
 }: {
   code: string;
   activeLines: number[];
@@ -118,9 +168,21 @@ export function CodePanel({
   step: number;
   cells?: Cell[];
   activeIndex: number;
+  fontSize: number;
+  wrap: boolean;
+  onLineClick?: (line: number) => void;
+  onSelectCell?: (index: number) => void;
 }) {
   if (cells && cells.length > 0) {
-    return <NotebookCells cells={cells} activeIndex={activeIndex} />;
+    return (
+      <NotebookCells
+        cells={cells}
+        activeIndex={activeIndex}
+        fontSize={fontSize}
+        wrap={wrap}
+        onSelectCell={onSelectCell}
+      />
+    );
   }
 
   return (
@@ -128,14 +190,22 @@ export function CodePanel({
       <div className="nb-in">
         <span className="nb-prompt">In&nbsp;[1]:</span>
         <div className="nb-code-wrap">
-          <CodeBlock code={code} activeLines={activeLines} />
+          <CodeBlock
+            code={code}
+            activeLines={activeLines}
+            fontSize={fontSize}
+            wrap={wrap}
+            onLineClick={onLineClick}
+          />
         </div>
       </div>
 
       {output && (
         <div className="nb-out">
           <span className="nb-out-prompt">Out&nbsp;[{step}]:</span>
-          <pre className="nb-out-text">{output}</pre>
+          <pre className="nb-out-text" style={{ fontSize, paddingLeft: 52 }}>
+            {output}
+          </pre>
         </div>
       )}
     </div>

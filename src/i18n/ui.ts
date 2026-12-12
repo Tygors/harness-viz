@@ -6,7 +6,7 @@ export const tr = (locale: Locale, zh: string, en: string) =>
 export const UI = {
   backAll: { zh: '← 全部知识点', en: '← All lessons' },
   backAllShort: { zh: '返回全部', en: 'Back to all lessons' },
-  catalog: { zh: '☰ 目录', en: '☰ Catalog' },
+  catalog: { zh: '目录', en: 'Catalog' },
   catalogTitle: { zh: '目录 · Catalog', en: 'Catalog · 目录' },
   catalogClose: { zh: '关闭目录', en: 'Close catalog' },
   catalogAria: { zh: '知识点目录', en: 'Lesson catalog' },

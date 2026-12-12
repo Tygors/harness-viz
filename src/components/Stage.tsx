@@ -11,10 +11,11 @@ import {
 import { Link } from 'react-router-dom';
 import { Player, type PlayerRef } from '@remotion/player';
 
+import { getCatalog } from '../atoms/catalog';
 import { CHAPTERS, chapterOf } from '../atoms/chapters';
 import { defaultFocusFor, type AtomMeta, type FocusMode, type SceneProps } from '../atoms/types';
 import { useLocale } from '../i18n/LocaleContext';
-import { homePath } from '../i18n/links';
+import { atomPath, homePath } from '../i18n/links';
 import { UI, tr } from '../i18n/ui';
 import type { Locale } from '../i18n/types';
 import { CodePanel } from './CodePanel';
@@ -23,6 +24,21 @@ import { useSize } from './useSize';
 
 const focusText = (mode: FocusMode, locale: Locale) =>
   mode === 'all' ? tr(locale, '对照', 'Compare') : mode === 'en' ? 'EN' : tr(locale, '中', 'ZH');
+
+const readLS = (key: string) => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+const writeLS = (key: string, value: string) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    /* storage may be unavailable */
+  }
+};
 
 export function Stage({
   meta,
@@ -49,16 +65,41 @@ export function Stage({
     setPlayerReady(!!ref);
   }, []);
   const [focus, setFocus] = useState<FocusMode>(() => defaultFocusFor(meta, locale));
+  const [codeFont, setCodeFont] = useState(() => {
+    const n = Number(readLS('hv.codeFont'));
+    return Number.isFinite(n) && n >= 11 && n <= 20 ? n : 13;
+  });
+  const [codeWrap, setCodeWrap] = useState(() => readLS('hv.codeWrap') !== '0');
+  const [sceneScale, setSceneScale] = useState(() => {
+    const n = Number(readLS('hv.sceneScale'));
+    return Number.isFinite(n) && n >= 1 && n <= 1.25 ? n : 1;
+  });
 
   useEffect(() => {
     setFocus(defaultFocusFor(meta, locale));
   }, [meta, locale]);
 
+  useEffect(() => {
+    writeLS('hv.codeFont', String(codeFont));
+    writeLS('hv.codeWrap', codeWrap ? '1' : '0');
+    writeLS('hv.sceneScale', String(sceneScale));
+  }, [codeFont, codeWrap, sceneScale]);
+
   const vizRef = useRef<HTMLDivElement>(null);
   const vizSize = useSize(vizRef);
   const mounted = vizSize.w >= 120 && vizSize.h >= 120;
-  const compW = Math.max(120, Math.round(vizSize.w));
-  const compH = Math.max(120, Math.round(vizSize.h));
+  const effectiveScale = vizSize.w >= 1000 ? sceneScale : 1;
+  const compW = Math.max(120, Math.round(vizSize.w / effectiveScale));
+  const compH = Math.max(120, Math.round(vizSize.h / effectiveScale));
+
+  const nextLesson = useMemo(() => {
+    const list = getCatalog(locale);
+    const i = list.findIndex((e) => e.num === meta.num);
+    for (let j = i + 1; j < list.length; j++) {
+      if (list[j].done && list[j].slug) return list[j];
+    }
+    return null;
+  }, [locale, meta.num]);
 
   useEffect(() => {
     const p = playerRef.current;
@@ -90,6 +131,12 @@ export function Stage({
     return idx;
   }, [frame, steps]);
 
+  const lineStep = useMemo(() => {
+    const map = new Map<number, number>();
+    steps.forEach((s, i) => s.lines.forEach((l) => map.set(l, i)));
+    return map;
+  }, [steps]);
+
   const seekToStep = (i: number) => {
     const p = playerRef.current;
     if (!p) return;
@@ -105,6 +152,25 @@ export function Stage({
     p.pause();
     p.seekTo(f);
     setFrame(f);
+  };
+
+  const seekToLine = (line: number) => {
+    if (lineStep.has(line)) {
+      seekToStep(lineStep.get(line)!);
+      return;
+    }
+    let best = activeIndex;
+    let dist = Infinity;
+    steps.forEach((s, i) =>
+      s.lines.forEach((l) => {
+        const d = Math.abs(l - line);
+        if (d < dist) {
+          dist = d;
+          best = i;
+        }
+      }),
+    );
+    seekToStep(best);
   };
 
   const togglePlay = () => {
@@ -158,6 +224,11 @@ export function Stage({
   const hasCells = (activeCells?.length ?? 0) > 0;
   const ch = chapterOf(meta.num);
   const chapterTitle = CHAPTERS[locale][ch] ?? '';
+  const nextLabel = nextLesson
+    ? nextLesson.chapter !== ch
+      ? tr(locale, '下一章', 'Next chapter')
+      : tr(locale, '下一课', 'Next lesson')
+    : '';
 
   const lineLabel = (() => {
     if (!activeLines.length) return '—';
@@ -210,6 +281,11 @@ export function Stage({
               {r.label} ↗
             </a>
           ))}
+          {nextLesson && (
+            <Link className="wb-next" to={atomPath(locale, nextLesson.slug!)}>
+              {nextLabel} {nextLesson.num} →
+            </Link>
+          )}
           <button
             ref={catalogRef}
             className="wb-action"
@@ -250,46 +326,46 @@ export function Stage({
           <div className="wb-preview-bar">
             <div className="wb-transport">
               <button
-                className="wb-icon"
+                className="wb-btn"
                 onClick={() => seekToStep(activeIndex - 1)}
                 disabled={activeIndex === 0}
                 aria-label={UI.prev[locale]}
                 title={UI.prev[locale]}
               >
-                ‹
+                <span aria-hidden>‹</span> {tr(locale, '上一步', 'Prev')}
               </button>
               <button
-                className="wb-icon is-play"
+                className={`wb-btn is-play${playing ? ' is-on' : ''}`}
                 onClick={togglePlay}
                 aria-label={playing ? UI.pause[locale] : UI.play[locale]}
                 title={playing ? UI.pause[locale] : UI.play[locale]}
               >
-                {playing ? '⏸' : '▶'}
+                {playing ? '⏸' : '▶'} {playing ? tr(locale, '暂停', 'Pause') : tr(locale, '播放', 'Play')}
               </button>
               <button
-                className="wb-icon"
+                className="wb-btn"
                 onClick={() => seekToStep(activeIndex + 1)}
                 disabled={activeIndex === steps.length - 1}
                 aria-label={UI.nextStep[locale]}
                 title={UI.nextStep[locale]}
               >
-                ›
+                {tr(locale, '下一步', 'Next')} <span aria-hidden>›</span>
               </button>
             </div>
 
-            <div className="wb-steps" role="group" aria-label={UI.timeline[locale]}>
+            <select
+              className="wb-step-select"
+              value={activeIndex}
+              onChange={(e) => seekToStep(Number(e.target.value))}
+              aria-label={UI.timeline[locale]}
+              title={steps[activeIndex]?.note}
+            >
               {steps.map((s, i) => (
-                <button
-                  key={i}
-                  className={`wb-step${i === activeIndex ? ' is-active' : ''}`}
-                  onClick={() => seekToStep(i)}
-                  aria-label={tr(locale, `第 ${i + 1} 步：${s.note}`, `Step ${i + 1}: ${s.note}`)}
-                  title={s.note}
-                >
-                  <span />
-                </button>
+                <option key={i} value={i}>
+                  {i + 1}. {s.note}
+                </option>
               ))}
-            </div>
+            </select>
 
             <div className="wb-preview-right">
               {meta.focus && (
@@ -304,6 +380,27 @@ export function Stage({
                       {focusText(m, locale)}
                     </button>
                   ))}
+                </div>
+              )}
+              {vizSize.w >= 1000 && (
+                <div className="wb-scale" role="group" aria-label={tr(locale, '画面大小', 'Scene size')}>
+                  <button
+                    className="wb-ctl"
+                    onClick={() => setSceneScale((s) => Math.max(1, +(s - 0.1).toFixed(2)))}
+                    disabled={sceneScale <= 1}
+                    title={tr(locale, '缩小画面', 'Smaller scene')}
+                  >
+                    A−
+                  </button>
+                  <span className="wb-scale-val">{Math.round(sceneScale * 100)}%</span>
+                  <button
+                    className="wb-ctl"
+                    onClick={() => setSceneScale((s) => Math.min(1.25, +(s + 0.1).toFixed(2)))}
+                    disabled={sceneScale >= 1.25}
+                    title={tr(locale, '放大画面', 'Larger scene')}
+                  >
+                    A+
+                  </button>
                 </div>
               )}
               {isFigure && (
@@ -348,11 +445,42 @@ export function Stage({
           <div className="wb-editor">
             <div className="wb-editor-head">
               <span className="wb-editor-file">{meta.slug}.py</span>
+              <span className="wb-editor-hint">
+                {hasCells
+                  ? tr(locale, '点击 cell 跳转', 'click a cell to jump')
+                  : tr(locale, '点击行跳转', 'click a line to jump')}
+              </span>
               <span className="wb-editor-meta">
                 <span className="wb-badge is-accent">
                   {hasCells ? `In [${activeIndex + 1}]` : lineLabel}
                 </span>
-                <span className="wb-badge">Python</span>
+              </span>
+              <span className="wb-code-tools" role="group" aria-label={tr(locale, '代码显示', 'Code display')}>
+                <button
+                  className="wb-ctl"
+                  onClick={() => setCodeFont((f) => Math.max(11, f - 1))}
+                  disabled={codeFont <= 11}
+                  title={tr(locale, '减小代码字号', 'Smaller code')}
+                >
+                  A−
+                </button>
+                <span className="wb-ctl-val">{codeFont}</span>
+                <button
+                  className="wb-ctl"
+                  onClick={() => setCodeFont((f) => Math.min(20, f + 1))}
+                  disabled={codeFont >= 20}
+                  title={tr(locale, '增大代码字号', 'Larger code')}
+                >
+                  A+
+                </button>
+                <button
+                  className={`wb-ctl${codeWrap ? ' is-on' : ''}`}
+                  aria-pressed={codeWrap}
+                  onClick={() => setCodeWrap((v) => !v)}
+                  title={tr(locale, '自动换行', 'Wrap lines')}
+                >
+                  {tr(locale, '换行', 'Wrap')}
+                </button>
               </span>
             </div>
             <CodePanel
@@ -362,6 +490,10 @@ export function Stage({
               step={activeIndex + 1}
               cells={activeCells}
               activeIndex={activeIndex}
+              fontSize={codeFont}
+              wrap={codeWrap}
+              onLineClick={seekToLine}
+              onSelectCell={seekToStep}
             />
           </div>
         )}
@@ -384,6 +516,11 @@ export function Stage({
           aria-label={UI.timeline[locale]}
         />
         <span className="wb-status-right">
+          {nextLesson && (
+            <Link className="wb-next wb-next-status" to={atomPath(locale, nextLesson.slug!)}>
+              {nextLabel} {nextLesson.num} →
+            </Link>
+          )}
           <span>{isFigure ? tr(locale, '单图', 'figure') : 'split'}</span>
           {!isFigure && <span>Python</span>}
           <span>{locale === 'zh' ? '中文' : 'EN'}</span>

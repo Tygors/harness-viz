@@ -28,7 +28,7 @@ const WIDTHS = (process.env.AUDIT_WIDTHS ?? '1440,1366,1180,1024,800')
   .map(Number)
   .filter(Boolean);
 const OUT = process.env.AUDIT_OUT ?? '/tmp/hv-audit';
-const HEIGHT = 900;
+const HEIGHT = Number(process.env.AUDIT_HEIGHT ?? 900);
 
 const ALL_ATOMS = [
   'ai-map',
@@ -94,7 +94,8 @@ const AUDIT = `(() => {
   if (doc.scrollWidth > doc.clientWidth + 2) {
     issues.push({ type: 'h-overflow', detail: doc.scrollWidth + ' > ' + doc.clientWidth });
   }
-  if (innerWidth > 1180 && doc.scrollHeight > doc.clientHeight + 2) {
+  const appShell = innerWidth > 1180 && (innerHeight > 800 || innerWidth > 1400);
+  if (appShell && doc.scrollHeight > doc.clientHeight + 2) {
     issues.push({ type: 'page-scroll', detail: doc.scrollHeight + ' > ' + doc.clientHeight });
   }
 
@@ -367,9 +368,9 @@ async function main() {
           await sleep(100);
         }
         await sleep(700);
-        const steps = await evalJS('document.querySelectorAll(".wb-steps .wb-step").length');
+        const steps = await evalJS('document.querySelectorAll(".wb-step-select option").length');
         for (let step = 0; step < steps; step++) {
-          await evalJS(`document.querySelectorAll('.wb-steps .wb-step')[${step}]?.click()`);
+          await evalJS(`(() => { const s = document.querySelector('.wb-step-select'); if (!s) return false; s.value = '${step}'; s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
           await sleep(420);
           const res = await evalJS(AUDIT);
           const row = { width, locale, slug, step: step + 1, ...res };

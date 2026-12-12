@@ -317,6 +317,7 @@ a {
 
 .console-search kbd,
 .cmdk kbd {
+  margin-left: 6px;
   font-family: var(--font-mono);
   font-size: 9px;
   padding: 1px 5px;
@@ -2050,7 +2051,7 @@ a {
 .wb-tabs {
   display: flex;
   min-width: 0;
-  background: var(--wb-surface-alt);
+  background: var(--wb-bg);
   border-bottom: 1px solid var(--wb-border-soft);
 }
 
@@ -2068,9 +2069,10 @@ a {
 
 .wb-tab.is-active {
   flex: 1;
-  background: var(--wb-bg);
+  background: transparent;
   color: var(--wb-ink);
-  box-shadow: inset 0 1px 0 var(--wb-accent);
+  box-shadow: none;
+  cursor: default;
 }
 
 .wb-tab.is-code {
@@ -2514,7 +2516,7 @@ a {
 }
 
 /* responsive */
-@media (max-width: 1180px) {
+@media (max-width: 1180px), (max-width: 1400px) and (max-height: 800px) {
   .workbench {
     height: auto;
     min-height: 100dvh;
@@ -2977,6 +2979,220 @@ a {
   .home-workbench .console-list {
     width: auto;
     max-height: 52vh;
+  }
+}
+
+/* ---------- interaction pass ---------- */
+.wb-transport {
+  gap: 4px;
+}
+
+.wb-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border: 1px solid var(--wb-border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--wb-ink);
+  font: inherit;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.wb-btn:hover:not(:disabled) {
+  border-color: var(--wb-accent);
+  background: var(--wb-surface-alt);
+}
+
+.wb-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.wb-btn.is-play {
+  color: var(--wb-accent-bright);
+  border-color: var(--wb-selection);
+}
+
+.wb-btn.is-play.is-on {
+  background: var(--wb-selection);
+  color: #fff;
+}
+
+.wb-step-select {
+  flex: 0 1 300px;
+  min-width: 120px;
+  height: 22px;
+  padding: 0 6px;
+  border: 1px solid var(--wb-border);
+  border-radius: 3px;
+  background: var(--wb-surface-alt);
+  color: var(--wb-ink);
+  font: inherit;
+  font-size: 11px;
+}
+
+.wb-step-select:focus-visible {
+  outline: 1px solid var(--wb-accent-bright);
+}
+
+.wb-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 2px;
+  border: 1px solid var(--wb-border);
+  border-radius: 3px;
+}
+
+.wb-scale-val {
+  min-width: 30px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--wb-muted);
+}
+
+.wb-ctl {
+  height: 18px;
+  min-width: 20px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--wb-muted);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.wb-ctl:hover:not(:disabled) {
+  background: var(--wb-surface-alt);
+  color: #fff;
+}
+
+.wb-ctl:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.wb-ctl.is-on {
+  background: var(--wb-selection);
+  color: #fff;
+}
+
+.wb-ctl-val {
+  min-width: 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--wb-muted);
+}
+
+.wb-code-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.wb-editor-hint {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--wb-faint);
+}
+
+.wb-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid var(--wb-selection);
+  border-radius: 3px;
+  background: var(--wb-selection);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wb-next:hover {
+  background: var(--wb-accent);
+  border-color: var(--wb-accent);
+}
+
+.wb-next-status {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.wb-next-status:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #fff;
+}
+
+.code-pre.is-wrap .code-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.code-line.is-clickable {
+  cursor: pointer;
+}
+
+.code-line.is-clickable:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.code-line.is-active.is-clickable:hover {
+  background: rgba(38, 79, 120, 0.7);
+}
+
+.nb-cell.is-clickable {
+  cursor: pointer;
+}
+
+.nb-cell.is-clickable:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.wb-btn:focus-visible,
+.wb-ctl:focus-visible,
+.wb-action:focus-visible,
+.wb-next:focus-visible,
+.code-line.is-clickable:focus-visible,
+.nb-cell.is-clickable:focus-visible {
+  outline: 2px solid var(--wb-accent-bright);
+  outline-offset: 1px;
+}
+
+@media (max-width: 1500px) {
+  .wb-editor-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 880px) {
+  .wb-preview-bar {
+    height: auto;
+    min-height: 32px;
+    padding: 4px 8px;
+    flex-wrap: wrap;
+  }
+
+  .wb-step-select {
+    flex: 1 1 200px;
   }
 }
 
