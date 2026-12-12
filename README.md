@@ -2,13 +2,17 @@
 
 [中文](README.zh.md) · **English**
 
-**You use LLMs every day. Have you seen the loop that turns one into an agent?**
+**A notebook shows you the output. It doesn't show you the step.**
 
-An agent fails a test, reads the error, fixes the code, and passes. This site walks that loop — and the model machinery underneath it — step by step, with the mechanism animating on the left and the matching Python highlighted on the right.
+harness-viz is an **executable textbook for LLMs and agent harnesses**: 43 lessons, one mechanism each. The right pane is the notebook cell for the mechanism; the left pane is the same mechanism, animated step by step, with every frame anchored to a line of code.
+
+The numbers are real — Qwen3.5, nanoGPT, micrograd, Unsloth, real tool execution. They are produced offline, committed as JSON, and baked into the build. No backend, no API keys.
 
 ![The harness loop: task → context → proposal → permission gate → execution → trace](docs/harness.en.gif)
 
-**Live demo →** https://tygors.github.io/harness-viz/ · Static · No backend · No API keys · English & Chinese
+**Live demo →** https://tygors.github.io/harness-viz/ · 43 lessons · English & Chinese · Static
+
+> **Status:** Ch0–Ch7 are complete. Next milestone: one-click downloadable `.ipynb` for the CPU-runnable lessons, so the page and the notebook are the same artifact.
 
 ```bash
 git clone https://github.com/tygors/harness-viz && cd harness-viz
@@ -18,14 +22,14 @@ npm run dev      # http://localhost:5173/harness-viz/
 
 ## What this is
 
-A static teaching-visualization site that deploys to GitHub Pages and walks the whole **LLM → Agent** path: from token to harness. On one screen you see both:
+A static teaching-visualization site that walks the whole **LLM → Agent** path: from token to harness. Every lesson is a split view:
 
-- **Left**: how a mechanism moves (deterministic animation).
-- **Right**: the real Python code behind it; the current frame highlights the matching lines.
+- **Left**: the mechanism, animated deterministically.
+- **Right**: the Python cell that implements it, in a notebook-style `In [n]` / `Out [n]` layout. The current step highlights the matching lines.
 
-Instead of "look at a diagram, then go find the code," every animation step is anchored to a line of code. Pause, step frame by frame, scrub the timeline, and read along.
+The point is the pairing. A notebook alone shows the result; a diagram alone hides the code. Here both are the same mechanism: pause, step frame by frame, scrub, and read the exact lines that produced what you see.
 
-One lesson = one page. The home workspace is a gallery of lessons ordered along the main storyline.
+One lesson = one page. The home workspace is a gallery ordered along the main storyline.
 
 ## Layout
 
@@ -51,11 +55,12 @@ The home page is a VS Code-style workspace (chapter explorer + live preview + �
 - **Bilingual routes**: `#/en` and `#/zh`; switching language keeps the current lesson and frame/step. Each Scene renders only the current language engine. The dual-engine lessons (2.1, 3.1, 3.2 and 3.6) switch Compare | EN | ZH from the top-right rail, and the code panel follows.
 - **Key distinction**: the right side is the conceptual Python you would write, not this project's implementation. The animation is its visual counterpart.
 
-## How it differs from other visualizations
+## How it differs
 
-- **Frame ↔ code line**: every step anchors to real Python; pause, step, seek back to a stable frame.
-- **Real ground-truth numbers**: probabilities, sampling draws, and KV-cache counts come from actual runs, not placeholders. See [Ground-truth engines](#ground-truth-engines).
-- **The throughline reaches the harness**: from token to agent, ending in real open-source harness source visualization—not just Transformer internals.
+- **Notebook ↔ visualization, not one or the other.** Notebooks show outputs with no step-through; explainers show a model but cannot be run. Here the cell and the animation are the same mechanism, and every step maps to code.
+- **Real numbers, baked in.** Probabilities, sampling draws, attention weights, KV-cache counts, tool observations, and evaluation scores come from actual runs. The JSON is committed, so the page cannot drift from the data. See [Ground-truth engines](#ground-truth-engines).
+- **The throughline reaches the harness.** From token to agent: tool calls, ReAct, context windows, MCP, skills, subagents — not just Transformer internals.
+- **Bilingual by construction.** Every lesson, label, and example follows `#/en` or `#/zh`.
 
 ## Ground-truth engines
 
@@ -94,45 +99,31 @@ Lessons are ordered by dependency, so the site doubles as a learning path. ★ l
 
 - **React 19 + Vite + TypeScript**
 - **@remotion/player** for the left animation; **Remotion** can export MP4/GIF from the same composition
-- **prism-react-renderer or Shiki**: Python highlighting, line numbers, frame-synced highlight
+- **prism-react-renderer**: Python highlighting, line numbers, frame-synced highlight
 - **Fully static, no backend**: HashRouter + Vite `base`; `GitHub Actions → Pages`
 - Reuses Remotion skills: `remotion-*`, `motion-art-direction`, `canvas-explainer-video`
 
-## Directory (planned)
+## Directory
 
 ```
 harness-viz/
-  README.md  README.zh.md  ROADMAP.md  SOURCES.md
-  package.json  vite.config.ts  index.html
   src/
-    main.tsx                 # entry (HashRouter)
-    App.tsx
-    atoms/
-      manifest.ts            # lesson order
-      02-next-token/         # 0.2 predict the next token
-      01-tokenization/       # 1.1 tokens
-      01b-bpe/               # 1.2 BPE merges
-      05-embedding/          # 1.3 embeddings
-      03-attention/          # 2.1 attention
-      06-transformer-block/  # 2.2 transformer block
-      07-logits-sampling/    # 2.3 logits → sampling
-      08-kv-cache/           # 2.4 autoregressive + KV cache
-      20-train-data/         # 3.1 training data x → y
-      21-cross-entropy/      # 3.2 cross-entropy loss
-      22-backprop/           # 3.3 backpropagation (micrograd)
-      23-optimizers/         # 3.4 SGD → momentum → Adam
-      24-scale/              # 3.7 params × tokens × FLOPs
-      25-dense-moe/          # 3.8 dense vs MoE
-      26-distill-quant/      # 3.9 distillation + quantization
-      04-train-step/         # 3.5 one training step (dense)
-      18-base-instruct/      # 3.6 pretrain → SFT → align
-      09-prompt-template/    # 4.3 prompt & chat template
-      11-tool-use/ … 17-vibe-coding/  # 5.1–5.8 agent / harness chapter
-      19-reasoning/          # 6.1 reasoning models / thinking budget
+    atoms/                 # 43 lessons, one folder per lesson
+      manifest.ts          # lesson order + metadata
+      02-next-token/       # 0.2 predict the next token
+      01-tokenization/     # 1.1 tokens
+      03-attention/        # 2.1 attention
+      21-cross-entropy/    # 3.2 cross-entropy loss
+      22-backprop/         # 3.3 backprop (micrograd)
+      10-harness/          # 5.4 the harness loop
+      …                    # full list: src/atoms/manifest.ts
     components/
-      Stage.tsx              # 16:9 split: left Player + right CodePanel
-      CodePanel.tsx          # highlights lines for the current frame
-      Gallery.tsx            # home lesson gallery
+      Stage.tsx            # workbench shell: left Player + right panel
+      CodePanel.tsx        # frame → line highlight, In/Out
+      Gallery.tsx          # home workspace
+    data/                  # baked ground truth from real runs
+    scene/                 # shared theme, SceneFrame, primitives
+  scripts/                 # layout audit, screenshots, hero GIF, merge tools
   .github/workflows/deploy.yml
 ```
 
@@ -149,7 +140,7 @@ Layout audit (with preview running):
 
 ```bash
 node scripts/audit-layout.mjs
-# 43 lessons × EN/ZH × 1440/1366/1024/800 × every step
+# 43 lessons × EN/ZH × 1440/1366/1180/1024/800 × every step
 # checks horizontal overflow, desktop page scroll, pane overlap, and text clipping
 # writes /tmp/hv-audit/report.json; failures include screenshots
 ```
@@ -182,7 +173,7 @@ Push to `main`; GitHub Actions builds and publishes `dist/` to Pages. Set **Sett
 
 ## Progress
 
-Content and phases: [ROADMAP.md](ROADMAP.md) (Chinese).
+43 lessons live (Ch0–Ch7). Phases and the Phase G appendix: [ROADMAP.md](ROADMAP.md) (Chinese).
 
 ## Versions & reproducibility
 
@@ -190,4 +181,4 @@ See [DEPENDENCIES.md](DEPENDENCIES.md) for the exact Node/React/Remotion/Vite an
 
 ## License & references
 
-MIT design references (huashu-*) may be reused; AGPL projects (guizang-*) are visual reference only—no code or assets copied. See [SOURCES.md](SOURCES.md) (Chinese).
+This project is [MIT licensed](LICENSE). MIT design references (huashu-*) may be reused; AGPL projects (guizang-*) are visual reference only—no code or assets copied. See [SOURCES.md](SOURCES.md) (Chinese).

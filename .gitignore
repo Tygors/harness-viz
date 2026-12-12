@@ -3,6 +3,7 @@ dist
 .venv-kaggle
 HANDOFF.md
 STITCH.md
+LAUNCH.md
 kaggle/
 scripts/kaggle.sh
 .scenv

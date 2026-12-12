@@ -255,7 +255,7 @@ export function Gallery() {
   const catalog = getCatalog(locale);
 
   useEffect(() => {
-    document.title = tr(locale, 'harness-viz · 左动画 · 右代码', 'harness-viz · animation + code');
+    document.title = tr(locale, 'harness-viz · 左演示 · 右 notebook', 'harness-viz · demo + notebook');
   }, [locale]);
 
   const defaultChapter = CHAPTERS_IN_USE[0] ?? '0';

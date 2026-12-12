@@ -2,13 +2,17 @@
 
 **中文** · [English](README.md)
 
-**你每天都在用 LLM。你见过那个把它变成 agent 的循环吗？**
+**notebook 只给你结果，不给你过程。**
 
-一个 agent 跑测试失败、读出错误、改代码、再跑通过。这个站点把这条循环——以及它脚下的模型机制——按步骤走读：左边动画在动，右边对应的 Python 逐行高亮。
+harness-viz 是一本 **LLM 与 agent harness 的可执行教科书**：43 个知识点，一个知识点讲一个机制。右栏是这个机制的 notebook cell，左栏是同一个机制的逐步演示——每一帧都锚定到一行代码。
+
+数字都是真的：Qwen3.5、nanoGPT、micrograd、Unsloth、真实工具执行。全部离线跑出来，写成 JSON 入库，构建时打进静态包。没有后端，没有 API Key。
 
 ![harness 循环：任务 → 上下文 → 提案 → 权限门 → 执行 → trace](docs/harness.zh.gif)
 
-**[在线试玩 →](https://tygors.github.io/harness-viz/)** · 纯静态 · 无后端 · 无 API Key · 中英双语
+**[在线试玩 →](https://tygors.github.io/harness-viz/)** · 43 课 · 中英双语 · 纯静态
+
+> **状态：** Ch0–Ch7 已完成。下一个里程碑：为能在 CPU 上复现的课提供一键下载 `.ipynb`，让页面和 notebook 成为同一份东西。
 
 ```bash
 git clone https://github.com/tygors/harness-viz && cd harness-viz
@@ -18,12 +22,12 @@ npm run dev      # http://localhost:5173/harness-viz/
 
 ## 这是什么
 
-**左边动画，右边代码，逐行对齐。** 一个纯静态、可部署到 GitHub Pages 的教学可视化站点，走完整条 **LLM → Agent** 路线：从 token 到 harness。目标是让你在**同一个屏幕**里同时看到：
+**左边演示，右边 notebook，逐步对齐。** 一个纯静态、可部署到 GitHub Pages 的教学可视化站点，走完整条 **LLM → Agent** 路线：从 token 到 harness。每个知识点是一个分屏页：
 
-- **左半边**：一个机制是怎么"动"起来的（确定性动画）；
-- **右半边**：这个机制对应的**真实 Python 代码**，当前帧会高亮对应的那几行。
+- **左半边**：机制怎么"动"起来（确定性动画）；
+- **右半边**：实现它的 Python cell，notebook 式 `In [n]` / `Out [n]`；当前步骤高亮对应代码。
 
-不是"先看图、再去找代码"，而是每一步动画都锚定到一行代码。读者可以暂停、逐帧、拖时间轴，边看边读。
+重点是这层配对：notebook 单独看只有结果，示意图单独看没有代码。这里两者是同一个机制——可以暂停、逐帧、拖时间轴，读产生眼前画面的那几行。
 
 每个知识点 = 一个页面。首页是知识点画廊，按主线排序。
 
@@ -51,11 +55,12 @@ npm run dev      # http://localhost:5173/harness-viz/
 - **双语路由**：`#/en` 与 `#/zh`，切换语言保留当前知识点与帧/步骤；每个 Scene 只渲染当前语言引擎的示例。双引擎知识点（2.1 / 3.1 / 3.2 / 3.6）可从右上角切「对照 | EN | 中」，右侧代码同步。
 - **关键区分**：右侧是**"你会写的概念代码"（Python）**，不是本项目的实现代码。动画只是它的可视化对照物。
 
-## 和同类可视化项目的区别
+## 和同类项目的区别
 
-- **帧 ↔ 代码行**：每个动画步骤锚定一段真实 Python 概念代码，可暂停、逐帧、按步骤 seek 回稳定画面。
-- **真值数字**：概率、采样、KV cache 都是真跑出来的，不是占位数字。详见[真值引擎](#真值引擎)。
-- **主线走到 harness**：从 token 到 agent，终点是真实开源 harness 源码的可视化，而不止于 Transformer 内部。
+- **notebook ↔ 可视化，不是二选一。** notebook 能跑但只看结果；解释器好看但不可运行。这里 cell 和动画是同一个机制，每一步都对应代码。
+- **真值数字，烘焙进包。** 概率、采样、注意力权重、KV cache、工具观测、评测分数都来自真实运行；JSON 入库，页面不会和数据漂移。详见[真值引擎](#真值引擎)。
+- **主线走到 harness。** 从 token 到 agent：工具调用、ReAct、上下文、MCP、Skill、子代理——不止 Transformer 内部。
+- **双语是结构，不是翻译。** 每个知识点、标签、示例都跟随 `#/en` 或 `#/zh`。
 
 ## 真值引擎
 
@@ -88,53 +93,37 @@ npm run dev      # http://localhost:5173/harness-viz/
 | 6 | 它还能做什么？ | 推理、多模态、扩散 |
 | 7 | 怎么评价、走向哪？ | 评测、AGI、一张总结图 |
 
-知识点按依赖排序，整站就是一条学习路径。★ 走「左动画 + 右 Python」分屏，◇ 走单屏示意图。Ch0–Ch5 已完成，Ch6、Ch7 仍在补——已上线的在站内，计划的见 [ROADMAP.md](ROADMAP.md)。
+知识点按依赖排序，整站就是一条学习路径。★ 走「左动画 + 右 notebook」分屏，◇ 走单屏示意图。Ch0–Ch7 共 43 课已完成；Phase G 是 [ROADMAP.md](ROADMAP.md) 的附录，不是站内章节。
 
 ## 技术栈
 
 - **React 19 + Vite + TypeScript**
 - **@remotion/player** 渲染左侧动画；**Remotion** 可选导出 MP4/GIF（同一套 composition）
-- **prism-react-renderer 或 Shiki**：Python 高亮、行号、帧同步高亮
+- **prism-react-renderer**：Python 高亮、行号、帧同步高亮
 - **纯静态、无后端**：HashRouter + Vite `base`，`GitHub Actions → Pages`
 - 复用 Remotion 相关 skills：`remotion-*`、`motion-art-direction`、`canvas-explainer-video`
 
-## 目录（规划）
+## 目录
 
 ```
 harness-viz/
-  README.md  README.zh.md  ROADMAP.md  SOURCES.md
-  package.json  vite.config.ts  index.html
   src/
-    main.tsx                 # 站点入口（HashRouter）
-    App.tsx
-    atoms/
-      manifest.ts            # 知识点顺序
-      02-next-token/         # 0.2 预测下一个字
-      01-tokenization/       # 1.1 分词
-      01b-bpe/               # 1.2 BPE 合并
-      05-embedding/          # 1.3 词嵌入
-      03-attention/          # 2.1 注意力
-      06-transformer-block/  # 2.2 Transformer Block
-      07-logits-sampling/    # 2.3 Logits → 采样
-      08-kv-cache/           # 2.4 自回归 + KV cache
-      20-train-data/         # 3.1 训练数据 x → y
-      21-cross-entropy/      # 3.2 交叉熵损失
-      22-backprop/           # 3.3 反向传播（micrograd）
-      23-optimizers/         # 3.4 SGD → 动量 → Adam
-      24-scale/              # 3.7 params × tokens × FLOPs
-      25-dense-moe/          # 3.8 dense vs MoE
-      26-distill-quant/      # 3.9 蒸馏 + 量化
-      04-train-step/         # 3.5 训练一步 (dense)
-      18-base-instruct/      # 3.6 预训练 → 微调 → 对齐
-      09-prompt-template/    # 4.3 提示词与对话模板
-      11-tool-use/ … 17-vibe-coding/  # 5.1–5.8 agent / harness 章
-      19-reasoning/          # 6.1 推理模型 / 思考预算
+    atoms/                 # 43 个知识点，每课一个目录
+      manifest.ts          # 知识点顺序与元数据
+      02-next-token/       # 0.2 预测下一个字
+      01-tokenization/     # 1.1 分词
+      03-attention/        # 2.1 注意力
+      21-cross-entropy/    # 3.2 交叉熵损失
+      22-backprop/         # 3.3 反向传播（micrograd）
+      10-harness/          # 5.4 harness 循环
+      …                    # 全量见 src/atoms/manifest.ts
     components/
-      Stage.tsx              # 工作台：tab/面包屑/状态栏 + 左 Player + 右 CodePanel
-      CodePanel.tsx          # 按当前帧高亮代码行
-      Gallery.tsx            # 首页工作区：章节 Explorer + 预览 + 列表
-    remotion/
-      Root.tsx  index.ts     # 可选：registerRoot，供 CLI 导出 MP4/GIF
+      Stage.tsx            # 工作台外壳：左 Player + 右面板
+      CodePanel.tsx        # 帧 → 行高亮，In/Out
+      Gallery.tsx          # 首页工作区
+    data/                  # 真实运行产出的真值 JSON
+    scene/                 # 共享 theme、SceneFrame、primitives
+  scripts/                 # 布局巡检、截图、hero GIF、合并工具
   .github/workflows/deploy.yml
 ```
 
@@ -151,7 +140,7 @@ npm run preview
 
 ```bash
 node scripts/audit-layout.mjs
-# 43 知识点 × EN/ZH × 1440/1366/1024/800 × 每一步
+# 43 知识点 × EN/ZH × 1440/1366/1180/1024/800 × 每一步
 # 检查横向溢出、桌面页滚动、分栏重叠、文字越界/重叠/截断
 # 结果写到 /tmp/hv-audit/report.json，异常状态附截图
 ```
@@ -192,4 +181,4 @@ Push 到 `main`，GitHub Actions 构建并发布 `dist/` 到 Pages。需在仓�
 
 ## 许可与参考
 
-MIT 设计参考（huashu-*）可直接复用；AGPL（guizang-*）仅作视觉参考，不复制代码/资产。灵感、许可与复用说明见 [SOURCES.md](SOURCES.md)。
+本项目使用 [MIT 许可](LICENSE)。MIT 设计参考（huashu-*）可直接复用；AGPL（guizang-*）仅作视觉参考，不复制代码/资产。灵感、许可与复用说明见 [SOURCES.md](SOURCES.md)。
